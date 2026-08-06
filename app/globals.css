@@ -13,10 +13,14 @@
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
   color: var(--wine);
   background: var(--cream);
   font-family: var(--font-display);
@@ -26,6 +30,7 @@ button,
 a,
 summary {
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 a {
