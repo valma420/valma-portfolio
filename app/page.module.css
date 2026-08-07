@@ -19,7 +19,7 @@
   justify-content: space-between;
   color: var(--wine-hero);
   font-family: var(--font-code), monospace;
-  font-size: 14px;
+  font-size: 16px;
   letter-spacing: 0.65px;
 }
 
@@ -51,7 +51,7 @@
   border-radius: 54px;
   filter: drop-shadow(0 12px 14px rgb(0 0 0 / 18%));
   font-family: var(--font-code), monospace;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: 0.5px;
   transform: translateX(-50%);
@@ -87,7 +87,7 @@
   background: var(--charcoal);
   box-shadow: 0 12px 28px rgb(0 0 0 / 18%);
   font-family: var(--font-code), monospace;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: 0.5px;
 }
@@ -189,7 +189,7 @@
   color: var(--cream);
   background: var(--wine);
   font-family: var(--font-code), monospace;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: 1px;
 }
@@ -331,7 +331,7 @@
   display: flex;
   justify-content: space-between;
   font-family: var(--font-code), monospace;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 1px;
 }
@@ -368,7 +368,7 @@
 .brandIntro h3 {
   margin: 0 0 10px;
   font-family: var(--font-code), monospace;
-  font-size: 17px;
+  font-size: 18px;
   letter-spacing: 0.5px;
 }
 
@@ -381,37 +381,43 @@
   line-height: 1.45;
 }
 
-.caseMeta { font-size: 13px !important; }
+.caseMeta { font-size: 15px !important; }
 .caseCopy dl { display: grid; gap: 34px; margin: 74px 0 0; }
 .caseCopy dl div { display: grid; gap: 7px; }
-.caseCopy dt { font-size: 12px; font-weight: 600; }
+.caseCopy dt { font-size: 14px; font-weight: 600; }
 .caseCopy dd { margin: 0; font-size: 14px; font-weight: 300; }
 
-.socialSection { min-height: 2080px; }
+.socialSection {
+  min-height: 2080px;
+  color: var(--cream);
+  background: var(--charcoal);
+}
 .socialCase { display: grid; grid-template-columns: minmax(280px, 360px) minmax(500px, 1fr); gap: clamp(56px, 7vw, 110px); margin-top: 36px !important; }
 .caseCopy { padding-top: 4px; }
 .feedGrid { display: grid; max-width: 796px; aspect-ratio: 1; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .feedGrid div { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(12px, 1.4vw, 22px); overflow: hidden; }
-.feedGrid div span { font-family: var(--font-code), monospace; font-size: 11px; letter-spacing: 1px; }
+.feedGrid div span { font-family: var(--font-code), monospace; font-size: 14px; letter-spacing: 1px; }
 .feedGrid div strong { max-width: 85%; font-size: clamp(20px, 2.2vw, 38px); line-height: 0.92; letter-spacing: -1.5px; }
 .feedGrid div:nth-child(odd), .storyGrid div:nth-child(odd) { color: var(--cream); background: var(--wine); }
-.feedGrid div:nth-child(even), .storyGrid div:nth-child(even) { background: var(--project-blue); }
-.visualCaption { display: flex; max-width: 796px; justify-content: space-between; margin: 18px 0 16px; font-size: 13px; font-weight: 600; }
+.feedGrid div:nth-child(even), .storyGrid div:nth-child(even) { color: var(--wine); background: var(--project-blue); }
+.visualCaption { display: flex; max-width: 796px; justify-content: space-between; margin: 18px 0 16px; font-size: 15px; font-weight: 600; }
 .storyGrid { display: grid; max-width: 590px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .storyGrid div { display: grid; aspect-ratio: 3 / 5; border-radius: 6px; place-items: center; }
 .storyGrid div:nth-child(2) { transform: translateY(34px); }
-.storyGrid span { font-family: var(--font-code), monospace; font-size: clamp(13px, 1.4vw, 20px); letter-spacing: 2px; writing-mode: vertical-rl; }
+.storyGrid span { font-family: var(--font-code), monospace; font-size: clamp(15px, 1.4vw, 22px); letter-spacing: 2px; writing-mode: vertical-rl; }
 
 .moreProjects { padding-top: 68px; margin-top: 68px !important; border-top: 1px solid rgb(89 27 48 / 35%); }
-.moreHeading { display: flex; justify-content: space-between; margin-bottom: 28px; font-size: 14px; font-weight: 600; }
+.moreHeading { display: flex; justify-content: space-between; margin-bottom: 28px; font-size: 16px; font-weight: 600; }
 .projectRail { display: flex; gap: 24px; padding-bottom: 18px; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-color: var(--wine) transparent; }
 .railCard { flex: 0 0 300px; }
 .railVisual { display: flex; height: 260px; align-items: flex-end; padding: 18px; border-radius: 2px; }
-.railVisual span { font-family: var(--font-code), monospace; font-size: 12px; letter-spacing: 0.5px; }
+.railVisual span { font-family: var(--font-code), monospace; font-size: 14px; letter-spacing: 0.5px; }
 .wineBlock { color: var(--project-cream); background: var(--wine); }
 .blueBlock { color: var(--wine); background: var(--project-blue); }
-.railCard h3 { margin: 14px 0 5px; font-size: 13px; }
-.railCard > p { margin: 0; font-size: 12px; }
+.railCard h3 { margin: 14px 0 5px; font-size: 15px; }
+.railCard > p { margin: 0; font-size: 14px; }
+
+.socialRail { border-top-color: rgb(242 239 235 / 45%); }
 
 .socialRail .railCard:nth-child(even) { transform: translateY(24px); }
 .socialRail .railVisual { height: 280px; }
@@ -444,19 +450,19 @@
 .phoneMockup { position: relative; display: grid; aspect-ratio: 10 / 21; padding: 18px; overflow: hidden; border-radius: 18px; color: var(--cream); background: var(--wine); place-items: start; }
 .phoneStep:nth-child(even) .phoneMockup { background: var(--project-blue); }
 .phoneStep:nth-child(even) .phoneMockup { color: var(--wine); }
-.phoneMockup span { font-family: var(--font-code), monospace; font-size: 12px; letter-spacing: 1px; }
+.phoneMockup span { font-family: var(--font-code), monospace; font-size: 14px; letter-spacing: 1px; }
 .phoneMockup i { position: absolute; right: -28%; bottom: -6%; width: 110%; aspect-ratio: 1; border: 1px solid currentColor; border-radius: 50%; }
-.phoneStep > p { margin: 16px 0 0; font-family: var(--font-code), monospace; font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+.phoneStep > p { margin: 16px 0 0; font-family: var(--font-code), monospace; font-size: 14px; font-weight: 600; letter-spacing: 1px; }
 .caseFacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px; margin-top: 82px !important; }
-.caseFacts h3 { margin: 0 0 8px; font-size: 13px; }
+.caseFacts h3 { margin: 0 0 8px; font-size: 15px; }
 .caseFacts p { margin: 0; }
 
 .brandSection { min-height: 1900px; }
 .brandIntro { margin-top: 28px !important; }
-.brandIntro p { margin: 0; font-size: 12px; font-weight: 600; }
+.brandIntro p { margin: 0; font-size: 14px; font-weight: 600; }
 .brandBoard { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; margin-top: 46px !important; }
 .brandBoard > div { position: relative; min-height: 360px; padding: 18px; border-radius: 2px; }
-.brandBoard span { position: absolute; left: 18px; bottom: 18px; font-family: var(--font-code), monospace; font-size: 12px; letter-spacing: 1px; }
+.brandBoard span { position: absolute; left: 18px; bottom: 18px; font-family: var(--font-code), monospace; font-size: 14px; letter-spacing: 1px; }
 .brandLogo { display: grid; grid-column: span 6; color: var(--project-cream); background: var(--wine); place-items: center; }
 .brandLogo strong { font-size: 108px; letter-spacing: -4px; }
 .palettePanel { grid-column: span 6; }
@@ -474,19 +480,19 @@
 
 .graphicSection { min-height: 2100px; }
 .editorialProject, .tarotProject { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(60px, 12vw, 240px); padding-top: 30px; margin-top: 28px !important; border-top: 1px solid rgb(89 27 48 / 35%); }
-.editorialCopy h3 { margin: 0 0 30px; font-size: 14px; }
+.editorialCopy h3 { margin: 0 0 30px; font-size: 16px; }
 .editorialCopy p { max-width: 420px; margin: 0; font-size: 18px; }
-.editorialCopy > span { display: block; margin-top: 90px; font-size: 12px; }
+.editorialCopy > span { display: block; margin-top: 90px; font-size: 14px; }
 .posterMockup { position: relative; display: flex; width: min(100%, 520px); aspect-ratio: 52 / 76; flex-direction: column; justify-content: center; padding: 40px; justify-self: end; color: var(--cream); background: var(--charcoal); }
 .posterMockup strong { font-size: clamp(54px, 5vw, 86px); line-height: 0.82; letter-spacing: -4px; transform: rotate(-8deg); }
-.posterMockup i { position: absolute; top: 28px; right: 24px; font-family: var(--font-code), monospace; font-size: 12px; font-style: normal; letter-spacing: 1px; }
-.posterMockup span { position: absolute; left: 18px; bottom: 18px; font-family: var(--font-code), monospace; font-size: 12px; }
+.posterMockup i { position: absolute; top: 28px; right: 24px; font-family: var(--font-code), monospace; font-size: 14px; font-style: normal; letter-spacing: 1px; }
+.posterMockup span { position: absolute; left: 18px; bottom: 18px; font-family: var(--font-code), monospace; font-size: 14px; }
 .tarotProject { margin-top: 58px !important; }
 .tarotCards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; }
 .tarotCards div { display: grid; aspect-ratio: 17 / 30; border: 1px solid rgb(79 12 40 / 40%); border-radius: 8px; color: var(--wine); background: var(--project-blue); place-items: center; }
 .tarotCards div:nth-child(even) { color: var(--cream); background: var(--wine); transform: translateY(28px); }
 .tarotCards span { font-family: var(--font-display); font-size: clamp(36px, 4vw, 64px); }
-.tarotCaption { display: block; margin-top: 16px; font-size: 12px; }
+.tarotCaption { display: block; margin-top: 16px; font-size: 14px; }
 
 .contactSection {
   position: relative;
@@ -500,9 +506,9 @@
 .contactSection > p,
 .contactSection h2,
 .contactLinks { width: 100%; max-width: 1440px; margin-inline: auto; }
-.contactSection > p { font-family: var(--font-code), monospace; font-size: 14px; letter-spacing: 1px; }
+.contactSection > p { font-family: var(--font-code), monospace; font-size: 16px; letter-spacing: 1px; }
 .contactSection h2 { margin-top: 70px; font-size: clamp(82px, 10vw, 166px); line-height: 0.82; letter-spacing: -5px; }
-.contactLinks { display: flex; justify-content: space-between; margin-top: 90px; font-family: var(--font-code), monospace; font-size: 15px; }
+.contactLinks { display: flex; justify-content: space-between; margin-top: 90px; font-family: var(--font-code), monospace; font-size: 17px; }
 
 @media (max-width: 980px) {
   .aboutGrid { grid-template-columns: minmax(220px, 0.8fr) 1.2fr; }
@@ -515,18 +521,18 @@
 
 @media (max-width: 700px) {
   .hero { min-height: 680px; padding: 32px 20px; background-position: 62% center; }
-  .heroTopline, .heroFooter { left: 20px; right: 20px; font-size: 10px; }
+  .heroTopline, .heroFooter { left: 20px; right: 20px; font-size: 13px; }
   .heroTopline { top: 32px; }
   .heroFooter { bottom: 32px; }
   .heroTitle { font-size: clamp(50px, 17.5vw, 82px); line-height: 0.82; letter-spacing: -3px; }
-  .heroNavigation { top: calc(50% + 62px); gap: 4px; padding: 4px; font-size: 11px; }
+  .heroNavigation { top: calc(50% + 62px); gap: 4px; padding: 4px; font-size: 13px; }
   .heroLogo { width: 78px; height: auto; }
   .heroNavSpacer { width: 6px; }
   .heroNavLink { min-height: 32px; padding-inline: 9px; }
-  .ticker { height: 40px; font-size: 11px; }
+  .ticker { height: 40px; font-size: 13px; }
 
   .fixedNavigation { top: 12px; left: 12px; right: 12px; }
-  .navigation { min-height: 44px; gap: 2px; padding: 6px; font-size: 11px; }
+  .navigation { min-height: 44px; gap: 2px; padding: 6px; font-size: 13px; }
   .fixedHome { width: 44px; height: 44px; }
   .fixedHome img { width: 29px; height: 33px; }
   .navLink { min-height: 40px; padding-inline: 9px; }
@@ -543,7 +549,7 @@
   .bio p, .skills p, .bio a { font-size: 18px; }
 
   .projectSection { min-height: 0; padding: 96px 20px 56px; }
-  .projectEyebrow { font-size: 11px; }
+  .projectEyebrow { font-size: 13px; }
   .projectHeader h2 { margin-top: 28px; font-size: clamp(56px, 18vw, 84px); line-height: 0.88; letter-spacing: -3px; }
   .projectHeader h2 span:last-child { padding-left: 12%; }
   .socialCase { grid-template-columns: 1fr; gap: 44px; margin-top: 46px !important; }
@@ -551,7 +557,7 @@
   .feedGrid { gap: 6px; }
   .storyGrid { gap: 12px; }
   .moreProjects { padding-top: 36px; margin-top: 48px !important; }
-  .moreHeading { font-size: 11px; }
+  .moreHeading { font-size: 13px; }
   .railCard { flex-basis: min(76vw, 300px); }
   .railVisual { height: 230px; }
   .socialRail .railCard,
@@ -582,7 +588,7 @@
 
   .contactSection { min-height: 720px; padding: 110px 20px 56px; }
   .contactSection h2 { margin-top: 64px; font-size: clamp(56px, 17vw, 80px); letter-spacing: -3px; }
-  .contactLinks { flex-direction: column; gap: 18px; margin-top: 70px; font-size: 12px; }
+  .contactLinks { flex-direction: column; gap: 18px; margin-top: 70px; font-size: 14px; }
 }
 
 @media (max-width: 390px) {
