@@ -118,13 +118,13 @@ function ProjectSwitcher({ previous, next }: { previous: { href: string; label: 
   );
 }
 
-function MoreRail({ category, items, dark = false }: { category: string; items: RailItem[]; dark?: boolean }) {
+function MoreRail({ category, items, dark = false, idBase }: { category: string; items: RailItem[]; dark?: boolean; idBase: string }) {
   return (
     <div className={`${styles.moreProjects} ${dark ? styles.moreProjectsDark : ""}`}>
       <div className={styles.moreHeading}><span>MORE IN {category}</span><span aria-hidden="true">→</span></div>
       <div className={styles.projectRail}>
-        {items.map((item) => (
-          <article className={`${styles.railCard} ${styles[`rail${item.size[0].toUpperCase()}${item.size.slice(1)}`]}`} key={`${category}-${item.title}`}>
+        {items.map((item, index) => (
+          <article className={`${styles.railCard} ${styles[`rail${item.size[0].toUpperCase()}${item.size.slice(1)}`]}`} id={`${idBase}-${index}`} key={`${category}-${item.title}`}>
             <div className={`${styles.railVisual} ${item.artwork ? styles[`railArtwork${item.artwork[0].toUpperCase()}${item.artwork.slice(1)}`] : ""}`}>
               {item.src ? <Image src={item.src} fill sizes="(max-width: 700px) 80vw, 520px" alt="" /> : <strong>{item.title}</strong>}
             </div>
@@ -227,7 +227,6 @@ function SocialMediaSection() {
   return (
     <section className={`${styles.projectSection} ${styles.darkSection} ${styles.socialSection}`} id="social-media" aria-labelledby="social-title">
       <ProjectHeader first="SOCIAL" second="MEDIA" id="social-title" contents="FEEDS · STORIES · CAROUSELS · REELS" />
-      <ProjectSwitcher previous={{ href: "#graphic-systems", label: "Graphic Systems" }} next={{ href: "#ux-ui", label: "UX/UI Design" }} />
       <div className={styles.socialProject} id="social-title-project">
         <div className={styles.caseCopy}>
           <span className={styles.projectNumber}>VICIO / 2025</span>
@@ -240,7 +239,8 @@ function SocialMediaSection() {
           <StoryPhone />
         </div>
       </div>
-      <MoreRail category="SOCIAL MEDIA" items={railItems} dark />
+      <ProjectSwitcher previous={{ href: "#social-more-3", label: "Último proyecto de Social Media" }} next={{ href: "#social-more-1", label: "Siguiente proyecto de Social Media" }} />
+      <MoreRail category="SOCIAL MEDIA" items={railItems} idBase="social-more" dark />
       {lightbox && <MediaLightbox key={`${lightbox.label}-${lightbox.index}`} images={lightbox.images} initialIndex={lightbox.index} label={lightbox.label} onClose={() => setLightbox(null)} />}
     </section>
   );
@@ -277,11 +277,10 @@ function ProductPrototype() {
   return (
     <div className={styles.prototypeArea}>
       <div className={styles.prototypeHeading}>
-        <span>CLICK TO NAVIGATE THE FLOW</span>
         <a className={styles.fullProjectLink} href="https://www.behance.net/valentinamasso1" target="_blank" rel="noreferrer">VIEW FULL PROJECT ↗</a>
       </div>
       <div className={styles.devicePair}>
-        <PrototypeDevice screen={screen} onNext={() => move(1)} />
+        <div className={styles.desktopComputer}><PrototypeDevice screen={screen} onNext={() => move(1)} /></div>
         <PrototypeDevice screen={screen} compact onNext={() => move(1)} />
       </div>
       <div className={styles.prototypeNavigation}>
@@ -304,7 +303,6 @@ function UxUiSection() {
   return (
     <section className={`${styles.projectSection} ${styles.uxSection}`} id="ux-ui" aria-labelledby="ux-title">
       <ProjectHeader first="UX / UI" second="DESIGN" id="ux-title" contents="MOBILE APPS · RESPONSIVE WEBS · PRODUCT FLOWS" />
-      <ProjectSwitcher previous={{ href: "#social-media", label: "Social Media" }} next={{ href: "#branding", label: "Brand Identity" }} />
       <article className={styles.uxProject} id="ux-title-project">
         <div className={styles.uxIntro}>
           <div><span>GREEN &amp; GO / 2026</span><h3>FROM LOCAL FARMS<br />TO YOUR DOOR.</h3></div>
@@ -312,7 +310,8 @@ function UxUiSection() {
         </div>
         <ProductPrototype />
       </article>
-      <MoreRail category="UX / UI" items={railItems} />
+      <ProjectSwitcher previous={{ href: "#ux-more-3", label: "Último proyecto de UX/UI" }} next={{ href: "#ux-more-1", label: "Siguiente proyecto de UX/UI" }} />
+      <MoreRail category="UX / UI" items={railItems} idBase="ux-more" />
     </section>
   );
 }
@@ -329,7 +328,6 @@ function BrandingSection() {
   return (
     <section className={`${styles.projectSection} ${styles.darkSection} ${styles.brandSection}`} id="branding" aria-labelledby="brand-title">
       <ProjectHeader first="BRAND" second="IDENTITY" id="brand-title" contents="IDENTITIES · GUIDELINES · APPLICATIONS · PACKAGING" />
-      <ProjectSwitcher previous={{ href: "#ux-ui", label: "UX/UI Design" }} next={{ href: "#graphic-systems", label: "Graphic Systems" }} />
       <article className={styles.brandProject} id="brand-title-project">
         <div className={styles.brandCopy}>
           <span>VNT AGENCIA / 2025</span>
@@ -343,7 +341,8 @@ function BrandingSection() {
           </div>
         </div>
       </article>
-      <MoreRail category="BRAND IDENTITY" items={railItems} dark />
+      <ProjectSwitcher previous={{ href: "#brand-more-3", label: "Último proyecto de Brand Identity" }} next={{ href: "#brand-more-1", label: "Siguiente proyecto de Brand Identity" }} />
+      <MoreRail category="BRAND IDENTITY" items={railItems} idBase="brand-more" dark />
       {lightboxIndex !== null && <MediaLightbox images={vntSlides.map((slide) => slide.src)} initialIndex={lightboxIndex} label="VNT — BRAND IDENTITY" onClose={() => setLightboxIndex(null)} />}
     </section>
   );
@@ -380,7 +379,6 @@ function GraphicSystemsSection() {
   return (
     <section className={`${styles.projectSection} ${styles.darkSection} ${styles.graphicSection}`} id="graphic-systems" aria-labelledby="graphic-title">
       <ProjectHeader first="GRAPHIC" second="SYSTEMS" id="graphic-title" contents="POSTERS · EDITORIAL · CAMPAIGNS · VISUAL SYSTEMS" />
-      <ProjectSwitcher previous={{ href: "#branding", label: "Brand Identity" }} next={{ href: "#social-media", label: "Social Media" }} />
       <article className={styles.graphicProject} id="graphic-title-project">
         <div className={styles.graphicCopy}>
           <span>MULHOLLAND DR. / 2025</span>
@@ -390,7 +388,8 @@ function GraphicSystemsSection() {
         </div>
         <GraphicCarousel />
       </article>
-      <MoreRail category="GRAPHIC SYSTEMS" items={railItems} dark />
+      <ProjectSwitcher previous={{ href: "#graphic-more-3", label: "Último proyecto de Graphic Systems" }} next={{ href: "#graphic-more-1", label: "Siguiente proyecto de Graphic Systems" }} />
+      <MoreRail category="GRAPHIC SYSTEMS" items={railItems} idBase="graphic-more" dark />
     </section>
   );
 }
