@@ -26,13 +26,13 @@ const vicioFeed = Array.from({ length: 12 }, (_, index) => `/projects/vicio/feed
 const vicioStories = Array.from({ length: 4 }, (_, index) => `/projects/vicio/story-${String(index + 1).padStart(2, "0")}.jpg`);
 
 const vntSlides = [
-  { src: "/projects/vnt/brand-logo.webp", alt: "Logotipo de VNT Agencia", width: "wide" },
-  { src: "/projects/vnt/brand-symbol.webp", alt: "Símbolo de VNT Agencia", width: "square" },
-  { src: "/projects/vnt/brand-pattern.webp", alt: "Patrón gráfico de VNT Agencia", width: "portrait" },
-  { src: "/projects/vnt/mockup-sign.webp", alt: "Cartel exterior de VNT Agencia", width: "wide" },
-  { src: "/projects/vnt/mockup-stickers.webp", alt: "Stickers de VNT Agencia", width: "wide" },
-  { src: "/projects/vnt/mockup-card.webp", alt: "Tarjetas de VNT Agencia", width: "wide" },
-  { src: "/projects/vnt/mockup-tote.webp", alt: "Tote bag de VNT Agencia", width: "portrait" },
+  { src: "/projects/vnt/brand-logo.webp", alt: "Logotipo de VNT Agencia", fit: "contain" },
+  { src: "/projects/vnt/brand-symbol.webp", alt: "Símbolo de VNT Agencia", fit: "contain" },
+  { src: "/projects/vnt/brand-pattern.webp", alt: "Patrón gráfico de VNT Agencia", fit: "cover" },
+  { src: "/projects/vnt/mockup-sign.webp", alt: "Cartel exterior de VNT Agencia", fit: "cover" },
+  { src: "/projects/vnt/mockup-stickers.webp", alt: "Stickers de VNT Agencia", fit: "cover" },
+  { src: "/projects/vnt/mockup-card.webp", alt: "Tarjetas de VNT Agencia", fit: "cover" },
+  { src: "/projects/vnt/mockup-tote.webp", alt: "Tote bag de VNT Agencia", fit: "cover" },
 ] as const;
 
 type ActiveSection = "work" | "about" | "contact";
@@ -95,10 +95,9 @@ function ContactTicker() {
   return <div className={styles.ticker} aria-label="Datos de contacto"><div className={styles.tickerTrack}><div className={styles.tickerSequence}>{items}</div><div className={styles.tickerSequence} aria-hidden="true">{items}</div></div></div>;
 }
 
-function ProjectHeader({ number, label, first, second, id }: { number: string; label: string; first: string; second: string; id: string }) {
+function ProjectHeader({ first, second, id }: { first: string; second: string; id: string }) {
   return (
     <header className={styles.projectHeader}>
-      <div className={styles.projectEyebrow}><span>( {number} )</span><span>{label}</span></div>
       <h2 id={id}><span>{first}</span><span>{second}</span></h2>
       <a href={`#${id}-project`} className={styles.projectCue}>VIEW PROJECT ↓</a>
     </header>
@@ -110,15 +109,50 @@ function MoreRail({ category, items, dark = false }: { category: string; items: 
     <div className={`${styles.moreProjects} ${dark ? styles.moreProjectsDark : ""}`}>
       <div className={styles.moreHeading}><span>MORE IN {category}</span><span>SCROLL →</span></div>
       <div className={styles.projectRail}>
-        {items.map((item, index) => (
+        {items.map((item) => (
           <article className={`${styles.railCard} ${styles[`rail${item.size[0].toUpperCase()}${item.size.slice(1)}`]}`} key={`${category}-${item.title}`}>
             <div className={`${styles.railVisual} ${item.artwork ? styles[`railArtwork${item.artwork[0].toUpperCase()}${item.artwork.slice(1)}`] : ""}`}>
-              {item.src ? <Image src={item.src} fill sizes="(max-width: 700px) 80vw, 430px" alt="" /> : <><span>{String(index + 1).padStart(2, "0")}</span><strong>{item.title}</strong></>}
+              {item.src ? <Image src={item.src} fill sizes="(max-width: 700px) 80vw, 520px" alt="" /> : <strong>{item.title}</strong>}
             </div>
             <h3>{item.title}</h3>
             <p>{item.category} / {item.year}</p>
           </article>
         ))}
+      </div>
+    </div>
+  );
+}
+
+function MediaLightbox({ images, initialIndex, label, onClose }: { images: string[]; initialIndex: number; label: string; onClose: () => void }) {
+  const [index, setIndex] = useState(initialIndex);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const move = (direction: number) => setIndex((current) => (current + direction + images.length) % images.length);
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+      if (event.key === "ArrowLeft" && images.length > 1) setIndex((current) => (current - 1 + images.length) % images.length);
+      if (event.key === "ArrowRight" && images.length > 1) setIndex((current) => (current + 1) % images.length);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [images.length, onClose]);
+
+  return (
+    <div className={styles.lightbox} role="dialog" aria-modal="true" aria-label={label} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <div className={styles.lightboxPanel}>
+        <div className={styles.lightboxTop}><span>{label}</span><span>{String(index + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span></div>
+        <div className={styles.lightboxImage}><Image src={images[index]} fill sizes="94vw" alt={`${label}, pieza ${index + 1}`} priority /></div>
+        {images.length > 1 && <div className={styles.lightboxNavigation}><button type="button" onClick={() => move(-1)} aria-label="Pieza anterior">←</button><button type="button" onClick={() => move(1)} aria-label="Pieza siguiente">→</button></div>}
+        <button className={styles.lightboxClose} ref={closeButtonRef} type="button" onClick={onClose} aria-label="Cerrar imagen">CLOSE ×</button>
       </div>
     </div>
   );
@@ -150,13 +184,18 @@ function StoryPhone() {
   );
 }
 
-function SocialFeed() {
+function SocialFeed({ onOpen }: { onOpen: (images: string[], index: number, label: string) => void }) {
+  const openPost = (index: number) => {
+    if (index <= 2) onOpen(vicioFeed.slice(0, 3), index, "VICIO — TOP 3 BURGERS");
+    else onOpen([vicioFeed[index]], 0, `VICIO — POST ${String(index + 1).padStart(2, "0")}`);
+  };
+
   return (
     <div className={styles.feedViewport} aria-label="Feed animado de VICIO">
       <div className={styles.feedTrack}>
         {[0, 1].map((sequence) => (
           <div className={styles.feedSequence} aria-hidden={sequence === 1} key={sequence}>
-            {vicioFeed.map((src, index) => <div className={styles.feedPost} key={`${sequence}-${src}`}><Image src={src} fill sizes="(max-width: 700px) 31vw, 190px" alt={sequence === 0 ? `Posteo ${index + 1} de VICIO` : ""} /></div>)}
+            {vicioFeed.map((src, index) => <button className={styles.feedPost} type="button" tabIndex={sequence === 1 ? -1 : 0} onClick={() => openPost(index)} aria-label={`Ampliar posteo ${index + 1} de VICIO${index <= 2 ? ", carrusel Top 3 Burgers" : ""}`} key={`${sequence}-${src}`}><Image src={src} fill sizes="(max-width: 700px) 31vw, 230px" alt={sequence === 0 ? `Posteo ${index + 1} de VICIO` : ""} /><span aria-hidden="true">↗</span></button>)}
           </div>
         ))}
       </div>
@@ -165,6 +204,7 @@ function SocialFeed() {
 }
 
 function SocialMediaSection() {
+  const [lightbox, setLightbox] = useState<{ images: string[]; index: number; label: string } | null>(null);
   const railItems: RailItem[] = [
     { title: "VICIO", category: "SOCIAL MEDIA", year: "2025", size: "wide", src: "/projects/vicio/feed-02.jpg" },
     { title: "CONTENT SYSTEM", category: "SOCIAL MEDIA", year: "2025", size: "narrow", src: "/projects/vicio/story-03.jpg" },
@@ -174,20 +214,21 @@ function SocialMediaSection() {
 
   return (
     <section className={`${styles.projectSection} ${styles.darkSection} ${styles.socialSection}`} id="social-media" aria-labelledby="social-title">
-      <ProjectHeader number="03" label="SOCIAL MEDIA" first="SOCIAL" second="MEDIA" id="social-title" />
+      <ProjectHeader first="SOCIAL" second="MEDIA" id="social-title" />
       <div className={styles.socialProject} id="social-title-project">
         <div className={styles.caseCopy}>
-          <span className={styles.projectNumber}>01 / VICIO / 2025</span>
+          <span className={styles.projectNumber}>VICIO / 2025</span>
           <h3>A FEED WITH<br />AN APPETITE.</h3>
           <p>A dynamic content system designed for VICIO. The 4:5 grid keeps the feed recognizable while stories introduce a faster, more spontaneous rhythm.</p>
           <dl><div><dt>ROLE</dt><dd>Art direction · grid system · content design</dd></div><div><dt>DELIVERABLES</dt><dd>Feed posts · stories · promotional content</dd></div></dl>
         </div>
         <div className={styles.socialShowcase}>
-          <div className={styles.feedColumn}><div className={styles.feedLabel}><span>INSTAGRAM FEED</span><span>AUTO SCROLL ↓</span></div><SocialFeed /></div>
+          <div className={styles.feedColumn}><SocialFeed onOpen={(images, index, label) => setLightbox({ images, index, label })} /></div>
           <StoryPhone />
         </div>
       </div>
       <MoreRail category="SOCIAL MEDIA" items={railItems} dark />
+      {lightbox && <MediaLightbox key={`${lightbox.label}-${lightbox.index}`} images={lightbox.images} initialIndex={lightbox.index} label={lightbox.label} onClose={() => setLightbox(null)} />}
     </section>
   );
 }
@@ -243,10 +284,10 @@ function UxUiSection() {
 
   return (
     <section className={`${styles.projectSection} ${styles.uxSection}`} id="ux-ui" aria-labelledby="ux-title">
-      <ProjectHeader number="04" label="UX / UI DESIGN" first="UX / UI" second="DESIGN" id="ux-title" />
+      <ProjectHeader first="UX / UI" second="DESIGN" id="ux-title" />
       <article className={styles.uxProject} id="ux-title-project">
         <div className={styles.uxIntro}>
-          <div><span>01 / GREEN &amp; GO / 2026</span><h3>FROM LOCAL FARMS<br />TO YOUR DOOR.</h3></div>
+          <div><span>GREEN &amp; GO / 2026</span><h3>FROM LOCAL FARMS<br />TO YOUR DOOR.</h3></div>
           <div><p>End-to-end UX/UI for an organic-delivery product connecting sustainable producers with urban consumers. This demo shows how each future case can switch between desktop and mobile, according to the real project.</p><dl><div><dt>ROLE</dt><dd>UX research · information architecture · prototyping · UI system</dd></div><div><dt>FLOW</dt><dd>Discover · configure · schedule · checkout</dd></div></dl></div>
         </div>
         <ProductPrototype />
@@ -257,7 +298,7 @@ function UxUiSection() {
 }
 
 function BrandingSection() {
-  const galleryRef = useRef<HTMLDivElement>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const railItems: RailItem[] = [
     { title: "VNT AGENCIA", category: "BRAND IDENTITY", year: "2025", size: "wide", src: "/projects/vnt/mockup-sign.webp" },
     { title: "VNT SYSTEM", category: "BRAND IDENTITY", year: "2025", size: "narrow", src: "/projects/vnt/brand-pattern.webp" },
@@ -265,24 +306,22 @@ function BrandingSection() {
     { title: "NEXT PROJECT", category: "BRAND IDENTITY", year: "20—", size: "wide", artwork: "cream" },
   ];
 
-  const scrollGallery = (direction: number) => galleryRef.current?.scrollBy({ left: direction * galleryRef.current.clientWidth * 0.78, behavior: "smooth" });
-
   return (
     <section className={`${styles.projectSection} ${styles.darkSection} ${styles.brandSection}`} id="branding" aria-labelledby="brand-title">
-      <ProjectHeader number="05" label="BRAND IDENTITY" first="BRAND" second="IDENTITY" id="brand-title" />
+      <ProjectHeader first="BRAND" second="IDENTITY" id="brand-title" />
       <article className={styles.brandProject} id="brand-title-project">
         <div className={styles.brandCopy}>
-          <span>01 / VNT AGENCIA / 2025</span>
+          <span>VNT AGENCIA / 2025</span>
           <h3>AN IDENTITY BUILT<br />TO MOVE FORWARD.</h3>
           <p>Visual identity for a digital agency. The system turns the arrow-like symbol into a flexible language across communication, stationery and physical applications.</p>
-          <dl><div><dt>ROLE</dt><dd>Strategy · identity · visual system · applications</dd></div><div><dt>EXPLORE</dt><dd>Scroll horizontally or use the arrows.</dd></div></dl>
-          <div className={styles.brandControls}><button type="button" onClick={() => scrollGallery(-1)} aria-label="Ver pieza anterior">←</button><button type="button" onClick={() => scrollGallery(1)} aria-label="Ver pieza siguiente">→</button></div>
+          <dl><div><dt>ROLE</dt><dd>Strategy · identity · visual system · applications</dd></div></dl>
         </div>
-        <div className={styles.brandGallery} ref={galleryRef}>
-          {vntSlides.map((slide, index) => <figure className={`${styles.brandSlide} ${styles[`brandSlide${slide.width[0].toUpperCase()}${slide.width.slice(1)}`]}`} key={slide.src}><Image src={slide.src} fill sizes="(max-width: 700px) 84vw, 900px" alt={slide.alt} /><figcaption>{String(index + 1).padStart(2, "0")} / {slide.alt}</figcaption></figure>)}
+        <div className={styles.brandMosaic}>
+          {vntSlides.map((slide, index) => <button className={`${styles.brandTile} ${slide.fit === "contain" ? styles.brandTileContain : ""}`} type="button" onClick={() => setLightboxIndex(index)} aria-label={`Ampliar ${slide.alt}`} key={slide.src}><Image src={slide.src} fill sizes="(max-width: 700px) 88vw, 760px" alt={slide.alt} /><span aria-hidden="true">↗</span></button>)}
         </div>
       </article>
       <MoreRail category="BRAND IDENTITY" items={railItems} dark />
+      {lightboxIndex !== null && <MediaLightbox images={vntSlides.map((slide) => slide.src)} initialIndex={lightboxIndex} label="VNT — BRAND IDENTITY" onClose={() => setLightboxIndex(null)} />}
     </section>
   );
 }
@@ -317,10 +356,10 @@ function GraphicSystemsSection() {
 
   return (
     <section className={`${styles.projectSection} ${styles.darkSection} ${styles.graphicSection}`} id="graphic-systems" aria-labelledby="graphic-title">
-      <ProjectHeader number="06" label="GRAPHIC SYSTEMS" first="GRAPHIC" second="SYSTEMS" id="graphic-title" />
+      <ProjectHeader first="GRAPHIC" second="SYSTEMS" id="graphic-title" />
       <article className={styles.graphicProject} id="graphic-title-project">
         <div className={styles.graphicCopy}>
-          <span>01 / MULHOLLAND DR. / 2025</span>
+          <span>MULHOLLAND DR. / 2025</span>
           <h3>ONE CONCEPT.<br />A FAMILY OF PIECES.</h3>
           <p>A graphic deconstruction of the film, translating its fragmented narrative into a repeatable visual system. The window at the right lets each project hold one or many finished pieces.</p>
           <dl><div><dt>FORMAT</dt><dd>Posters · editorial pieces · typographic studies</dd></div><div><dt>SYSTEM</dt><dd>Cut · repeat · distort · reframe</dd></div></dl>
@@ -393,9 +432,8 @@ export default function Home() {
         <motion.h1 className={styles.heroTitle} id="portfolio-title" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}>PORTFOLIO</motion.h1>
         <HeroNavigation />
         <div className={styles.heroFooter}><span>25 // 26</span><span>[ SELECTED WORK ]</span></div>
+        <ContactTicker />
       </section>
-
-      <ContactTicker />
 
       <section className={styles.about} id="about" aria-labelledby="about-title">
         <motion.h2 className={styles.aboutTitle} id="about-title" initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.55 }}><span>THE</span><span>DESIGNER___</span></motion.h2>
