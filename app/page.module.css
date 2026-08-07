@@ -19,7 +19,7 @@
   justify-content: space-between;
   color: var(--wine-hero);
   font-family: var(--font-code), monospace;
-  font-size: 16px;
+  font-size: 21px;
   letter-spacing: 0.65px;
 }
 
@@ -51,7 +51,7 @@
   border-radius: 54px;
   filter: drop-shadow(0 12px 14px rgb(0 0 0 / 18%));
   font-family: var(--font-code), monospace;
-  font-size: 16px;
+  font-size: 21px;
   font-weight: 500;
   letter-spacing: 0.5px;
   transform: translateX(-50%);
@@ -87,7 +87,7 @@
   background: var(--charcoal);
   box-shadow: 0 12px 28px rgb(0 0 0 / 18%);
   font-family: var(--font-code), monospace;
-  font-size: 16px;
+  font-size: 21px;
   font-weight: 500;
   letter-spacing: 0.5px;
 }
@@ -189,7 +189,7 @@
   color: var(--cream);
   background: var(--wine);
   font-family: var(--font-code), monospace;
-  font-size: 16px;
+  font-size: 21px;
   font-weight: 500;
   letter-spacing: 1px;
 }
@@ -331,7 +331,7 @@
   display: flex;
   justify-content: space-between;
   font-family: var(--font-code), monospace;
-  font-size: 16px;
+  font-size: 21px;
   font-weight: 600;
   letter-spacing: 1px;
 }
@@ -368,7 +368,7 @@
 .brandIntro h3 {
   margin: 0 0 10px;
   font-family: var(--font-code), monospace;
-  font-size: 18px;
+  font-size: 23px;
   letter-spacing: 0.5px;
 }
 
@@ -381,10 +381,10 @@
   line-height: 1.45;
 }
 
-.caseMeta { font-size: 15px !important; }
+.caseMeta { font-size: 19px !important; }
 .caseCopy dl { display: grid; gap: 34px; margin: 74px 0 0; }
 .caseCopy dl div { display: grid; gap: 7px; }
-.caseCopy dt { font-size: 14px; font-weight: 600; }
+.caseCopy dt { font-size: 18px; font-weight: 600; }
 .caseCopy dd { margin: 0; font-size: 14px; font-weight: 300; }
 
 .socialSection {
@@ -396,26 +396,26 @@
 .caseCopy { padding-top: 4px; }
 .feedGrid { display: grid; max-width: 796px; aspect-ratio: 1; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .feedGrid div { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(12px, 1.4vw, 22px); overflow: hidden; }
-.feedGrid div span { font-family: var(--font-code), monospace; font-size: 14px; letter-spacing: 1px; }
+.feedGrid div span { font-family: var(--font-code), monospace; font-size: 18px; letter-spacing: 1px; }
 .feedGrid div strong { max-width: 85%; font-size: clamp(20px, 2.2vw, 38px); line-height: 0.92; letter-spacing: -1.5px; }
 .feedGrid div:nth-child(odd), .storyGrid div:nth-child(odd) { color: var(--cream); background: var(--wine); }
 .feedGrid div:nth-child(even), .storyGrid div:nth-child(even) { color: var(--wine); background: var(--project-blue); }
-.visualCaption { display: flex; max-width: 796px; justify-content: space-between; margin: 18px 0 16px; font-size: 15px; font-weight: 600; }
+.visualCaption { display: flex; max-width: 796px; justify-content: space-between; margin: 18px 0 16px; font-size: 19px; font-weight: 600; }
 .storyGrid { display: grid; max-width: 590px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .storyGrid div { display: grid; aspect-ratio: 3 / 5; border-radius: 6px; place-items: center; }
 .storyGrid div:nth-child(2) { transform: translateY(34px); }
-.storyGrid span { font-family: var(--font-code), monospace; font-size: clamp(15px, 1.4vw, 22px); letter-spacing: 2px; writing-mode: vertical-rl; }
+.storyGrid span { font-family: var(--font-code), monospace; font-size: clamp(19px, 1.8vw, 28px); letter-spacing: 2px; writing-mode: vertical-rl; }
 
 .moreProjects { padding-top: 68px; margin-top: 68px !important; border-top: 1px solid rgb(89 27 48 / 35%); }
-.moreHeading { display: flex; justify-content: space-between; margin-bottom: 28px; font-size: 16px; font-weight: 600; }
+.moreHeading { display: flex; justify-content: space-between; margin-bottom: 28px; font-size: 21px; font-weight: 600; }
 .projectRail { display: flex; gap: 24px; padding-bottom: 18px; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-color: var(--wine) transparent; }
 .railCard { flex: 0 0 300px; }
 .railVisual { display: flex; height: 260px; align-items: flex-end; padding: 18px; border-radius: 2px; }
-.railVisual span { font-family: var(--font-code), monospace; font-size: 14px; letter-spacing: 0.5px; }
+.railVisual span { font-family: var(--font-code), monospace; font-size: 18px; letter-spacing: 0.5px; }
 .wineBlock { color: var(--project-cream); background: var(--wine); }
 .blueBlock { color: var(--wine); background: var(--project-blue); }
-.railCard h3 { margin: 14px 0 5px; font-size: 15px; }
-.railCard > p { margin: 0; font-size: 14px; }
+.railCard h3 { margin: 14px 0 5px; font-size: 19px; }
+.railCard > p { margin: 0; font-size: 18px; }
 
 .socialRail { border-top-color: rgb(242 239 235 / 45%); }
 
@@ -450,19 +450,19 @@
 .phoneMockup { position: relative; display: grid; aspect-ratio: 10 / 21; padding: 18px; overflow: hidden; border-radius: 18px; color: var(--cream); background: var(--wine); place-items: start; }
 .phoneStep:nth-child(even) .phoneMockup { background: var(--project-blue); }
 .phoneStep:nth-child(even) .phoneMockup { color: var(--wine); }
-.phoneMockup span { font-family: var(--font-code), monospace; font-size: 14px; letter-spacing: 1px; }
+.phoneMockup span { font-family: var(--font-code), monospace; font-size: 18px; letter-spacing: 1px; }
 .phoneMockup i { position: absolute; right: -28%; bottom: -6%; width: 110%; aspect-ratio: 1; border: 1px solid currentColor; border-radius: 50%; }
-.phoneStep > p { margin: 16px 0 0; font-family: var(--font-code), monospace; font-size: 14px; font-weight: 600; letter-spacing: 1px; }
+.phoneStep > p { margin: 16px 0 0; font-family: var(--font-code), monospace; font-size: 18px; font-weight: 600; letter-spacing: 1px; }
 .caseFacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px; margin-top: 82px !important; }
-.caseFacts h3 { margin: 0 0 8px; font-size: 15px; }
+.caseFacts h3 { margin: 0 0 8px; font-size: 19px; }
 .caseFacts p { margin: 0; }
 
 .brandSection { min-height: 1900px; }
 .brandIntro { margin-top: 28px !important; }
-.brandIntro p { margin: 0; font-size: 14px; font-weight: 600; }
+.brandIntro p { margin: 0; font-size: 18px; font-weight: 600; }
 .brandBoard { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; margin-top: 46px !important; }
 .brandBoard > div { position: relative; min-height: 360px; padding: 18px; border-radius: 2px; }
-.brandBoard span { position: absolute; left: 18px; bottom: 18px; font-family: var(--font-code), monospace; font-size: 14px; letter-spacing: 1px; }
+.brandBoard span { position: absolute; left: 18px; bottom: 18px; font-family: var(--font-code), monospace; font-size: 18px; letter-spacing: 1px; }
 .brandLogo { display: grid; grid-column: span 6; color: var(--project-cream); background: var(--wine); place-items: center; }
 .brandLogo strong { font-size: 108px; letter-spacing: -4px; }
 .palettePanel { grid-column: span 6; }
@@ -480,19 +480,19 @@
 
 .graphicSection { min-height: 2100px; }
 .editorialProject, .tarotProject { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(60px, 12vw, 240px); padding-top: 30px; margin-top: 28px !important; border-top: 1px solid rgb(89 27 48 / 35%); }
-.editorialCopy h3 { margin: 0 0 30px; font-size: 16px; }
+.editorialCopy h3 { margin: 0 0 30px; font-size: 21px; }
 .editorialCopy p { max-width: 420px; margin: 0; font-size: 18px; }
-.editorialCopy > span { display: block; margin-top: 90px; font-size: 14px; }
+.editorialCopy > span { display: block; margin-top: 90px; font-size: 18px; }
 .posterMockup { position: relative; display: flex; width: min(100%, 520px); aspect-ratio: 52 / 76; flex-direction: column; justify-content: center; padding: 40px; justify-self: end; color: var(--cream); background: var(--charcoal); }
 .posterMockup strong { font-size: clamp(54px, 5vw, 86px); line-height: 0.82; letter-spacing: -4px; transform: rotate(-8deg); }
-.posterMockup i { position: absolute; top: 28px; right: 24px; font-family: var(--font-code), monospace; font-size: 14px; font-style: normal; letter-spacing: 1px; }
-.posterMockup span { position: absolute; left: 18px; bottom: 18px; font-family: var(--font-code), monospace; font-size: 14px; }
+.posterMockup i { position: absolute; top: 28px; right: 24px; font-family: var(--font-code), monospace; font-size: 18px; font-style: normal; letter-spacing: 1px; }
+.posterMockup span { position: absolute; left: 18px; bottom: 18px; font-family: var(--font-code), monospace; font-size: 18px; }
 .tarotProject { margin-top: 58px !important; }
 .tarotCards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; }
 .tarotCards div { display: grid; aspect-ratio: 17 / 30; border: 1px solid rgb(79 12 40 / 40%); border-radius: 8px; color: var(--wine); background: var(--project-blue); place-items: center; }
 .tarotCards div:nth-child(even) { color: var(--cream); background: var(--wine); transform: translateY(28px); }
 .tarotCards span { font-family: var(--font-display); font-size: clamp(36px, 4vw, 64px); }
-.tarotCaption { display: block; margin-top: 16px; font-size: 14px; }
+.tarotCaption { display: block; margin-top: 16px; font-size: 18px; }
 
 .contactSection {
   position: relative;
@@ -506,9 +506,9 @@
 .contactSection > p,
 .contactSection h2,
 .contactLinks { width: 100%; max-width: 1440px; margin-inline: auto; }
-.contactSection > p { font-family: var(--font-code), monospace; font-size: 16px; letter-spacing: 1px; }
+.contactSection > p { font-family: var(--font-code), monospace; font-size: 21px; letter-spacing: 1px; }
 .contactSection h2 { margin-top: 70px; font-size: clamp(82px, 10vw, 166px); line-height: 0.82; letter-spacing: -5px; }
-.contactLinks { display: flex; justify-content: space-between; margin-top: 90px; font-family: var(--font-code), monospace; font-size: 17px; }
+.contactLinks { display: flex; justify-content: space-between; margin-top: 90px; font-family: var(--font-code), monospace; font-size: 22px; }
 
 @media (max-width: 980px) {
   .aboutGrid { grid-template-columns: minmax(220px, 0.8fr) 1.2fr; }
