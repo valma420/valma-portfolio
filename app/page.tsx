@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./page.module.css";
 
 const categories = [
@@ -22,7 +22,21 @@ const tools = [
   { name: "Canva", image: "/assets/canva.png" },
 ];
 
+const vicioFeed = Array.from({ length: 12 }, (_, index) => `/projects/vicio/feed-${String(index + 1).padStart(2, "0")}.jpg`);
+const vicioStories = Array.from({ length: 4 }, (_, index) => `/projects/vicio/story-${String(index + 1).padStart(2, "0")}.jpg`);
+
+const vntSlides = [
+  { src: "/projects/vnt/brand-logo.webp", alt: "Logotipo de VNT Agencia", width: "wide" },
+  { src: "/projects/vnt/brand-symbol.webp", alt: "Símbolo de VNT Agencia", width: "square" },
+  { src: "/projects/vnt/brand-pattern.webp", alt: "Patrón gráfico de VNT Agencia", width: "portrait" },
+  { src: "/projects/vnt/mockup-sign.webp", alt: "Cartel exterior de VNT Agencia", width: "wide" },
+  { src: "/projects/vnt/mockup-stickers.webp", alt: "Stickers de VNT Agencia", width: "wide" },
+  { src: "/projects/vnt/mockup-card.webp", alt: "Tarjetas de VNT Agencia", width: "wide" },
+  { src: "/projects/vnt/mockup-tote.webp", alt: "Tote bag de VNT Agencia", width: "portrait" },
+] as const;
+
 type ActiveSection = "work" | "about" | "contact";
+type RailItem = { title: string; category: string; year: string; size: "narrow" | "medium" | "wide"; src?: string; artwork?: "wine" | "sky" | "cream" };
 
 function WorkMenu({ active, hero = false }: { active: boolean; hero?: boolean }) {
   return (
@@ -31,9 +45,7 @@ function WorkMenu({ active, hero = false }: { active: boolean; hero?: boolean })
         WORK <span aria-hidden="true">▾</span>
       </summary>
       <div className={styles.categoryMenu}>
-        {categories.map((category) => (
-          <a href={category.href} key={category.href}>{category.label}</a>
-        ))}
+        {categories.map((category) => <a href={category.href} key={category.href}>{category.label}</a>)}
       </div>
     </details>
   );
@@ -52,7 +64,7 @@ function Navigation({ active }: { active: ActiveSection }) {
 function HeroNavigation() {
   return (
     <nav className={styles.heroNavigation} aria-label="Entrada al portfolio">
-      <Image className={styles.heroLogo} src="/assets/valma-logo.png" width={110} height={27} alt="VALMA" priority />
+      <Image className={styles.heroLogo} src="/assets/valma-logo.webp" width={1200} height={296} alt="VALMA" priority />
       <span className={styles.heroNavSpacer} aria-hidden="true" />
       <WorkMenu active={false} hero />
       <a className={`${styles.navLink} ${styles.heroNavLink}`} href="#about">ABOUT</a>
@@ -64,9 +76,7 @@ function HeroNavigation() {
 function FixedNavigation({ active, inverted }: { active: ActiveSection; inverted: boolean }) {
   return (
     <motion.div className={`${styles.fixedNavigation} ${inverted ? styles.fixedNavigationInverted : ""}`} initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
-      <a className={styles.fixedHome} href="#home" aria-label="Volver al inicio">
-        <Image src="/assets/star.png" width={29} height={33} alt="" />
-      </a>
+      <a className={styles.fixedHome} href="#home" aria-label="Volver al inicio"><Image src="/assets/star.png" width={29} height={33} alt="" /></a>
       <Navigation active={active} />
     </motion.div>
   );
@@ -82,14 +92,7 @@ function ContactTicker() {
     </span>
   ));
 
-  return (
-    <div className={styles.ticker} aria-label="Datos de contacto">
-      <div className={styles.tickerTrack}>
-        <div className={styles.tickerSequence}>{items}</div>
-        <div className={styles.tickerSequence} aria-hidden="true">{items}</div>
-      </div>
-    </div>
-  );
+  return <div className={styles.ticker} aria-label="Datos de contacto"><div className={styles.tickerTrack}><div className={styles.tickerSequence}>{items}</div><div className={styles.tickerSequence} aria-hidden="true">{items}</div></div></div>;
 }
 
 function ProjectHeader({ number, label, first, second, id }: { number: string; label: string; first: string; second: string; id: string }) {
@@ -97,29 +100,23 @@ function ProjectHeader({ number, label, first, second, id }: { number: string; l
     <header className={styles.projectHeader}>
       <div className={styles.projectEyebrow}><span>( {number} )</span><span>{label}</span></div>
       <h2 id={id}><span>{first}</span><span>{second}</span></h2>
+      <a href={`#${id}-project`} className={styles.projectCue}>VIEW PROJECT ↓</a>
     </header>
   );
 }
 
-function MoreRail({ category, featured, type, variant }: { category: string; featured: string; type: string; variant: "social" | "ux" | "brand" | "graphic" }) {
-  const variantClass = {
-    social: styles.socialRail,
-    ux: styles.uxRail,
-    brand: styles.brandRail,
-    graphic: styles.graphicRail,
-  }[variant];
-
+function MoreRail({ category, items, dark = false }: { category: string; items: RailItem[]; dark?: boolean }) {
   return (
-    <div className={`${styles.moreProjects} ${variantClass}`}>
+    <div className={`${styles.moreProjects} ${dark ? styles.moreProjectsDark : ""}`}>
       <div className={styles.moreHeading}><span>MORE IN {category}</span><span>SCROLL →</span></div>
       <div className={styles.projectRail}>
-        {[featured, "ADD PROJECT", "ADD PROJECT", "ADD PROJECT"].map((name, index) => (
-          <article className={styles.railCard} key={`${category}-${index}`}>
-            <div className={`${styles.railVisual} ${index % 2 ? styles.wineBlock : styles.blueBlock}`}>
-              {index > 0 && <span>[ + ADD CASE ]</span>}
+        {items.map((item, index) => (
+          <article className={`${styles.railCard} ${styles[`rail${item.size[0].toUpperCase()}${item.size.slice(1)}`]}`} key={`${category}-${item.title}`}>
+            <div className={`${styles.railVisual} ${item.artwork ? styles[`railArtwork${item.artwork[0].toUpperCase()}${item.artwork.slice(1)}`] : ""}`}>
+              {item.src ? <Image src={item.src} fill sizes="(max-width: 700px) 80vw, 430px" alt="" /> : <><span>{String(index + 1).padStart(2, "0")}</span><strong>{item.title}</strong></>}
             </div>
-            <h3>{String(index + 2).padStart(2, "0")} · {name}</h3>
-            <p>{type} / {index === 0 ? "2025" : "20—"}</p>
+            <h3>{item.title}</h3>
+            <p>{item.category} / {item.year}</p>
           </article>
         ))}
       </div>
@@ -127,99 +124,210 @@ function MoreRail({ category, featured, type, variant }: { category: string; fea
   );
 }
 
-function SocialMediaSection() {
-  const feedLabels = ["NO / RULES", "MENU", "DROP 02", "HOT / NOW", "MADRID", "PROMO"];
+function StoryPhone() {
+  const [storyIndex, setStoryIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setStoryIndex((current) => (current + 1) % vicioStories.length), 3600);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const move = (direction: number) => setStoryIndex((current) => (current + direction + vicioStories.length) % vicioStories.length);
 
   return (
-    <section className={`${styles.projectSection} ${styles.socialSection}`} id="social-media" aria-labelledby="social-title">
+    <div className={styles.storyColumn}>
+      <div className={styles.phoneLabel}><span>STORIES</span><span>{String(storyIndex + 1).padStart(2, "0")} / 04</span></div>
+      <div className={styles.storyPhone}>
+        <div className={styles.phoneNotch} />
+        <Image key={vicioStories[storyIndex]} src={vicioStories[storyIndex]} fill sizes="280px" alt={`Historia ${storyIndex + 1} de VICIO`} />
+        <div className={styles.storyProgress}>{vicioStories.map((_, index) => <i className={index === storyIndex ? styles.storyProgressActive : ""} key={index} />)}</div>
+      </div>
+      <div className={styles.carouselControls}>
+        <button type="button" onClick={() => move(-1)} aria-label="Historia anterior">←</button>
+        <button type="button" onClick={() => move(1)} aria-label="Historia siguiente">→</button>
+      </div>
+    </div>
+  );
+}
+
+function SocialFeed() {
+  return (
+    <div className={styles.feedViewport} aria-label="Feed animado de VICIO">
+      <div className={styles.feedTrack}>
+        {[0, 1].map((sequence) => (
+          <div className={styles.feedSequence} aria-hidden={sequence === 1} key={sequence}>
+            {vicioFeed.map((src, index) => <div className={styles.feedPost} key={`${sequence}-${src}`}><Image src={src} fill sizes="(max-width: 700px) 31vw, 190px" alt={sequence === 0 ? `Posteo ${index + 1} de VICIO` : ""} /></div>)}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function SocialMediaSection() {
+  const railItems: RailItem[] = [
+    { title: "VICIO", category: "SOCIAL MEDIA", year: "2025", size: "wide", src: "/projects/vicio/feed-02.jpg" },
+    { title: "CONTENT SYSTEM", category: "SOCIAL MEDIA", year: "2025", size: "narrow", src: "/projects/vicio/story-03.jpg" },
+    { title: "NEXT CAMPAIGN", category: "SOCIAL MEDIA", year: "20—", size: "medium", artwork: "sky" },
+    { title: "NEXT PROJECT", category: "SOCIAL MEDIA", year: "20—", size: "wide", artwork: "cream" },
+  ];
+
+  return (
+    <section className={`${styles.projectSection} ${styles.darkSection} ${styles.socialSection}`} id="social-media" aria-labelledby="social-title">
       <ProjectHeader number="03" label="SOCIAL MEDIA" first="SOCIAL" second="MEDIA" id="social-title" />
-      <div className={styles.socialCampaign}>
+      <div className={styles.socialProject} id="social-title-project">
         <div className={styles.caseCopy}>
-          <h3>— VICIO&nbsp; / &nbsp;2025</h3>
-          <p className={styles.caseMeta}>@GANASDEVICIO · INSTAGRAM FEED SYSTEM</p>
-          <p>A campaign system made to move fast: a loud feed, vertical stories and promotional pieces sharing one unmistakable attitude.</p>
-          <dl><div><dt>ROLE</dt><dd>Art direction · grid system · content design</dd></div><div><dt>OUTCOME</dt><dd>9-post grid · carousels · promo stories</dd></div></dl>
+          <span className={styles.projectNumber}>01 / VICIO / 2025</span>
+          <h3>A FEED WITH<br />AN APPETITE.</h3>
+          <p>A dynamic content system designed for VICIO. The 4:5 grid keeps the feed recognizable while stories introduce a faster, more spontaneous rhythm.</p>
+          <dl><div><dt>ROLE</dt><dd>Art direction · grid system · content design</dd></div><div><dt>DELIVERABLES</dt><dd>Feed posts · stories · promotional content</dd></div></dl>
         </div>
-        <div className={styles.campaignCanvas}>
-          <div className={styles.campaignHero}><span>01 / REEL COVER</span><strong>VICIO<br />IS A<br />MOOD.</strong><i>↗</i></div>
-          <div className={styles.feedMosaic}>{feedLabels.map((label, index) => <div key={label}><span>{String(index + 2).padStart(2, "0")}</span><strong>{label}</strong></div>)}</div>
-          <div className={styles.storyStack}>{["BOLD", "FAST", "LOUD"].map((label, index) => <div key={label} style={{ "--story-index": index } as CSSProperties}><span>{label}</span></div>)}</div>
-          <p className={styles.campaignCaption}>[ FEED · REELS · STORIES · ALWAYS ON ]</p>
+        <div className={styles.socialShowcase}>
+          <div className={styles.feedColumn}><div className={styles.feedLabel}><span>INSTAGRAM FEED</span><span>AUTO SCROLL ↓</span></div><SocialFeed /></div>
+          <StoryPhone />
         </div>
       </div>
-      <MoreRail category="SOCIAL MEDIA" featured="VICIO — STORIES" type="SOCIAL" variant="social" />
+      <MoreRail category="SOCIAL MEDIA" items={railItems} dark />
     </section>
   );
 }
 
-function UxUiSection() {
-  const steps = ["DISCOVER", "DEFINE", "PROTOTYPE", "VALIDATE"];
+const uxScreens = [
+  { eyebrow: "DISCOVER", title: "Your weekly selection.", copy: "Fresh produce from independent farms, delivered when it works for you.", action: "EXPLORE BASKETS" },
+  { eyebrow: "CHOOSE", title: "Build your basket.", copy: "Select a size and adapt every delivery to your routine.", action: "CHOOSE MEDIUM" },
+  { eyebrow: "SCHEDULE", title: "Pick a delivery day.", copy: "Available windows update according to your neighborhood.", action: "THURSDAY · 18:00" },
+  { eyebrow: "CHECKOUT", title: "Ready for the week.", copy: "Review your order, delivery information and payment before confirming.", action: "CONFIRM ORDER" },
+];
+
+function ProductPrototype() {
+  const [step, setStep] = useState(0);
+  const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
+  const screen = uxScreens[step];
+
+  const move = (direction: number) => setStep((current) => (current + direction + uxScreens.length) % uxScreens.length);
+
   return (
-    <section className={`${styles.projectSection} ${styles.uxSection}`} id="ux-ui" aria-labelledby="ux-title">
-      <ProjectHeader number="04" label="UX / UI DESIGN" first="UX / UI" second="DESIGN" id="ux-title" />
-      <div className={styles.uxIntro}>
-        <h3>— GREEN &amp; GO&nbsp; / &nbsp;2026</h3>
-        <p>End-to-end UX/UI for an organic-delivery app connecting sustainable producers with urban consumers. Below: the core user flow, from onboarding to checkout.</p>
+    <div className={styles.prototypeArea}>
+      <div className={styles.prototypeToolbar}>
+        <div><button className={device === "desktop" ? styles.selectedControl : ""} type="button" onClick={() => setDevice("desktop")}>DESKTOP</button><button className={device === "mobile" ? styles.selectedControl : ""} type="button" onClick={() => setDevice("mobile")}>MOBILE</button></div>
+        <span>CLICK TO NAVIGATE THE FLOW</span>
       </div>
-      <div className={styles.uxCaseStudy}>
-        <div className={styles.productWindow}>
-          <div className={styles.windowBar}><span>GREEN&amp;GO / PRODUCT VIEW</span><span>•••</span></div>
-          <div className={styles.windowBody}>
-            <aside><strong>G&amp;G</strong><span>SHOP</span><span>FARMS</span><span>ORDERS</span></aside>
-            <div className={styles.productContent}>
-              <div className={styles.productImage}><span>ORGANIC<br />BASKET</span></div>
-              <div className={styles.productInfo}><p>WEEKLY SELECTION</p><strong>Fresh from nearby farms.</strong><span>Choose size</span><div><i>S</i><i>M</i><i>L</i></div><button type="button">ADD TO CART ↗</button></div>
+      <div className={`${styles.deviceStage} ${device === "mobile" ? styles.deviceStageMobile : ""}`}>
+        <div className={`${styles.productDevice} ${device === "mobile" ? styles.productPhone : styles.productDesktop}`}>
+          <div className={styles.deviceChrome}><i /><i /><i /><span>greenandgo.app</span></div>
+          <div className={styles.prototypeScreen}>
+            <header><strong>G&amp;G</strong><nav>SHOP&nbsp;&nbsp;&nbsp; FARMS&nbsp;&nbsp;&nbsp; ACCOUNT</nav></header>
+            <div className={styles.prototypeContent}>
+              <div className={styles.prototypeImage}><span>{String(step + 1).padStart(2, "0")}</span><i /></div>
+              <div className={styles.prototypeCopy}><span>{screen.eyebrow}</span><h4>{screen.title}</h4><p>{screen.copy}</p><button type="button" onClick={() => move(1)}>{screen.action} →</button></div>
             </div>
           </div>
         </div>
-        <ol className={styles.processSteps}>{steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><strong>{step}</strong><p>{["Research, interviews and friction map.", "Journey, priorities and product logic.", "Flows, interface and component system.", "Testing, iteration and final handoff."][index]}</p></li>)}</ol>
       </div>
-      <div className={styles.uxFlow}><div className={styles.miniPhone}><span>01</span><i /></div><span>→</span><div className={styles.miniPhone}><span>02</span><i /></div><span>→</span><div className={styles.miniPhone}><span>03</span><i /></div><div className={styles.flowNote}><strong>CORE FLOW</strong><p>Browse → configure → checkout</p></div></div>
-      <div className={styles.caseFacts}>
-        <div><h3>CHALLENGE</h3><p>Connect two audiences in one flow while keeping the interface fresh, simple and trustworthy.</p></div>
-        <div><h3>MY ROLE</h3><p>UX research · information architecture · wireframing · UI system.</p></div>
-        <div><h3>OUTCOME</h3><p>A functional, simple journey built on a cohesive component system.</p></div>
+      <div className={styles.prototypeNavigation}>
+        <button type="button" onClick={() => move(-1)}>← PREVIOUS</button>
+        <div>{uxScreens.map((_, index) => <button className={index === step ? styles.prototypeDotActive : ""} type="button" onClick={() => setStep(index)} aria-label={`Ir al paso ${index + 1}`} key={index} />)}</div>
+        <button type="button" onClick={() => move(1)}>NEXT →</button>
       </div>
-      <MoreRail category="UX / UI" featured="GREEN & GO — FLOWS" type="UX/UI" variant="ux" />
+    </div>
+  );
+}
+
+function UxUiSection() {
+  const railItems: RailItem[] = [
+    { title: "GREEN & GO", category: "UX / UI", year: "2026", size: "wide", artwork: "sky" },
+    { title: "MOBILE APP", category: "UX / UI", year: "2025", size: "narrow", artwork: "wine" },
+    { title: "WEB PLATFORM", category: "UX / UI", year: "2025", size: "wide", artwork: "cream" },
+    { title: "NEXT PRODUCT", category: "UX / UI", year: "20—", size: "medium", artwork: "sky" },
+  ];
+
+  return (
+    <section className={`${styles.projectSection} ${styles.uxSection}`} id="ux-ui" aria-labelledby="ux-title">
+      <ProjectHeader number="04" label="UX / UI DESIGN" first="UX / UI" second="DESIGN" id="ux-title" />
+      <article className={styles.uxProject} id="ux-title-project">
+        <div className={styles.uxIntro}>
+          <div><span>01 / GREEN &amp; GO / 2026</span><h3>FROM LOCAL FARMS<br />TO YOUR DOOR.</h3></div>
+          <div><p>End-to-end UX/UI for an organic-delivery product connecting sustainable producers with urban consumers. This demo shows how each future case can switch between desktop and mobile, according to the real project.</p><dl><div><dt>ROLE</dt><dd>UX research · information architecture · prototyping · UI system</dd></div><div><dt>FLOW</dt><dd>Discover · configure · schedule · checkout</dd></div></dl></div>
+        </div>
+        <ProductPrototype />
+      </article>
+      <MoreRail category="UX / UI" items={railItems} />
     </section>
   );
 }
 
 function BrandingSection() {
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const railItems: RailItem[] = [
+    { title: "VNT AGENCIA", category: "BRAND IDENTITY", year: "2025", size: "wide", src: "/projects/vnt/mockup-sign.webp" },
+    { title: "VNT SYSTEM", category: "BRAND IDENTITY", year: "2025", size: "narrow", src: "/projects/vnt/brand-pattern.webp" },
+    { title: "NEXT IDENTITY", category: "BRAND IDENTITY", year: "20—", size: "medium", artwork: "sky" },
+    { title: "NEXT PROJECT", category: "BRAND IDENTITY", year: "20—", size: "wide", artwork: "cream" },
+  ];
+
+  const scrollGallery = (direction: number) => galleryRef.current?.scrollBy({ left: direction * galleryRef.current.clientWidth * 0.78, behavior: "smooth" });
+
   return (
-    <section className={`${styles.projectSection} ${styles.brandSection}`} id="branding" aria-labelledby="brand-title">
+    <section className={`${styles.projectSection} ${styles.darkSection} ${styles.brandSection}`} id="branding" aria-labelledby="brand-title">
       <ProjectHeader number="05" label="BRAND IDENTITY" first="BRAND" second="IDENTITY" id="brand-title" />
-      <div className={styles.brandIntro}><h3>— THE SLOW KALE (tsk)&nbsp; / &nbsp;2025</h3><p>IDENTITY &amp; PACKAGING SYSTEM · COLD-PRESSED JUICES FOR ATHLETES</p></div>
-      <div className={styles.brandWorld}>
-        <div className={styles.brandMarkStage}><span>PRIMARY MARK / 01</span><strong>tsk_</strong><p>slow fuel<br />for fast bodies</p></div>
-        <div className={styles.brandPalette}><span>COLOR CODE</span>{["wine", "cream", "blue", "dark"].map((color, index) => <i className={styles[color]} key={color}><b>0{index + 1}</b></i>)}</div>
-        <div className={styles.brandTypeSpecimen}><span>TYPE SYSTEM</span><strong>Aa</strong><p>Energy in motion.<br />abcdefghijklmnop</p></div>
-        <div className={styles.packagingStage}><span>PACKAGING FAMILY</span><div className={styles.bottleRow}>{["01", "02", "03"].map(value => <div key={value}><i /><strong>tsk_</strong><small>{value}</small></div>)}</div></div>
-        <div className={styles.brandApplications}><div><span>SOCIAL</span><strong>MOVE<br />SLOW.</strong></div><div><span>LABEL</span><strong>100%<br />PLANT.</strong></div></div>
-      </div>
-      <div className={styles.caseFacts}>
-        <div><h3>CHALLENGE</h3><p>Balance health, performance and a modern edge across a growing product line.</p></div>
-        <div><h3>MY ROLE</h3><p>Brand identity · packaging · modular label system.</p></div>
-        <div><h3>OUTCOME</h3><p>A cohesive visual narrative built on chromatic coding and minimalist type.</p></div>
-      </div>
-      <MoreRail category="BRAND IDENTITY" featured="THE SLOW KALE — APPS" type="BRAND" variant="brand" />
+      <article className={styles.brandProject} id="brand-title-project">
+        <div className={styles.brandCopy}>
+          <span>01 / VNT AGENCIA / 2025</span>
+          <h3>AN IDENTITY BUILT<br />TO MOVE FORWARD.</h3>
+          <p>Visual identity for a digital agency. The system turns the arrow-like symbol into a flexible language across communication, stationery and physical applications.</p>
+          <dl><div><dt>ROLE</dt><dd>Strategy · identity · visual system · applications</dd></div><div><dt>EXPLORE</dt><dd>Scroll horizontally or use the arrows.</dd></div></dl>
+          <div className={styles.brandControls}><button type="button" onClick={() => scrollGallery(-1)} aria-label="Ver pieza anterior">←</button><button type="button" onClick={() => scrollGallery(1)} aria-label="Ver pieza siguiente">→</button></div>
+        </div>
+        <div className={styles.brandGallery} ref={galleryRef}>
+          {vntSlides.map((slide, index) => <figure className={`${styles.brandSlide} ${styles[`brandSlide${slide.width[0].toUpperCase()}${slide.width.slice(1)}`]}`} key={slide.src}><Image src={slide.src} fill sizes="(max-width: 700px) 84vw, 900px" alt={slide.alt} /><figcaption>{String(index + 1).padStart(2, "0")} / {slide.alt}</figcaption></figure>)}
+        </div>
+      </article>
+      <MoreRail category="BRAND IDENTITY" items={railItems} dark />
     </section>
   );
 }
 
-function GraphicSystemsSection() {
+const graphicSlides = [
+  { title: "MULHOLLAND", meta: "FILM POSTER / 01", className: "graphicMulholland" },
+  { title: "DISTORT", meta: "TYPOGRAPHIC STUDY / 02", className: "graphicDistort" },
+  { title: "FRAME 03", meta: "EDITORIAL VARIATION / 03", className: "graphicFrame" },
+] as const;
+
+function GraphicCarousel() {
+  const [slide, setSlide] = useState(0);
+  const current = graphicSlides[slide];
+  const move = (direction: number) => setSlide((value) => (value + direction + graphicSlides.length) % graphicSlides.length);
+
   return (
-    <section className={`${styles.projectSection} ${styles.graphicSection}`} id="graphic-systems" aria-labelledby="graphic-title">
+    <div className={styles.graphicViewer}>
+      <div className={styles.graphicViewerTop}><span>{current.meta}</span><span>{String(slide + 1).padStart(2, "0")} / {String(graphicSlides.length).padStart(2, "0")}</span></div>
+      <div className={`${styles.graphicPiece} ${styles[current.className]}`}><span>{current.title}</span><strong>{current.title === "MULHOLLAND" ? <>MUL<br />HOLL<br />AND.</> : current.title}</strong><i>VALMA / GRAPHIC SYSTEM</i></div>
+      <div className={styles.graphicControls}><button type="button" onClick={() => move(-1)}>← PREVIOUS</button><button type="button" onClick={() => move(1)}>NEXT →</button></div>
+    </div>
+  );
+}
+
+function GraphicSystemsSection() {
+  const railItems: RailItem[] = [
+    { title: "MULHOLLAND DR.", category: "GRAPHIC SYSTEM", year: "2025", size: "narrow", artwork: "wine" },
+    { title: "ESOTERIC KIT", category: "GRAPHIC SYSTEM", year: "2025", size: "wide", artwork: "sky" },
+    { title: "EDITORIAL SERIES", category: "GRAPHIC SYSTEM", year: "2024", size: "medium", artwork: "cream" },
+    { title: "NEXT SYSTEM", category: "GRAPHIC SYSTEM", year: "20—", size: "wide", artwork: "wine" },
+  ];
+
+  return (
+    <section className={`${styles.projectSection} ${styles.darkSection} ${styles.graphicSection}`} id="graphic-systems" aria-labelledby="graphic-title">
       <ProjectHeader number="06" label="GRAPHIC SYSTEMS" first="GRAPHIC" second="SYSTEMS" id="graphic-title" />
-      <div className={styles.posterFeature}>
-        <div className={styles.editorialCopy}><h3>01 / FILM POSTER</h3><p>MULHOLLAND DR. — a graphic deconstruction of the film, translating narrative into a fragmented sign system where visual rhetoric drives the composition.</p><span>EDITORIAL · POSTER · TYPOGRAPHY</span></div>
-        <div className={styles.posterWall}><div className={styles.posterMain}><i>01 / FILM</i><strong>MUL<br />HOLL<br />AND.</strong><span>[ 2:3 ]</span></div><div className={styles.posterSide}><span>DAVID<br />LYNCH</span><strong>DR.</strong></div><div className={styles.posterRule}>SYSTEM / CUT / REPEAT / DISTORT</div></div>
-      </div>
-      <div className={styles.systemFeature}>
-        <div className={styles.editorialCopy}><h3>02 / ESOTERIC KIT</h3><p>A tarot-based visual identity — a modular grid and typographic language exploring the major arcana across a deck, reading manual and posters.</p></div>
-        <div className={styles.systemBoard}><div className={styles.tarotCards}>{["I", "II", "III", "IV"].map(value => <div key={value}><span>{value}</span><i>ARCANA</i></div>)}</div><div className={styles.systemNotes}><span>GRID 04 × 08</span><span>TYPE / DISPLAY</span><span>COLOR / 02</span><strong>ONE RULE.<br />MANY PIECES.</strong></div></div>
-      </div>
-      <MoreRail category="GRAPHIC SYSTEMS" featured="ESOTERIC KIT — POSTERS" type="GRAPHIC" variant="graphic" />
+      <article className={styles.graphicProject} id="graphic-title-project">
+        <div className={styles.graphicCopy}>
+          <span>01 / MULHOLLAND DR. / 2025</span>
+          <h3>ONE CONCEPT.<br />A FAMILY OF PIECES.</h3>
+          <p>A graphic deconstruction of the film, translating its fragmented narrative into a repeatable visual system. The window at the right lets each project hold one or many finished pieces.</p>
+          <dl><div><dt>FORMAT</dt><dd>Posters · editorial pieces · typographic studies</dd></div><div><dt>SYSTEM</dt><dd>Cut · repeat · distort · reframe</dd></div></dl>
+        </div>
+        <GraphicCarousel />
+      </article>
+      <MoreRail category="GRAPHIC SYSTEMS" items={railItems} dark />
     </section>
   );
 }
@@ -231,45 +339,49 @@ export default function Home() {
 
   useEffect(() => {
     let animationFrame = 0;
+    let hashTimer = 0;
 
     const updateNavigation = () => {
       animationFrame = 0;
       const hero = document.getElementById("home");
       const firstProject = document.getElementById("social-media");
       const contact = document.getElementById("contact");
-      const social = document.getElementById("social-media");
-      const branding = document.getElementById("branding");
+      const darkSections = ["social-media", "branding", "graphic-systems"].map((id) => document.getElementById(id));
       const marker = window.scrollY + window.innerHeight * 0.32;
       const navMarker = window.scrollY + 72;
 
       setShowFixedNav(window.scrollY >= (hero?.offsetHeight ?? window.innerHeight) - 80);
-      setInvertNavigation([social, branding].some(section => section && navMarker >= section.offsetTop && navMarker < section.offsetTop + section.offsetHeight));
+      setInvertNavigation(darkSections.some((section) => section && navMarker >= section.offsetTop && navMarker < section.offsetTop + section.offsetHeight));
 
-      if (contact && marker >= contact.offsetTop) {
-        setActiveSection("contact");
-      } else if (firstProject && marker >= firstProject.offsetTop) {
-        setActiveSection("work");
-      } else {
-        setActiveSection("about");
-      }
+      if (contact && marker >= contact.offsetTop) setActiveSection("contact");
+      else if (firstProject && marker >= firstProject.offsetTop) setActiveSection("work");
+      else setActiveSection("about");
     };
 
-    const scheduleUpdate = () => {
-      if (!animationFrame) animationFrame = window.requestAnimationFrame(updateNavigation);
+    const scheduleUpdate = () => { if (!animationFrame) animationFrame = window.requestAnimationFrame(updateNavigation); };
+    const alignHash = () => {
+      window.clearTimeout(hashTimer);
+      hashTimer = window.setTimeout(() => {
+        const target = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null;
+        target?.scrollIntoView({ block: "start" });
+        updateNavigation();
+      }, 80);
     };
-
     updateNavigation();
     const initialNavigationTimer = window.setTimeout(updateNavigation, 250);
+    const initialHashTimer = window.setTimeout(alignHash, 450);
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
-    window.addEventListener("hashchange", scheduleUpdate);
+    window.addEventListener("hashchange", alignHash);
 
     return () => {
       window.clearTimeout(initialNavigationTimer);
+      window.clearTimeout(initialHashTimer);
+      window.clearTimeout(hashTimer);
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
-      window.removeEventListener("hashchange", scheduleUpdate);
+      window.removeEventListener("hashchange", alignHash);
     };
   }, []);
 
@@ -294,7 +406,7 @@ export default function Home() {
             <div><h3>CONTACT INFO</h3><a href="mailto:vm.valentinamasso@gmail.com">vm.valentinamasso@gmail.com</a><div className={styles.socialLinks}><a href="https://www.linkedin.com/in/valentina-masso/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://www.behance.net/valentinamasso1" target="_blank" rel="noreferrer">Behance</a><a href="https://www.instagram.com/_vm.diseno_/" target="_blank" rel="noreferrer">Instagram</a></div></div>
           </div>
           <div className={styles.skills}>
-            <div><h3>TECHNICAL SKILLS</h3><ul className={styles.toolList} aria-label="Herramientas de diseño">{tools.map(tool => <li key={tool.name} title={tool.name}><Image src={tool.image} width={56} height={56} alt={tool.name} /></li>)}</ul></div>
+            <div><h3>TECHNICAL SKILLS</h3><ul className={styles.toolList} aria-label="Herramientas de diseño">{tools.map((tool) => <li key={tool.name} title={tool.name}><Image src={tool.image} width={56} height={56} alt={tool.name} /></li>)}</ul></div>
             <div><h3>LANGUAGES</h3><p>Spanish - Native<br />English - Advanced</p></div>
           </div>
         </div>
