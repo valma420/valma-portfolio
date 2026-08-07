@@ -63,8 +63,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
 }
+
+.fixedNavigationGroup { display: flex; width: min(calc(100% - 44px), 1261px); align-items: center; justify-content: space-between; }
 
 .navigation {
   display: flex;
@@ -235,15 +236,22 @@
   align-content: center;
   padding-block: 112px 64px;
 }
-.projectHeroBody { display: grid; grid-template-columns: minmax(210px, 0.28fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 92px); align-items: center; }
-.projectContents { max-width: 270px; margin: 0; font: 600 18px/1.45 var(--font-code), monospace; letter-spacing: 0.6px; }
-.projectHeader h2 { display: grid; width: fit-content; margin: 0; font: 700 clamp(92px, 9.6vw, 180px) / 0.84 var(--font-display); letter-spacing: -6px; }
-.projectHeader h2 span:last-child { padding-left: 16%; }
+.projectHeroBody { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 0.26fr); gap: clamp(36px, 5vw, 92px); align-items: center; }
+.projectContents { grid-column: 2; grid-row: 1; max-width: 300px; margin: 0; justify-self: end; font: 600 18px/1.45 var(--font-code), monospace; letter-spacing: 0.6px; text-align: right; }
+.projectHeader h2 { display: flex; grid-column: 1; grid-row: 1; width: fit-content; margin: 0; gap: 0.22em; font: 700 clamp(72px, 7vw, 132px) / 0.84 var(--font-display); letter-spacing: -5px; white-space: nowrap; }
+.projectHeader h2 span:last-child { padding-left: 0; }
 .projectCue { position: absolute; bottom: 44px; left: 50%; display: grid; width: 54px; height: 54px; border: 1px solid currentColor; border-radius: 50%; font: 500 32px var(--font-code), monospace; text-decoration: none; transform: translateX(-50%); transition: color 180ms ease, background-color 180ms ease; place-items: center; }
 .projectCue:hover,
 .projectCue:focus-visible { color: var(--wine); background: var(--cream); }
 .uxSection .projectCue:hover,
 .uxSection .projectCue:focus-visible { color: var(--cream); background: var(--wine); }
+
+.projectSwitcher { display: flex; min-height: 74px; align-items: center; justify-content: space-between; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; }
+.projectSwitcher a { display: grid; width: 54px; height: 54px; border: 1px solid currentColor; border-radius: 50%; font: 500 28px var(--font-code), monospace; text-decoration: none; transition: color 180ms ease, background-color 180ms ease; place-items: center; }
+.projectSwitcher a:hover,
+.projectSwitcher a:focus-visible { color: var(--wine); background: var(--cream); }
+.uxSection .projectSwitcher a:hover,
+.uxSection .projectSwitcher a:focus-visible { color: var(--cream); background: var(--wine); }
 
 .projectSection h3,
 .projectSection dt,
@@ -291,7 +299,6 @@
   gap: clamp(44px, 5vw, 96px);
   align-items: center;
   padding-block: 56px 72px;
-  border-top: 1px solid rgb(242 239 235 / 34%);
 }
 .socialProject .caseCopy { align-self: center; }
 .socialShowcase { display: grid; grid-template-columns: auto auto; gap: clamp(22px, 2.4vw, 44px); align-items: stretch; justify-content: end; }
@@ -340,7 +347,7 @@
 .brandControls button:hover,
 .brandControls button:focus-visible { color: var(--wine); background: var(--cream); }
 
-.uxProject { min-height: calc(100svh - 72px); padding-block: 52px 72px; border-top: 1px solid rgb(79 12 40 / 34%); }
+.uxProject { min-height: calc(100svh - 72px); padding-block: 52px 72px; }
 .uxIntro { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: clamp(48px, 8vw, 120px); align-items: start; }
 .uxIntro h3 { margin-bottom: 0; }
 .uxIntro > div:last-child > p { max-width: 720px; }
@@ -351,8 +358,9 @@
 .prototypeNavigation { display: flex; min-height: 54px; align-items: center; justify-content: space-between; gap: 20px; font: 600 18px var(--font-code), monospace; }
 .fullProjectLink,
 .prototypeNavigation > button {
-  min-height: 42px;
-  padding: 8px 18px;
+  width: 50px;
+  min-height: 50px;
+  padding: 0;
   border: 1px solid var(--wine);
   border-radius: 24px;
   color: var(--wine);
@@ -410,11 +418,10 @@
   gap: clamp(48px, 6vw, 92px);
   align-items: center;
   padding-block: 56px 72px;
-  border-top: 1px solid rgb(242 239 235 / 34%);
 }
 .brandCopy { position: sticky; top: 120px; align-self: start; padding-top: 8px; }
 .brandMosaicViewport { min-width: 0; padding-bottom: 18px; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-color: var(--cream) transparent; }
-.brandMosaic { display: grid; width: max-content; grid-template-columns: repeat(10, clamp(160px, 12vw, 240px)); grid-template-rows: repeat(2, clamp(210px, 24vh, 300px)); gap: 12px; }
+.brandMosaic { display: grid; width: max-content; grid-template-columns: repeat(10, clamp(160px, 12vw, 240px)); grid-template-rows: repeat(2, clamp(300px, 33vh, 420px)); gap: 12px; }
 .brandTile { position: relative; display: block; min-width: 0; padding: 0; overflow: hidden; border: 0; background: #f7f7f5; cursor: zoom-in; }
 .brandTile:nth-child(1) { grid-area: 1 / 1 / 2 / 4; }
 .brandTile:nth-child(2) { grid-area: 1 / 4 / 2 / 6; }
@@ -444,7 +451,7 @@
 .lightboxPanel { position: relative; display: flex; width: min(96vw, 1800px); height: min(92svh, 1080px); flex-direction: column; }
 .lightboxImage { position: relative; min-height: 0; flex: 1; overflow: hidden; background: transparent; }
 .lightboxImage img { object-fit: contain; }
-.lightboxClose { position: absolute; z-index: 3; top: 0; right: 0; min-height: 44px; padding: 8px 18px; border: 1px solid var(--cream); border-radius: 24px; color: var(--cream); background: var(--cement); font-size: 18px; cursor: pointer; }
+.lightboxClose { position: absolute; z-index: 3; top: 0; right: 0; display: grid; width: 52px; height: 52px; padding: 0; border: 1px solid var(--cream); border-radius: 50%; color: var(--cream); background: var(--cement); font-size: 30px; line-height: 1; cursor: pointer; place-items: center; }
 .lightboxNavigation { position: absolute; z-index: 2; right: 18px; bottom: 18px; left: 18px; display: flex; justify-content: space-between; pointer-events: none; }
 .lightboxNavigation button { display: grid; width: 54px; height: 54px; border: 1px solid var(--cement); border-radius: 50%; color: var(--cement); background: var(--cream); font-size: 22px; cursor: pointer; pointer-events: auto; place-items: center; }
 .lightboxClose:hover,
@@ -459,7 +466,6 @@
   gap: clamp(48px, 6vw, 110px);
   align-items: center;
   padding-block: 56px 72px;
-  border-top: 1px solid rgb(242 239 235 / 34%);
 }
 .graphicViewer { min-width: 0; }
 .graphicViewerTop,
@@ -477,7 +483,7 @@
 .graphicFrame::after { position: absolute; width: 42%; height: 52%; border: 3px solid var(--wine); content: ""; }
 .graphicFrame::before { top: 10%; right: 8%; }
 .graphicFrame::after { right: 20%; bottom: 8%; }
-.graphicControls button { min-height: 44px; padding: 8px 18px; border: 1px solid var(--cream); border-radius: 24px; color: var(--cream); background: transparent; font-size: 18px; cursor: pointer; transition: color 180ms ease, background-color 180ms ease; }
+.graphicControls button { width: 50px; min-height: 50px; padding: 0; border: 1px solid var(--cream); border-radius: 50%; color: var(--cream); background: transparent; font-size: 22px; cursor: pointer; transition: color 180ms ease, background-color 180ms ease; }
 .graphicControls button:hover,
 .graphicControls button:focus-visible { color: var(--wine); background: var(--cream); }
 
@@ -578,7 +584,8 @@
   .heroNavLink { min-height: 32px; padding-inline: 9px; }
   .ticker { height: 40px; font-size: 13px; }
 
-  .fixedNavigation { top: 12px; right: 0; left: 0; gap: 7px; }
+  .fixedNavigation { top: 12px; right: 0; left: 0; }
+  .fixedNavigationGroup { width: calc(100% - 24px); }
   .navigation { min-height: 44px; gap: 2px; margin-left: 0; padding: 6px; font-size: 13px; }
   .fixedHome { width: 44px; height: 44px; }
   .navLink { min-height: 40px; padding-inline: 9px; }
@@ -600,10 +607,12 @@
   .projectSection { padding-inline: 20px; padding-bottom: 56px; }
   .projectHeader { min-height: 500px; padding-block: 108px 88px; }
   .projectHeroBody { grid-template-columns: 1fr; gap: 26px; }
-  .projectContents { max-width: 250px; font-size: 14px; }
-  .projectHeader h2 { font-size: clamp(56px, 18vw, 84px); line-height: 0.88; letter-spacing: -3px; }
-  .projectHeader h2 span:last-child { padding-left: 10%; }
+  .projectContents { grid-column: 1; grid-row: 2; max-width: 280px; justify-self: start; font-size: 14px; text-align: left; }
+  .projectHeader h2 { grid-column: 1; grid-row: 1; gap: 0.18em; font-size: clamp(42px, 10.5vw, 72px); line-height: 0.88; letter-spacing: -3px; }
+  .projectHeader h2 span:last-child { padding-left: 0; }
   .projectCue { bottom: 28px; width: 48px; height: 48px; font-size: 27px; }
+  .projectSwitcher { min-height: 66px; }
+  .projectSwitcher a { width: 48px; height: 48px; font-size: 25px; }
 
   .socialProject,
   .brandProject,
@@ -619,7 +628,7 @@
   .uxIntro dl { grid-template-columns: 1fr; }
   .prototypeHeading { align-items: flex-start; flex-direction: column; margin-bottom: 14px; font-size: 14px; }
   .fullProjectLink,
-  .prototypeNavigation > button { padding-inline: 12px; font-size: 13px; }
+  .prototypeNavigation > button { padding: 0; font-size: 18px; }
   .devicePair { min-height: 0; grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 16px; }
   .productDesktop { width: 100%; }
   .productPhone { width: min(100%, 300px); }
@@ -632,7 +641,7 @@
 
   .brandProject { gap: 44px; }
   .brandMosaicViewport { margin-right: -20px; }
-  .brandMosaic { grid-template-columns: repeat(10, 150px); grid-template-rows: repeat(2, 180px); gap: 8px; }
+  .brandMosaic { grid-template-columns: repeat(10, 150px); grid-template-rows: repeat(2, 250px); gap: 8px; }
 
   .lightbox { padding: 12px; }
   .lightboxPanel { width: 100%; height: 94svh; }
@@ -646,7 +655,7 @@
   .graphicPiece strong { font-size: clamp(60px, 21vw, 96px); letter-spacing: -5px; }
   .graphicPiece > span,
   .graphicPiece i { font-size: 13px; }
-  .graphicControls button { padding-inline: 12px; font-size: 13px; }
+  .graphicControls button { padding: 0; font-size: 20px; }
 
   .moreProjects { padding-top: 38px; margin-top: 10px !important; }
   .moreHeading { font-size: 13px; }

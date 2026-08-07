@@ -76,8 +76,10 @@ function HeroNavigation() {
 function FixedNavigation({ active, inverted }: { active: ActiveSection; inverted: boolean }) {
   return (
     <motion.div className={`${styles.fixedNavigation} ${inverted ? styles.fixedNavigationInverted : ""}`} initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
-      <a className={styles.fixedHome} href="#home" aria-label="Volver al inicio"><Image src="/assets/star.png" width={29} height={33} alt="" /></a>
-      <Navigation active={active} />
+      <div className={styles.fixedNavigationGroup}>
+        <a className={styles.fixedHome} href="#home" aria-label="Volver al inicio"><Image src="/assets/star.png" width={29} height={33} alt="" /></a>
+        <Navigation active={active} />
+      </div>
     </motion.div>
   );
 }
@@ -104,6 +106,15 @@ function ProjectHeader({ first, second, id, contents }: { first: string; second:
       </div>
       <a href={`#${id}-project`} className={styles.projectCue} aria-label="Ver el proyecto"><span aria-hidden="true">↓</span></a>
     </header>
+  );
+}
+
+function ProjectSwitcher({ previous, next }: { previous: { href: string; label: string }; next: { href: string; label: string } }) {
+  return (
+    <nav className={styles.projectSwitcher} aria-label="Cambiar de proyecto">
+      <a href={previous.href} aria-label={`Proyecto anterior: ${previous.label}`}>←</a>
+      <a href={next.href} aria-label={`Proyecto siguiente: ${next.label}`}>→</a>
+    </nav>
   );
 }
 
@@ -154,7 +165,7 @@ function MediaLightbox({ images, initialIndex, label, onClose }: { images: strin
       <div className={styles.lightboxPanel}>
         <div className={styles.lightboxImage}><Image src={images[index]} fill sizes="94vw" alt={`${label}, pieza ${index + 1}`} priority /></div>
         {images.length > 1 && <div className={styles.lightboxNavigation}><button type="button" onClick={() => move(-1)} aria-label="Pieza anterior">←</button><button type="button" onClick={() => move(1)} aria-label="Pieza siguiente">→</button></div>}
-        <button className={styles.lightboxClose} ref={closeButtonRef} type="button" onClick={onClose} aria-label="Cerrar imagen">CLOSE ×</button>
+        <button className={styles.lightboxClose} ref={closeButtonRef} type="button" onClick={onClose} aria-label="Cerrar imagen">×</button>
       </div>
     </div>
   );
@@ -216,6 +227,7 @@ function SocialMediaSection() {
   return (
     <section className={`${styles.projectSection} ${styles.darkSection} ${styles.socialSection}`} id="social-media" aria-labelledby="social-title">
       <ProjectHeader first="SOCIAL" second="MEDIA" id="social-title" contents="FEEDS · STORIES · CAROUSELS · REELS" />
+      <ProjectSwitcher previous={{ href: "#graphic-systems", label: "Graphic Systems" }} next={{ href: "#ux-ui", label: "UX/UI Design" }} />
       <div className={styles.socialProject} id="social-title-project">
         <div className={styles.caseCopy}>
           <span className={styles.projectNumber}>VICIO / 2025</span>
@@ -273,9 +285,9 @@ function ProductPrototype() {
         <PrototypeDevice screen={screen} compact onNext={() => move(1)} />
       </div>
       <div className={styles.prototypeNavigation}>
-        <button type="button" onClick={() => move(-1)}>← PREVIOUS</button>
+        <button type="button" onClick={() => move(-1)} aria-label="Pantalla anterior">←</button>
         <div>{uxScreens.map((_, index) => <button className={index === step ? styles.prototypeDotActive : ""} type="button" onClick={() => setStep(index)} aria-label={`Ir al paso ${index + 1}`} key={index} />)}</div>
-        <button type="button" onClick={() => move(1)}>NEXT →</button>
+        <button type="button" onClick={() => move(1)} aria-label="Pantalla siguiente">→</button>
       </div>
     </div>
   );
@@ -292,6 +304,7 @@ function UxUiSection() {
   return (
     <section className={`${styles.projectSection} ${styles.uxSection}`} id="ux-ui" aria-labelledby="ux-title">
       <ProjectHeader first="UX / UI" second="DESIGN" id="ux-title" contents="MOBILE APPS · RESPONSIVE WEBS · PRODUCT FLOWS" />
+      <ProjectSwitcher previous={{ href: "#social-media", label: "Social Media" }} next={{ href: "#branding", label: "Brand Identity" }} />
       <article className={styles.uxProject} id="ux-title-project">
         <div className={styles.uxIntro}>
           <div><span>GREEN &amp; GO / 2026</span><h3>FROM LOCAL FARMS<br />TO YOUR DOOR.</h3></div>
@@ -316,6 +329,7 @@ function BrandingSection() {
   return (
     <section className={`${styles.projectSection} ${styles.darkSection} ${styles.brandSection}`} id="branding" aria-labelledby="brand-title">
       <ProjectHeader first="BRAND" second="IDENTITY" id="brand-title" contents="IDENTITIES · GUIDELINES · APPLICATIONS · PACKAGING" />
+      <ProjectSwitcher previous={{ href: "#ux-ui", label: "UX/UI Design" }} next={{ href: "#graphic-systems", label: "Graphic Systems" }} />
       <article className={styles.brandProject} id="brand-title-project">
         <div className={styles.brandCopy}>
           <span>VNT AGENCIA / 2025</span>
@@ -350,7 +364,7 @@ function GraphicCarousel() {
     <div className={styles.graphicViewer}>
       <div className={styles.graphicViewerTop}><span>{current.meta}</span></div>
       <div className={`${styles.graphicPiece} ${styles[current.className]}`}><span>{current.title}</span><strong>{current.title === "MULHOLLAND" ? <>MUL<br />HOLL<br />AND.</> : current.title}</strong><i>VALMA / GRAPHIC SYSTEM</i></div>
-      <div className={styles.graphicControls}><button type="button" onClick={() => move(-1)}>← PREVIOUS</button><button type="button" onClick={() => move(1)}>NEXT →</button></div>
+      <div className={styles.graphicControls}><button type="button" onClick={() => move(-1)} aria-label="Pieza anterior">←</button><button type="button" onClick={() => move(1)} aria-label="Pieza siguiente">→</button></div>
     </div>
   );
 }
@@ -366,6 +380,7 @@ function GraphicSystemsSection() {
   return (
     <section className={`${styles.projectSection} ${styles.darkSection} ${styles.graphicSection}`} id="graphic-systems" aria-labelledby="graphic-title">
       <ProjectHeader first="GRAPHIC" second="SYSTEMS" id="graphic-title" contents="POSTERS · EDITORIAL · CAMPAIGNS · VISUAL SYSTEMS" />
+      <ProjectSwitcher previous={{ href: "#branding", label: "Brand Identity" }} next={{ href: "#social-media", label: "Social Media" }} />
       <article className={styles.graphicProject} id="graphic-title-project">
         <div className={styles.graphicCopy}>
           <span>MULHOLLAND DR. / 2025</span>
