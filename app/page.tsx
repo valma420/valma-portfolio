@@ -95,11 +95,14 @@ function ContactTicker() {
   return <div className={styles.ticker} aria-label="Datos de contacto"><div className={styles.tickerTrack}><div className={styles.tickerSequence}>{items}</div><div className={styles.tickerSequence} aria-hidden="true">{items}</div></div></div>;
 }
 
-function ProjectHeader({ first, second, id }: { first: string; second: string; id: string }) {
+function ProjectHeader({ first, second, id, contents }: { first: string; second: string; id: string; contents: string }) {
   return (
     <header className={styles.projectHeader}>
-      <h2 id={id}><span>{first}</span><span>{second}</span></h2>
-      <a href={`#${id}-project`} className={styles.projectCue}>VIEW PROJECT ↓</a>
+      <div className={styles.projectHeroBody}>
+        <p className={styles.projectContents}>{contents}</p>
+        <h2 id={id}><span>{first}</span><span>{second}</span></h2>
+      </div>
+      <a href={`#${id}-project`} className={styles.projectCue} aria-label="Ver el proyecto"><span aria-hidden="true">↓</span></a>
     </header>
   );
 }
@@ -107,7 +110,7 @@ function ProjectHeader({ first, second, id }: { first: string; second: string; i
 function MoreRail({ category, items, dark = false }: { category: string; items: RailItem[]; dark?: boolean }) {
   return (
     <div className={`${styles.moreProjects} ${dark ? styles.moreProjectsDark : ""}`}>
-      <div className={styles.moreHeading}><span>MORE IN {category}</span><span>SCROLL →</span></div>
+      <div className={styles.moreHeading}><span>MORE IN {category}</span><span aria-hidden="true">→</span></div>
       <div className={styles.projectRail}>
         {items.map((item) => (
           <article className={`${styles.railCard} ${styles[`rail${item.size[0].toUpperCase()}${item.size.slice(1)}`]}`} key={`${category}-${item.title}`}>
@@ -149,7 +152,6 @@ function MediaLightbox({ images, initialIndex, label, onClose }: { images: strin
   return (
     <div className={styles.lightbox} role="dialog" aria-modal="true" aria-label={label} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <div className={styles.lightboxPanel}>
-        <div className={styles.lightboxTop}><span>{label}</span><span>{String(index + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span></div>
         <div className={styles.lightboxImage}><Image src={images[index]} fill sizes="94vw" alt={`${label}, pieza ${index + 1}`} priority /></div>
         {images.length > 1 && <div className={styles.lightboxNavigation}><button type="button" onClick={() => move(-1)} aria-label="Pieza anterior">←</button><button type="button" onClick={() => move(1)} aria-label="Pieza siguiente">→</button></div>}
         <button className={styles.lightboxClose} ref={closeButtonRef} type="button" onClick={onClose} aria-label="Cerrar imagen">CLOSE ×</button>
@@ -170,7 +172,6 @@ function StoryPhone() {
 
   return (
     <div className={styles.storyColumn}>
-      <div className={styles.phoneLabel}><span>STORIES</span><span>{String(storyIndex + 1).padStart(2, "0")} / 04</span></div>
       <div className={styles.storyPhone}>
         <div className={styles.phoneNotch} />
         <Image key={vicioStories[storyIndex]} src={vicioStories[storyIndex]} fill sizes="280px" alt={`Historia ${storyIndex + 1} de VICIO`} />
@@ -214,7 +215,7 @@ function SocialMediaSection() {
 
   return (
     <section className={`${styles.projectSection} ${styles.darkSection} ${styles.socialSection}`} id="social-media" aria-labelledby="social-title">
-      <ProjectHeader first="SOCIAL" second="MEDIA" id="social-title" />
+      <ProjectHeader first="SOCIAL" second="MEDIA" id="social-title" contents="FEEDS · STORIES · CAROUSELS · REELS" />
       <div className={styles.socialProject} id="social-title-project">
         <div className={styles.caseCopy}>
           <span className={styles.projectNumber}>VICIO / 2025</span>
@@ -240,30 +241,36 @@ const uxScreens = [
   { eyebrow: "CHECKOUT", title: "Ready for the week.", copy: "Review your order, delivery information and payment before confirming.", action: "CONFIRM ORDER" },
 ];
 
+function PrototypeDevice({ screen, compact, onNext }: { screen: (typeof uxScreens)[number]; compact?: boolean; onNext: () => void }) {
+  return (
+    <div className={`${styles.productDevice} ${compact ? styles.productPhone : styles.productDesktop}`}>
+      <div className={styles.deviceChrome}><i /><i /><i /><span>greenandgo.app</span></div>
+      <div className={styles.prototypeScreen}>
+        <header><strong>G&amp;G</strong><nav>SHOP&nbsp;&nbsp;&nbsp; FARMS&nbsp;&nbsp;&nbsp; ACCOUNT</nav></header>
+        <div className={styles.prototypeContent}>
+          <div className={styles.prototypeImage}><i /></div>
+          <div className={styles.prototypeCopy}><span>{screen.eyebrow}</span><h4>{screen.title}</h4><p>{screen.copy}</p><button type="button" onClick={onNext}>{screen.action} →</button></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ProductPrototype() {
   const [step, setStep] = useState(0);
-  const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const screen = uxScreens[step];
 
   const move = (direction: number) => setStep((current) => (current + direction + uxScreens.length) % uxScreens.length);
 
   return (
     <div className={styles.prototypeArea}>
-      <div className={styles.prototypeToolbar}>
-        <div><button className={device === "desktop" ? styles.selectedControl : ""} type="button" onClick={() => setDevice("desktop")}>DESKTOP</button><button className={device === "mobile" ? styles.selectedControl : ""} type="button" onClick={() => setDevice("mobile")}>MOBILE</button></div>
+      <div className={styles.prototypeHeading}>
         <span>CLICK TO NAVIGATE THE FLOW</span>
+        <a className={styles.fullProjectLink} href="https://www.behance.net/valentinamasso1" target="_blank" rel="noreferrer">VIEW FULL PROJECT ↗</a>
       </div>
-      <div className={`${styles.deviceStage} ${device === "mobile" ? styles.deviceStageMobile : ""}`}>
-        <div className={`${styles.productDevice} ${device === "mobile" ? styles.productPhone : styles.productDesktop}`}>
-          <div className={styles.deviceChrome}><i /><i /><i /><span>greenandgo.app</span></div>
-          <div className={styles.prototypeScreen}>
-            <header><strong>G&amp;G</strong><nav>SHOP&nbsp;&nbsp;&nbsp; FARMS&nbsp;&nbsp;&nbsp; ACCOUNT</nav></header>
-            <div className={styles.prototypeContent}>
-              <div className={styles.prototypeImage}><span>{String(step + 1).padStart(2, "0")}</span><i /></div>
-              <div className={styles.prototypeCopy}><span>{screen.eyebrow}</span><h4>{screen.title}</h4><p>{screen.copy}</p><button type="button" onClick={() => move(1)}>{screen.action} →</button></div>
-            </div>
-          </div>
-        </div>
+      <div className={styles.devicePair}>
+        <PrototypeDevice screen={screen} onNext={() => move(1)} />
+        <PrototypeDevice screen={screen} compact onNext={() => move(1)} />
       </div>
       <div className={styles.prototypeNavigation}>
         <button type="button" onClick={() => move(-1)}>← PREVIOUS</button>
@@ -284,11 +291,11 @@ function UxUiSection() {
 
   return (
     <section className={`${styles.projectSection} ${styles.uxSection}`} id="ux-ui" aria-labelledby="ux-title">
-      <ProjectHeader first="UX / UI" second="DESIGN" id="ux-title" />
+      <ProjectHeader first="UX / UI" second="DESIGN" id="ux-title" contents="MOBILE APPS · RESPONSIVE WEBS · PRODUCT FLOWS" />
       <article className={styles.uxProject} id="ux-title-project">
         <div className={styles.uxIntro}>
           <div><span>GREEN &amp; GO / 2026</span><h3>FROM LOCAL FARMS<br />TO YOUR DOOR.</h3></div>
-          <div><p>End-to-end UX/UI for an organic-delivery product connecting sustainable producers with urban consumers. This demo shows how each future case can switch between desktop and mobile, according to the real project.</p><dl><div><dt>ROLE</dt><dd>UX research · information architecture · prototyping · UI system</dd></div><div><dt>FLOW</dt><dd>Discover · configure · schedule · checkout</dd></div></dl></div>
+          <div><p>End-to-end UX/UI for an organic-delivery product connecting sustainable producers with urban consumers. Desktop and mobile stay visible together and move through the same product flow.</p><dl><div><dt>ROLE</dt><dd>UX research · information architecture · prototyping · UI system</dd></div><div><dt>FLOW</dt><dd>Discover · configure · schedule · checkout</dd></div></dl></div>
         </div>
         <ProductPrototype />
       </article>
@@ -308,7 +315,7 @@ function BrandingSection() {
 
   return (
     <section className={`${styles.projectSection} ${styles.darkSection} ${styles.brandSection}`} id="branding" aria-labelledby="brand-title">
-      <ProjectHeader first="BRAND" second="IDENTITY" id="brand-title" />
+      <ProjectHeader first="BRAND" second="IDENTITY" id="brand-title" contents="IDENTITIES · GUIDELINES · APPLICATIONS · PACKAGING" />
       <article className={styles.brandProject} id="brand-title-project">
         <div className={styles.brandCopy}>
           <span>VNT AGENCIA / 2025</span>
@@ -316,8 +323,10 @@ function BrandingSection() {
           <p>Visual identity for a digital agency. The system turns the arrow-like symbol into a flexible language across communication, stationery and physical applications.</p>
           <dl><div><dt>ROLE</dt><dd>Strategy · identity · visual system · applications</dd></div></dl>
         </div>
-        <div className={styles.brandMosaic}>
-          {vntSlides.map((slide, index) => <button className={`${styles.brandTile} ${slide.fit === "contain" ? styles.brandTileContain : ""}`} type="button" onClick={() => setLightboxIndex(index)} aria-label={`Ampliar ${slide.alt}`} key={slide.src}><Image src={slide.src} fill sizes="(max-width: 700px) 88vw, 760px" alt={slide.alt} /><span aria-hidden="true">↗</span></button>)}
+        <div className={styles.brandMosaicViewport} aria-label="Piezas de la identidad visual de VNT">
+          <div className={styles.brandMosaic}>
+            {vntSlides.map((slide, index) => <button className={`${styles.brandTile} ${slide.fit === "contain" ? styles.brandTileContain : ""}`} type="button" onClick={() => setLightboxIndex(index)} aria-label={`Ampliar ${slide.alt}`} key={slide.src}><Image src={slide.src} fill sizes="(max-width: 700px) 88vw, 760px" alt={slide.alt} /><span aria-hidden="true">↗</span></button>)}
+          </div>
         </div>
       </article>
       <MoreRail category="BRAND IDENTITY" items={railItems} dark />
@@ -327,9 +336,9 @@ function BrandingSection() {
 }
 
 const graphicSlides = [
-  { title: "MULHOLLAND", meta: "FILM POSTER / 01", className: "graphicMulholland" },
-  { title: "DISTORT", meta: "TYPOGRAPHIC STUDY / 02", className: "graphicDistort" },
-  { title: "FRAME 03", meta: "EDITORIAL VARIATION / 03", className: "graphicFrame" },
+  { title: "MULHOLLAND", meta: "FILM POSTER", className: "graphicMulholland" },
+  { title: "DISTORT", meta: "TYPOGRAPHIC STUDY", className: "graphicDistort" },
+  { title: "FRAME", meta: "EDITORIAL VARIATION", className: "graphicFrame" },
 ] as const;
 
 function GraphicCarousel() {
@@ -339,7 +348,7 @@ function GraphicCarousel() {
 
   return (
     <div className={styles.graphicViewer}>
-      <div className={styles.graphicViewerTop}><span>{current.meta}</span><span>{String(slide + 1).padStart(2, "0")} / {String(graphicSlides.length).padStart(2, "0")}</span></div>
+      <div className={styles.graphicViewerTop}><span>{current.meta}</span></div>
       <div className={`${styles.graphicPiece} ${styles[current.className]}`}><span>{current.title}</span><strong>{current.title === "MULHOLLAND" ? <>MUL<br />HOLL<br />AND.</> : current.title}</strong><i>VALMA / GRAPHIC SYSTEM</i></div>
       <div className={styles.graphicControls}><button type="button" onClick={() => move(-1)}>← PREVIOUS</button><button type="button" onClick={() => move(1)}>NEXT →</button></div>
     </div>
@@ -356,7 +365,7 @@ function GraphicSystemsSection() {
 
   return (
     <section className={`${styles.projectSection} ${styles.darkSection} ${styles.graphicSection}`} id="graphic-systems" aria-labelledby="graphic-title">
-      <ProjectHeader first="GRAPHIC" second="SYSTEMS" id="graphic-title" />
+      <ProjectHeader first="GRAPHIC" second="SYSTEMS" id="graphic-title" contents="POSTERS · EDITORIAL · CAMPAIGNS · VISUAL SYSTEMS" />
       <article className={styles.graphicProject} id="graphic-title-project">
         <div className={styles.graphicCopy}>
           <span>MULHOLLAND DR. / 2025</span>

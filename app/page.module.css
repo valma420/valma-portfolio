@@ -58,16 +58,15 @@
   position: fixed;
   z-index: 50;
   top: 22px;
-  left: clamp(22px, 3.4vw, 68px);
-  right: clamp(22px, 3.4vw, 68px);
+  right: 0;
+  left: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 14px;
 }
 
 .navigation {
-  position: absolute;
-  left: 50%;
   display: flex;
   min-height: 58px;
   align-items: center;
@@ -79,7 +78,6 @@
   box-shadow: 0 12px 28px rgb(34 34 34 / 18%);
   font: 500 clamp(21px, 1.25vw, 24px) var(--font-code), monospace;
   letter-spacing: 0.5px;
-  transform: translateX(-50%);
 }
 
 .fixedHome {
@@ -231,15 +229,21 @@
 .darkSection { color: var(--cream); background: var(--cement); }
 
 .projectHeader {
-  display: flex;
+  position: relative;
+  display: grid;
   min-height: clamp(400px, 58svh, 680px);
-  flex-direction: column;
-  justify-content: center;
+  align-content: center;
   padding-block: 112px 64px;
 }
-.projectHeader h2 { display: grid; width: fit-content; margin: 0 0 32px; font: 700 clamp(92px, 9.6vw, 180px) / 0.84 var(--font-display); letter-spacing: -6px; }
+.projectHeroBody { display: grid; grid-template-columns: minmax(210px, 0.28fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 92px); align-items: center; }
+.projectContents { max-width: 270px; margin: 0; font: 600 18px/1.45 var(--font-code), monospace; letter-spacing: 0.6px; }
+.projectHeader h2 { display: grid; width: fit-content; margin: 0; font: 700 clamp(92px, 9.6vw, 180px) / 0.84 var(--font-display); letter-spacing: -6px; }
 .projectHeader h2 span:last-child { padding-left: 16%; }
-.projectCue { align-self: flex-end; font: 600 18px var(--font-code), monospace; text-decoration: none; }
+.projectCue { position: absolute; bottom: 44px; left: 50%; display: grid; width: 54px; height: 54px; border: 1px solid currentColor; border-radius: 50%; font: 500 32px var(--font-code), monospace; text-decoration: none; transform: translateX(-50%); transition: color 180ms ease, background-color 180ms ease; place-items: center; }
+.projectCue:hover,
+.projectCue:focus-visible { color: var(--wine); background: var(--cream); }
+.uxSection .projectCue:hover,
+.uxSection .projectCue:focus-visible { color: var(--cream); background: var(--wine); }
 
 .projectSection h3,
 .projectSection dt,
@@ -294,9 +298,6 @@
 .feedColumn,
 .storyColumn { min-width: 0; height: min(72svh, 780px); }
 .feedColumn { aspect-ratio: 4 / 5; }
-.feedLabel,
-.phoneLabel { display: flex; justify-content: space-between; margin-bottom: 12px; font: 600 18px var(--font-code), monospace; }
-.phoneLabel { position: absolute; z-index: 4; top: 38px; right: 22px; left: 22px; margin: 0; color: var(--cream); text-shadow: 0 1px 8px rgb(0 0 0 / 70%); }
 .feedViewport { width: 100%; height: 100%; overflow: hidden; background: #111; }
 .feedTrack { display: flex; flex-direction: column; gap: 6px; animation: feedScroll 34s linear infinite; }
 .feedSequence { display: grid; flex: none; grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -346,10 +347,9 @@
 .uxIntro dl { grid-template-columns: 1fr 1fr; margin-top: 32px; gap: 28px; }
 
 .prototypeArea { margin-top: 46px; color: var(--wine); }
-.prototypeToolbar,
+.prototypeHeading,
 .prototypeNavigation { display: flex; min-height: 54px; align-items: center; justify-content: space-between; gap: 20px; font: 600 18px var(--font-code), monospace; }
-.prototypeToolbar > div { display: flex; gap: 8px; }
-.prototypeToolbar button,
+.fullProjectLink,
 .prototypeNavigation > button {
   min-height: 42px;
   padding: 8px 18px;
@@ -361,15 +361,17 @@
   cursor: pointer;
   transition: color 180ms ease, background-color 180ms ease;
 }
-.prototypeToolbar button:hover,
-.prototypeToolbar button:focus-visible,
-.prototypeToolbar .selectedControl,
+.fullProjectLink { display: inline-flex; min-height: 48px; align-items: center; padding-inline: 22px; color: var(--cream); background: var(--wine); text-decoration: none; }
+.fullProjectLink:hover,
+.fullProjectLink:focus-visible,
 .prototypeNavigation > button:hover,
 .prototypeNavigation > button:focus-visible { color: var(--cream); background: var(--wine); }
-.deviceStage { display: grid; min-height: min(62svh, 700px); padding: clamp(20px, 3vw, 52px); background: var(--sky); place-items: center; }
+.fullProjectLink:hover,
+.fullProjectLink:focus-visible { color: var(--wine); background: var(--cream); }
+.devicePair { display: grid; min-height: min(68svh, 760px); grid-template-columns: minmax(0, 1fr) minmax(260px, 0.27fr); gap: clamp(22px, 2.8vw, 48px); align-items: end; padding: clamp(24px, 3vw, 54px); background: var(--sky); }
 .productDevice { overflow: hidden; border: 2px solid var(--wine); background: var(--cream); box-shadow: 0 24px 50px rgb(79 12 40 / 15%); transition: width 240ms ease, border-radius 240ms ease; }
-.productDesktop { width: min(100%, 1350px); border-radius: 16px; }
-.productPhone { width: min(310px, 82vw); border-width: 6px; border-radius: 34px; }
+.productDesktop { width: 100%; border-radius: 16px; }
+.productPhone { width: 100%; max-width: 330px; justify-self: center; border-width: 6px; border-radius: 34px; }
 .deviceChrome { display: flex; height: 44px; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid rgb(79 12 40 / 24%); font: 500 18px var(--font-code), monospace; }
 .deviceChrome i { width: 9px; height: 9px; border-radius: 50%; background: var(--wine); }
 .deviceChrome span { margin-left: auto; }
@@ -379,7 +381,6 @@
 .prototypeScreen nav { font: 500 18px var(--font-code), monospace; }
 .prototypeContent { display: grid; min-height: 320px; grid-template-columns: 1fr 0.9fr; gap: clamp(22px, 4vw, 60px); align-items: stretch; margin-top: 18px; }
 .prototypeImage { position: relative; display: flex; align-items: flex-end; padding: 24px; overflow: hidden; color: var(--cream); background: var(--wine); }
-.prototypeImage > span { position: relative; z-index: 1; font: 600 18px var(--font-code), monospace; }
 .prototypeImage i { position: absolute; right: -10%; bottom: -36%; width: 75%; aspect-ratio: 1; border: 2px solid var(--cream); border-radius: 50%; }
 .prototypeCopy { display: flex; flex-direction: column; justify-content: center; }
 .prototypeCopy > span { font: 600 18px var(--font-code), monospace; }
@@ -389,9 +390,9 @@
 .prototypeCopy button:hover,
 .prototypeCopy button:focus-visible { color: var(--wine); background: var(--cream); }
 .productPhone .deviceChrome span { display: none; }
-.productPhone .prototypeScreen { min-height: 500px; padding: 18px; }
+.productPhone .prototypeScreen { min-height: 520px; padding: 18px; }
 .productPhone .prototypeScreen nav { display: none; }
-.productPhone .prototypeContent { min-height: 430px; grid-template-columns: 1fr; gap: 0; }
+.productPhone .prototypeContent { min-height: 450px; grid-template-columns: 1fr; gap: 0; }
 .productPhone .prototypeImage { min-height: 160px; }
 .productPhone .prototypeCopy { padding-top: 18px; }
 .productPhone .prototypeCopy h4 { margin: 10px 0; font-size: 34px; }
@@ -412,15 +413,16 @@
   border-top: 1px solid rgb(242 239 235 / 34%);
 }
 .brandCopy { position: sticky; top: 120px; align-self: start; padding-top: 8px; }
-.brandMosaic { display: grid; min-width: 0; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: dense; grid-auto-rows: clamp(150px, 12vw, 230px); gap: 12px; }
+.brandMosaicViewport { min-width: 0; padding-bottom: 18px; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-color: var(--cream) transparent; }
+.brandMosaic { display: grid; width: max-content; grid-template-columns: repeat(10, clamp(160px, 12vw, 240px)); grid-template-rows: repeat(2, clamp(210px, 24vh, 300px)); gap: 12px; }
 .brandTile { position: relative; display: block; min-width: 0; padding: 0; overflow: hidden; border: 0; background: #f7f7f5; cursor: zoom-in; }
-.brandTile:nth-child(1) { grid-column: span 8; }
-.brandTile:nth-child(2) { grid-column: span 4; }
-.brandTile:nth-child(3) { grid-column: span 3; grid-row: span 2; }
-.brandTile:nth-child(4) { grid-column: span 9; grid-row: span 2; }
-.brandTile:nth-child(5) { grid-column: span 7; grid-row: span 2; }
-.brandTile:nth-child(6) { grid-column: span 5; }
-.brandTile:nth-child(7) { grid-column: span 5; grid-row: span 2; }
+.brandTile:nth-child(1) { grid-area: 1 / 1 / 2 / 4; }
+.brandTile:nth-child(2) { grid-area: 1 / 4 / 2 / 6; }
+.brandTile:nth-child(3) { grid-area: 1 / 6 / 3 / 8; }
+.brandTile:nth-child(4) { grid-area: 2 / 1 / 3 / 4; }
+.brandTile:nth-child(5) { grid-area: 2 / 4 / 3 / 6; }
+.brandTile:nth-child(6) { grid-area: 1 / 8 / 2 / 11; }
+.brandTile:nth-child(7) { grid-area: 2 / 8 / 3 / 11; }
 .brandTile img { object-fit: cover; transition: transform 400ms ease; }
 .brandTileContain img { object-fit: contain; }
 .brandTile:hover img { transform: scale(1.02); }
@@ -440,10 +442,9 @@
   place-items: center;
 }
 .lightboxPanel { position: relative; display: flex; width: min(96vw, 1800px); height: min(92svh, 1080px); flex-direction: column; }
-.lightboxTop { display: flex; min-height: 48px; align-items: center; justify-content: space-between; padding-right: 150px; font: 600 18px var(--font-code), monospace; }
-.lightboxImage { position: relative; min-height: 0; flex: 1; overflow: hidden; background: var(--cream); }
+.lightboxImage { position: relative; min-height: 0; flex: 1; overflow: hidden; background: transparent; }
 .lightboxImage img { object-fit: contain; }
-.lightboxClose { position: absolute; top: 0; right: 0; min-height: 44px; padding: 8px 18px; border: 1px solid var(--cream); border-radius: 24px; color: var(--cream); background: transparent; font-size: 18px; cursor: pointer; }
+.lightboxClose { position: absolute; z-index: 3; top: 0; right: 0; min-height: 44px; padding: 8px 18px; border: 1px solid var(--cream); border-radius: 24px; color: var(--cream); background: var(--cement); font-size: 18px; cursor: pointer; }
 .lightboxNavigation { position: absolute; z-index: 2; right: 18px; bottom: 18px; left: 18px; display: flex; justify-content: space-between; pointer-events: none; }
 .lightboxNavigation button { display: grid; width: 54px; height: 54px; border: 1px solid var(--cement); border-radius: 50%; color: var(--cement); background: var(--cream); font-size: 22px; cursor: pointer; pointer-events: auto; place-items: center; }
 .lightboxClose:hover,
@@ -522,6 +523,7 @@
   .ticker,
   .moreHeading { font-size: 23px; }
   .projectCue,
+  .projectContents,
   .projectNumber,
   .brandCopy > span,
   .graphicCopy > span,
@@ -576,8 +578,8 @@
   .heroNavLink { min-height: 32px; padding-inline: 9px; }
   .ticker { height: 40px; font-size: 13px; }
 
-  .fixedNavigation { top: 12px; left: 12px; right: 12px; }
-  .navigation { position: static; min-height: 44px; gap: 2px; margin-left: auto; padding: 6px; font-size: 13px; transform: none; }
+  .fixedNavigation { top: 12px; right: 0; left: 0; gap: 7px; }
+  .navigation { min-height: 44px; gap: 2px; margin-left: 0; padding: 6px; font-size: 13px; }
   .fixedHome { width: 44px; height: 44px; }
   .navLink { min-height: 40px; padding-inline: 9px; }
   .heroNavLink { min-height: 32px; }
@@ -596,10 +598,12 @@
   .bio a { font-size: 18px; }
 
   .projectSection { padding-inline: 20px; padding-bottom: 56px; }
-  .projectHeader { min-height: 400px; padding-block: 96px 42px; }
-  .projectHeader h2 { margin: 0 0 28px; font-size: clamp(56px, 18vw, 84px); line-height: 0.88; letter-spacing: -3px; }
+  .projectHeader { min-height: 500px; padding-block: 108px 88px; }
+  .projectHeroBody { grid-template-columns: 1fr; gap: 26px; }
+  .projectContents { max-width: 250px; font-size: 14px; }
+  .projectHeader h2 { font-size: clamp(56px, 18vw, 84px); line-height: 0.88; letter-spacing: -3px; }
   .projectHeader h2 span:last-child { padding-left: 10%; }
-  .projectCue { font-size: 13px; }
+  .projectCue { bottom: 28px; width: 48px; height: 48px; font-size: 27px; }
 
   .socialProject,
   .brandProject,
@@ -613,12 +617,12 @@
   .graphicCopy dl { margin-top: 34px; }
 
   .uxIntro dl { grid-template-columns: 1fr; }
-  .prototypeToolbar { align-items: flex-start; flex-direction: column; margin-bottom: 12px; }
-  .prototypeToolbar > span { font-size: 13px; }
-  .prototypeToolbar button,
+  .prototypeHeading { align-items: flex-start; flex-direction: column; margin-bottom: 14px; font-size: 14px; }
+  .fullProjectLink,
   .prototypeNavigation > button { padding-inline: 12px; font-size: 13px; }
-  .deviceStage { min-height: 560px; padding: 16px; }
+  .devicePair { min-height: 0; grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 16px; }
   .productDesktop { width: 100%; }
+  .productPhone { width: min(100%, 300px); }
   .productDesktop .prototypeScreen { padding: 16px; }
   .productDesktop .prototypeScreen nav { display: none; }
   .productDesktop .prototypeContent { grid-template-columns: 1fr; }
@@ -627,18 +631,11 @@
   .prototypeNavigation > div { gap: 6px; }
 
   .brandProject { gap: 44px; }
-  .brandMosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 180px; gap: 8px; }
-  .brandTile:nth-child(n) { grid-column: span 1; grid-row: span 1; }
-  .brandTile:nth-child(1),
-  .brandTile:nth-child(4),
-  .brandTile:nth-child(5) { grid-column: 1 / -1; }
-  .brandTile:nth-child(3),
-  .brandTile:nth-child(7) { grid-row: span 2; }
+  .brandMosaicViewport { margin-right: -20px; }
+  .brandMosaic { grid-template-columns: repeat(10, 150px); grid-template-rows: repeat(2, 180px); gap: 8px; }
 
   .lightbox { padding: 12px; }
   .lightboxPanel { width: 100%; height: 94svh; }
-  .lightboxTop { min-height: 58px; padding-right: 0; padding-bottom: 8px; font-size: 12px; }
-  .lightboxTop span:first-child { max-width: 58%; }
   .lightboxClose { top: auto; right: 50%; bottom: 4px; z-index: 4; min-height: 42px; font-size: 13px; transform: translateX(50%); }
   .lightboxNavigation { bottom: 0; }
 
