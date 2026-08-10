@@ -29,7 +29,7 @@
   width: 100%;
   margin: 0;
   color: var(--wine);
-  font: 700 clamp(88px, 16.3vw, 300px) / 0.75 var(--font-display);
+  font: 700 clamp(88px, min(16.3vw, 27svh), 300px) / 0.75 var(--font-display);
   letter-spacing: clamp(-14px, -0.97vw, -8px);
   text-align: center;
 }
@@ -109,6 +109,12 @@
   white-space: nowrap;
   cursor: pointer;
   transition: color 180ms ease, background-color 180ms ease;
+}
+
+.languageToggle {
+  min-width: 44px;
+  padding-inline: 12px;
+  border: 1px solid currentColor;
 }
 
 .navigation .navLink:hover,
@@ -194,12 +200,19 @@
   margin-top: 18px;
   margin-bottom: 28px;
   color: var(--wine);
-  font: 700 clamp(96px, 12.15vw, 225px) / 0.76 var(--font-display);
+  font: 700 clamp(88px, min(12.15vw, 21svh), 225px) / 0.76 var(--font-display);
   letter-spacing: clamp(-14px, -0.97vw, -8px);
 }
 .aboutTitle span:last-child { padding-left: 15%; }
-.aboutGrid { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(360px, 1.3fr) minmax(300px, 0.9fr); gap: clamp(38px, 4.3vw, 84px); align-items: start; }
-.portrait { position: relative; width: 100%; min-height: clamp(400px, 30vw, 560px); overflow: hidden; }
+.aboutGrid { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(360px, 1.3fr) minmax(300px, 0.9fr); gap: clamp(38px, 4.3vw, 84px); align-items: stretch; }
+.portrait {
+  position: relative;
+  top: clamp(-64px, -3.5vw, -38px);
+  width: 100%;
+  height: calc(100% + clamp(38px, 3.5vw, 64px));
+  min-height: 0;
+  overflow: hidden;
+}
 .portrait img { object-fit: cover; }
 .bio,
 .skills { display: grid; gap: 36px; padding-top: 15px; color: var(--wine); }
@@ -207,14 +220,18 @@
 .skills h3 { margin: 0 0 10px; font-size: clamp(22px, 1.55vw, 30px); line-height: 1.1; letter-spacing: -1px; }
 .bio p,
 .skills p,
-.bio a { margin: 0; font-size: clamp(18px, 1.2vw, 24px); font-weight: 300; line-height: 1.28; letter-spacing: -0.8px; }
+.bio a { margin: 0; font-size: clamp(17px, 1.12vw, 22px); font-weight: 400; line-height: 1.52; letter-spacing: -0.25px; }
+.bio p { max-width: 68ch; text-wrap: pretty; }
 .bio > div > a { display: inline-block; margin-bottom: 12px; text-decoration: none; }
 .socialLinks { display: flex; flex-wrap: wrap; gap: 18px 30px; }
 .socialLinks a { text-underline-offset: 3px; }
 .toolList { display: flex; max-width: 270px; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .toolList li,
 .toolList img { width: 56px; height: 56px; border-radius: 50%; }
+.toolList li { overflow: hidden; background: var(--cream); }
 .toolList img { display: block; object-fit: cover; }
+.toolIllustrator img { transform: scale(1.08); }
+.toolFigma img { transform: scale(1.72); }
 
 .projectSection {
   position: relative;
@@ -236,20 +253,16 @@
   align-content: center;
   padding-block: 112px 64px;
 }
-.projectHeroBody { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(36px, 4vw, 74px); align-items: center; }
-.projectContents { grid-column: 2; grid-row: 1; margin: 0; justify-self: end; font: 600 18px/1.45 var(--font-code), monospace; letter-spacing: 0.6px; text-align: right; white-space: nowrap; }
-.projectHeader h2 { display: grid; grid-column: 1; grid-row: 1; width: fit-content; margin: 0; font: 700 clamp(92px, 9.6vw, 180px) / 0.84 var(--font-display); letter-spacing: -6px; }
+.projectHeroBody { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(36px, 4vw, 74px); align-items: end; }
+.projectContents { grid-column: 2; grid-row: 1; margin: 0; align-self: end; justify-self: end; padding-bottom: 0.08em; font: 600 18px/1.45 var(--font-code), monospace; letter-spacing: 0.6px; text-align: right; white-space: nowrap; }
+.projectHeader h2 { display: grid; grid-column: 1; grid-row: 1; width: fit-content; margin: 0; font: 700 clamp(88px, min(9.6vw, 16svh), 180px) / 0.84 var(--font-display); letter-spacing: -6px; }
+.page[lang="es"] .projectHeader h2 { font-size: clamp(78px, min(8.6vw, 15svh), 160px); }
 .projectHeader h2 span:last-child { padding-left: 16%; }
-.projectCue { position: absolute; bottom: 44px; left: 50%; display: grid; width: 54px; height: 54px; border: 1px solid currentColor; border-radius: 50%; font: 500 32px var(--font-code), monospace; text-decoration: none; transform: translateX(-50%); transition: color 180ms ease, background-color 180ms ease; place-items: center; }
+.projectCue { position: absolute; bottom: 44px; left: 50%; display: grid; width: 54px; height: 54px; border: 0; color: inherit; background: transparent; font: 500 36px var(--font-code), monospace; text-decoration: none; transform: translateX(-50%); transition: opacity 180ms ease, transform 180ms ease; place-items: center; }
 .projectCue:hover,
-.projectCue:focus-visible { color: var(--wine); background: var(--cream); }
+.projectCue:focus-visible { opacity: 0.62; transform: translateX(-50%) translateY(3px); }
 .uxSection .projectCue:hover,
-.uxSection .projectCue:focus-visible { color: var(--cream); background: var(--wine); }
-
-.projectSwitcher { display: flex; align-items: center; justify-content: flex-end; gap: 28px; padding: 0 0 48px; }
-.projectSwitcher a { display: block; font: 500 34px var(--font-code), monospace; line-height: 1; text-decoration: none; transition: opacity 180ms ease, transform 180ms ease; }
-.projectSwitcher a:hover,
-.projectSwitcher a:focus-visible { opacity: 0.62; transform: translateY(-2px); }
+.uxSection .projectCue:focus-visible { color: inherit; background: transparent; }
 
 .projectSection h3,
 .projectSection dt,
@@ -293,16 +306,16 @@
 .socialProject {
   display: grid;
   min-height: calc(100svh - 72px);
-  grid-template-columns: minmax(320px, 0.42fr) minmax(840px, 1.58fr);
+  grid-template-columns: minmax(320px, 0.42fr) minmax(0, 1.58fr);
   gap: clamp(44px, 5vw, 96px);
   align-items: center;
   padding-block: 56px 72px;
 }
 .socialProject .caseCopy { align-self: center; }
-.socialShowcase { display: grid; grid-template-columns: auto auto; gap: clamp(22px, 2.4vw, 44px); align-items: stretch; justify-content: end; }
+.socialShowcase { display: grid; min-width: 0; grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); gap: clamp(22px, 2.4vw, 44px); align-items: start; justify-content: end; }
 .feedColumn,
-.storyColumn { min-width: 0; height: min(72svh, 780px); }
-.feedColumn { aspect-ratio: 4 / 5; }
+.storyColumn { min-width: 0; width: 100%; height: auto; }
+.feedColumn { max-width: 624px; justify-self: end; aspect-ratio: 4 / 5; }
 .feedViewport { width: 100%; height: 100%; overflow: hidden; background: #111; }
 .feedTrack { display: flex; flex-direction: column; gap: 6px; animation: feedScroll 34s linear infinite; }
 .feedSequence { display: grid; flex: none; grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -318,8 +331,8 @@
 .feedViewport:focus-within .feedTrack { animation-play-state: paused; }
 @keyframes feedScroll { to { transform: translateY(calc(-50% - 3px)); } }
 
-.storyColumn { position: relative; aspect-ratio: 9 / 18.4; max-width: none; justify-self: end; }
-.storyPhone { position: relative; width: 100%; height: 100%; overflow: hidden; border: 8px solid #0b0b0b; border-radius: 42px; background: #0b0b0b; box-shadow: 0 22px 60px rgb(0 0 0 / 32%); }
+.storyColumn { position: relative; display: flex; max-width: 382px; flex-direction: column; justify-self: end; aspect-ratio: 9 / 18.4; }
+.storyPhone { position: relative; width: 100%; min-height: 0; flex: 1; overflow: hidden; border: 8px solid #0b0b0b; border-radius: 42px; background: #0b0b0b; box-shadow: 0 22px 60px rgb(0 0 0 / 32%); }
 .storyPhone img { object-fit: cover; }
 .phoneNotch { position: absolute; z-index: 2; top: 8px; left: 50%; width: 34%; height: 22px; border-radius: 16px; background: #0b0b0b; transform: translateX(-50%); }
 .storyProgress { position: absolute; z-index: 3; top: 12px; right: 12px; left: 12px; display: flex; gap: 4px; }
@@ -327,7 +340,7 @@
 .storyProgress .storyProgressActive { background: var(--cream); }
 .carouselControls,
 .brandControls { display: flex; gap: 8px; margin-top: 14px; }
-.storyColumn .carouselControls { position: absolute; z-index: 4; right: 0; bottom: 18px; left: 0; justify-content: center; margin: 0; }
+.storyColumn .carouselControls { position: static; z-index: 4; flex: none; justify-content: center; margin: 14px 0 0; }
 .carouselControls button,
 .brandControls button {
   min-width: 52px;
@@ -358,13 +371,12 @@
   width: 50px;
   min-height: 50px;
   padding: 0;
-  border: 1px solid var(--wine);
-  border-radius: 24px;
+  border: 0;
   color: var(--wine);
   background: transparent;
-  font-size: 18px;
+  font-size: 26px;
   cursor: pointer;
-  transition: color 180ms ease, background-color 180ms ease;
+  transition: opacity 180ms ease, transform 180ms ease;
 }
 .prototypeHeading { justify-content: flex-end; margin-bottom: 14px; }
 .fullProjectLink { display: inline-flex; min-height: 48px; align-items: center; padding: 10px 22px; border: 1px solid var(--wine); border-radius: 28px; color: var(--cream); background: var(--wine); font-size: 18px; text-decoration: none; transition: color 180ms ease, background-color 180ms ease; }
@@ -374,6 +386,10 @@
 .prototypeNavigation > button:focus-visible { color: var(--cream); background: var(--wine); }
 .fullProjectLink:hover,
 .fullProjectLink:focus-visible { color: var(--wine); background: var(--cream); }
+.prototypeNavigation > button:hover,
+.prototypeNavigation > button:focus-visible { color: var(--wine); background: transparent; opacity: 0.6; transform: translateX(3px); }
+.prototypeNavigation > button:first-child:hover,
+.prototypeNavigation > button:first-child:focus-visible { transform: translateX(-3px); }
 .devicePair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 330px); gap: clamp(38px, 4vw, 76px); align-items: end; }
 .desktopComputer { position: relative; width: 100%; max-width: 1180px; justify-self: center; padding-bottom: 68px; }
 .desktopComputer::before { position: absolute; bottom: 22px; left: 50%; width: 13%; height: 48px; background: var(--wine); content: ""; transform: translateX(-50%); }
@@ -486,9 +502,11 @@
 .graphicFrame::after { position: absolute; width: 42%; height: 52%; border: 3px solid var(--wine); content: ""; }
 .graphicFrame::before { top: 10%; right: 8%; }
 .graphicFrame::after { right: 20%; bottom: 8%; }
-.graphicControls button { width: 50px; min-height: 50px; padding: 0; border: 1px solid var(--cream); border-radius: 50%; color: var(--cream); background: transparent; font-size: 22px; cursor: pointer; transition: color 180ms ease, background-color 180ms ease; }
+.graphicControls button { width: 50px; min-height: 50px; padding: 0; border: 0; color: var(--cream); background: transparent; font-size: 28px; cursor: pointer; transition: opacity 180ms ease, transform 180ms ease; }
 .graphicControls button:hover,
-.graphicControls button:focus-visible { color: var(--wine); background: var(--cream); }
+.graphicControls button:focus-visible { color: var(--cream); background: transparent; opacity: 0.6; transform: translateX(3px); }
+.graphicControls button:first-child:hover,
+.graphicControls button:first-child:focus-visible { transform: translateX(-3px); }
 
 .moreProjects { padding-top: 62px; margin-top: 22px !important; border-top: 1px solid rgb(79 12 40 / 35%); }
 .moreProjectsDark { border-top-color: rgb(242 239 235 / 35%); }
@@ -513,18 +531,35 @@
 
 .contactSection {
   position: relative;
-  min-height: 880px;
-  padding: 128px clamp(24px, 3.4vw, 68px) 72px;
+  display: flex;
+  min-height: min(1000px, 100svh);
+  flex-direction: column;
+  padding: clamp(88px, 7vw, 128px) clamp(24px, 3.4vw, 68px) 40px;
   color: var(--cream);
   background: var(--wine);
   scroll-margin-top: 70px;
 }
-.contactSection > p,
-.contactSection h2,
-.contactLinks { width: 100%; max-width: 1800px; margin-inline: auto; }
-.contactSection > p { font: 500 21px var(--font-code), monospace; letter-spacing: 1px; }
-.contactSection h2 { margin-top: 70px; font-size: clamp(82px, 10vw, 166px); line-height: 0.82; letter-spacing: -5px; }
-.contactLinks { display: flex; justify-content: space-between; margin-top: 90px; font: 500 22px var(--font-code), monospace; }
+.contactTopline,
+.contactMain,
+.contactFooter { width: 100%; max-width: 1800px; margin-inline: auto; }
+.contactTopline { display: flex; align-items: center; justify-content: space-between; gap: 24px; font: 500 18px var(--font-code), monospace; letter-spacing: 0.7px; }
+.contactMain { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.55fr); gap: clamp(48px, 7vw, 132px); align-items: end; margin-top: clamp(78px, 8vw, 148px); }
+.contactMain > div:first-child > p { margin: 0 0 24px; font: 600 18px var(--font-code), monospace; letter-spacing: 0.7px; }
+.contactSection h2 { margin: 0; font-size: clamp(72px, 8.1vw, 150px); line-height: 0.82; letter-spacing: -5px; }
+.contactAction { display: grid; gap: 30px; padding-bottom: 4px; }
+.contactAction > p { max-width: 460px; margin: 0; font-size: clamp(17px, 1.2vw, 21px); font-weight: 350; line-height: 1.5; }
+.contactCta { display: flex; width: fit-content; min-height: 64px; align-items: center; justify-content: space-between; justify-self: start; gap: 28px; padding: 16px 22px; border-radius: 999px; color: var(--wine); background: var(--cream); font: 600 17px var(--font-code), monospace; text-decoration: none; transition: color 180ms ease, background-color 180ms ease, transform 180ms ease; }
+.contactCta span { font-size: 26px; line-height: 1; }
+.contactCta:hover,
+.contactCta:focus-visible { color: var(--cream); background: var(--cement); transform: translateY(-3px); }
+.contactFooter { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 34px clamp(40px, 7vw, 130px); align-items: end; margin-top: auto; padding-top: clamp(70px, 9vw, 150px); border-top: 1px solid rgb(242 239 235 / 45%); }
+.contactBrand { display: grid; width: fit-content; text-decoration: none; }
+.contactLogo { width: clamp(180px, 18vw, 280px); height: auto; }
+.contactBrand span { margin-top: 12px; font: 500 13px/1.25 var(--font-code), monospace; letter-spacing: 0.5px; }
+.contactSocials { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 18px clamp(22px, 3vw, 52px); font: 500 17px var(--font-code), monospace; }
+.contactSocials a,
+.contactBottom a { text-underline-offset: 5px; }
+.contactBottom { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 24px; padding-top: 22px; border-top: 1px solid rgb(242 239 235 / 22%); font: 500 13px var(--font-code), monospace; letter-spacing: 0.4px; }
 
 @media (min-width: 1600px) {
   .heroTopline,
@@ -552,8 +587,103 @@
   .railCard > p { font-size: 19px; }
 }
 
+/* Wide laptops have desktop-like width but substantially less usable height. */
+@media (min-width: 821px) and (min-height: 600px) and (max-height: 900px) {
+  .hero {
+    min-height: 640px;
+    padding-block: 42px;
+  }
+  .heroTopline { top: 42px; }
+  .heroFooter { bottom: 66px; }
+  .heroTopline,
+  .heroFooter,
+  .ticker { font-size: 18px; }
+  .heroNavigation {
+    top: calc(50% + min(86px, 10svh));
+    min-height: 50px;
+    gap: 10px;
+    font-size: 18px;
+  }
+  .heroLogo { width: clamp(96px, 6.4vw, 122px); }
+  .heroNavSpacer { width: 24px; }
+  .heroNavLink { min-height: 40px; padding-inline: 18px; }
+  .heroWorkMenu .categoryMenu {
+    top: calc(100% + 6px);
+    min-width: 210px;
+    padding: 6px;
+    font-size: 17px;
+  }
+  .heroWorkMenu .categoryMenu a { min-height: 38px; padding: 8px 12px; }
+  .ticker { height: 40px; }
+
+  .fixedNavigation { top: 16px; }
+  .navigation {
+    min-height: 50px;
+    padding: 5px;
+    font-size: 18px;
+  }
+  .fixedHome { width: 50px; height: 50px; }
+  .fixedHome img { width: 31px; height: 35px; }
+  .navigation .navLink { min-height: 40px; padding-inline: 18px; }
+
+  .about {
+    min-height: auto;
+    padding-block: 96px 100px;
+  }
+  .aboutTitle {
+    margin-top: 8px;
+    margin-bottom: 24px;
+    font-size: clamp(88px, min(12.15vw, 18svh), 225px);
+  }
+  .aboutGrid { gap: clamp(30px, 3.5vw, 54px); }
+  .portrait { min-height: 0; }
+  .bio,
+  .skills { gap: 24px; padding-top: 8px; }
+  .bio h3,
+  .skills h3 { font-size: clamp(20px, min(1.55vw, 2.8svh), 25px); }
+  .bio p,
+  .skills p,
+  .bio a { font-size: clamp(16px, min(1.12vw, 2.4svh), 19px); line-height: 1.5; }
+  .toolList { max-width: 242px; }
+  .toolList li,
+  .toolList img { width: 48px; height: 48px; }
+
+  .projectSection { padding-bottom: 72px; }
+  .projectHeader {
+    min-height: clamp(360px, 54svh, 540px);
+    padding-block: 88px 54px;
+  }
+  .projectContents { font-size: 16px; }
+  .projectCue { bottom: 30px; width: 48px; height: 48px; font-size: 28px; }
+  .caseCopy h3,
+  .uxIntro h3,
+  .brandCopy h3,
+  .graphicCopy h3 { font-size: clamp(42px, min(4.1vw, 8svh), 64px); }
+  .caseCopy p,
+  .uxIntro p,
+  .brandCopy p,
+  .graphicCopy p { font-size: clamp(17px, min(1.25vw, 2.5svh), 21px); }
+  .socialProject,
+  .brandProject { padding-block: 46px 58px; }
+  .feedColumn,
+  .storyColumn { height: min(66svh, 620px); }
+  .uxProject { padding-block: 44px 58px; }
+  .prototypeArea { margin-top: 34px; }
+  .desktopComputer { padding-bottom: 58px; }
+  .brandMosaic { grid-template-rows: repeat(2, clamp(260px, 31svh, 350px)); }
+
+  .contactSection {
+    min-height: 100svh;
+    padding-block: 96px 58px;
+  }
+  .contactMain { margin-top: 48px; }
+  .contactSection h2 { margin-top: 0; font-size: clamp(68px, min(8.1vw, 15svh), 130px); }
+  .contactFooter { padding-top: 64px; }
+}
+
 @media (max-width: 1100px) {
   .aboutGrid { grid-template-columns: minmax(220px, 0.8fr) 1.2fr; }
+  .portrait { grid-row: 1 / span 2; }
   .skills { grid-column: 2; }
   .socialProject,
   .brandProject,
@@ -581,10 +711,11 @@
   .heroTopline { top: 32px; }
   .heroFooter { bottom: 58px; }
   .heroTitle { font-size: clamp(50px, 17.5vw, 82px); line-height: 0.82; letter-spacing: -3px; }
-  .heroNavigation { top: calc(50% + 62px); gap: 4px; padding: 4px; font-size: 13px; }
-  .heroLogo { width: 78px; }
-  .heroNavSpacer { width: 6px; }
-  .heroNavLink { min-height: 32px; padding-inline: 9px; }
+  .heroNavigation { top: calc(50% + 62px); width: calc(100% - 24px); justify-content: center; gap: 2px; padding: 4px; font-size: 11px; }
+  .heroLogo { width: 58px; }
+  .heroNavSpacer { width: 0; }
+  .heroNavLink { min-height: 32px; padding-inline: 6px; }
+  .languageToggle { min-width: 34px; padding-inline: 6px; }
   .ticker { height: 40px; font-size: 13px; }
 
   .fixedNavigation { top: 12px; right: 0; left: 0; }
@@ -599,7 +730,7 @@
   .aboutTitle { margin: 26px 0 36px; font-size: clamp(58px, 20vw, 90px); line-height: 0.82; letter-spacing: -5px; }
   .aboutTitle span:last-child { padding-left: 0; }
   .aboutGrid { grid-template-columns: 1fr; gap: 36px; }
-  .portrait { min-height: 0; aspect-ratio: 1; }
+  .portrait { top: 0; height: auto; min-height: 0; grid-row: auto; aspect-ratio: 1; }
   .skills { grid-column: auto; }
   .bio h3,
   .skills h3 { font-size: 21px; }
@@ -612,10 +743,9 @@
   .projectHeroBody { grid-template-columns: 1fr; gap: 26px; }
   .projectContents { grid-column: 1; grid-row: 2; max-width: 100%; justify-self: start; font-size: 14px; text-align: left; white-space: normal; }
   .projectHeader h2 { grid-column: 1; grid-row: 1; font-size: clamp(56px, 18vw, 84px); line-height: 0.88; letter-spacing: -3px; }
+  .page[lang="es"] .projectHeader h2 { font-size: clamp(52px, 15vw, 74px); }
   .projectHeader h2 span:last-child { padding-left: 10%; }
   .projectCue { bottom: 28px; width: 48px; height: 48px; font-size: 27px; }
-  .projectSwitcher { gap: 22px; padding-bottom: 34px; }
-  .projectSwitcher a { font-size: 30px; }
 
   .socialProject,
   .brandProject,
@@ -675,9 +805,17 @@
   .railCard h3 { font-size: 16px; }
   .railCard > p { font-size: 14px; }
 
-  .contactSection { min-height: 720px; padding: 110px 20px 56px; }
-  .contactSection h2 { margin-top: 64px; font-size: clamp(56px, 17vw, 80px); letter-spacing: -3px; }
-  .contactLinks { flex-direction: column; gap: 18px; margin-top: 70px; font-size: 14px; }
+  .contactSection { min-height: auto; padding: 96px 20px 28px; }
+  .contactTopline { align-items: flex-start; flex-direction: column; gap: 10px; font-size: 13px; }
+  .contactMain { grid-template-columns: 1fr; gap: 34px; margin-top: 64px; }
+  .contactMain > div:first-child > p { margin-bottom: 18px; font-size: 14px; }
+  .contactSection h2 { margin: 0; font-size: clamp(50px, 15.5vw, 72px); line-height: 0.86; letter-spacing: -3px; }
+  .contactAction { gap: 24px; }
+  .contactAction > p { font-size: 17px; }
+  .contactCta { min-height: 58px; padding: 14px 18px; font-size: 14px; }
+  .contactFooter { grid-template-columns: 1fr; gap: 34px; padding-top: 78px; }
+  .contactSocials { justify-content: flex-start; gap: 16px 24px; font-size: 14px; }
+  .contactBottom { align-items: flex-start; flex-direction: column-reverse; gap: 14px; font-size: 12px; }
 }
 
 @media (max-width: 390px) {
