@@ -1,0 +1,36 @@
+{
+  "slug": "vicio",
+  "client": "VICIO",
+  "year": 2025,
+  "category": "social-media",
+  "layout": "feed-and-stories",
+  "featured": true,
+  "order": 1,
+  "draft": false,
+  "rail": {
+    "size": "wide",
+    "cover": "/projects/vicio/feed-02.jpg"
+  },
+  "media": {
+    "feed": [
+      "/projects/vicio/feed-01.jpg",
+      "/projects/vicio/feed-02.jpg",
+      "/projects/vicio/feed-03.jpg",
+      "/projects/vicio/feed-04.jpg",
+      "/projects/vicio/feed-05.jpg",
+      "/projects/vicio/feed-06.jpg",
+      "/projects/vicio/feed-07.jpg",
+      "/projects/vicio/feed-08.jpg",
+      "/projects/vicio/feed-09.jpg",
+      "/projects/vicio/feed-10.jpg",
+      "/projects/vicio/feed-11.jpg",
+      "/projects/vicio/feed-12.jpg"
+    ],
+    "stories": [
+      "/projects/vicio/story-01.jpg",
+      "/projects/vicio/story-02.jpg",
+      "/projects/vicio/story-03.jpg",
+      "/projects/vicio/story-04.jpg"
+    ]
+  }
+}

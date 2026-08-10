@@ -1,0 +1,25 @@
+{
+  "slug": "vnt-agencia",
+  "client": "VNT AGENCIA",
+  "year": 2025,
+  "category": "branding",
+  "layout": "brand-mosaic",
+  "featured": true,
+  "order": 1,
+  "draft": false,
+  "rail": {
+    "size": "wide",
+    "cover": "/projects/vnt-agencia/mockup-sign.webp"
+  },
+  "media": {
+    "gallery": [
+      { "src": "/projects/vnt-agencia/brand-logo.webp", "fit": "contain" },
+      { "src": "/projects/vnt-agencia/brand-symbol.webp", "fit": "contain" },
+      { "src": "/projects/vnt-agencia/brand-pattern.webp", "fit": "cover" },
+      { "src": "/projects/vnt-agencia/mockup-sign.webp", "fit": "cover" },
+      { "src": "/projects/vnt-agencia/mockup-stickers.webp", "fit": "cover" },
+      { "src": "/projects/vnt-agencia/mockup-card.webp", "fit": "cover" },
+      { "src": "/projects/vnt-agencia/mockup-tote.webp", "fit": "cover" }
+    ]
+  }
+}

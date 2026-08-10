@@ -490,6 +490,7 @@
 .graphicViewerTop,
 .graphicControls { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: 22px; font: 600 18px var(--font-code), monospace; }
 .graphicPiece { position: relative; display: flex; height: min(70svh, 760px); flex-direction: column; justify-content: center; padding: clamp(28px, 5vw, 82px); overflow: hidden; }
+.graphicPiece > img { object-fit: contain; }
 .graphicPiece > span { position: absolute; top: 24px; left: 28px; font: 600 18px var(--font-code), monospace; }
 .graphicPiece strong { position: relative; z-index: 2; font-size: clamp(82px, 9vw, 168px); line-height: 0.7; letter-spacing: -8px; }
 .graphicPiece i { position: absolute; right: 28px; bottom: 24px; font: 600 18px var(--font-code), monospace; }
@@ -512,7 +513,7 @@
 .moreProjectsDark { border-top-color: rgb(242 239 235 / 35%); }
 .moreHeading { display: flex; justify-content: space-between; margin-bottom: 26px; font-size: 21px; font-weight: 600; }
 .projectRail { display: flex; gap: 22px; padding-bottom: 20px; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-color: currentColor transparent; }
-.railCard { flex: 0 0 390px; }
+.railCard { flex: 0 0 390px; padding: 0; border: 0; color: inherit; background: transparent; font: inherit; text-align: left; cursor: pointer; }
 .railNarrow { flex-basis: 280px; }
 .railMedium { flex-basis: 410px; }
 .railWide { flex-basis: 560px; }

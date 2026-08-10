@@ -1,0 +1,119 @@
+import { z } from "zod";
+
+const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "debe usar minúsculas, números y guiones");
+const projectAssetSchema = z.string().startsWith("/projects/");
+
+const railSchema = z
+  .object({
+    size: z.enum(["narrow", "medium", "wide"]),
+    cover: projectAssetSchema.optional(),
+    artwork: z.enum(["wine", "sky", "cream"]).optional(),
+  })
+  .refine(({ cover, artwork }) => Boolean(cover || artwork), {
+    message: "debe definir cover o artwork",
+  });
+
+const baseManifestSchema = z.object({
+  slug: slugSchema,
+  client: z.string().min(1),
+  year: z.number().int().min(2000).max(2100),
+  featured: z.boolean().default(false),
+  order: z.number().int().nonnegative().default(999),
+  draft: z.boolean().default(false),
+  externalUrl: z.url().optional(),
+  rail: railSchema,
+});
+
+const socialManifestSchema = baseManifestSchema.extend({
+  category: z.literal("social-media"),
+  layout: z.literal("feed-and-stories"),
+  media: z.object({
+    feed: z.array(projectAssetSchema).min(1),
+    stories: z.array(projectAssetSchema).min(1),
+  }),
+});
+
+const uxManifestSchema = baseManifestSchema.extend({
+  category: z.literal("ux-ui"),
+  layout: z.literal("responsive-prototype"),
+  media: z.object({
+    appName: z.string().min(1),
+    appDomain: z.string().min(1),
+  }),
+});
+
+const brandingManifestSchema = baseManifestSchema.extend({
+  category: z.literal("branding"),
+  layout: z.literal("brand-mosaic"),
+  media: z.object({
+    gallery: z
+      .array(
+        z.object({
+          src: projectAssetSchema,
+          fit: z.enum(["cover", "contain"]).default("cover"),
+        }),
+      )
+      .min(1),
+  }),
+});
+
+const graphicManifestSchema = baseManifestSchema.extend({
+  category: z.literal("graphic-systems"),
+  layout: z.literal("graphic-carousel"),
+  media: z.object({
+    pieces: z
+      .array(
+        z
+          .object({
+            id: slugSchema,
+            variant: z.enum(["mulholland", "distort", "frame"]).optional(),
+            src: projectAssetSchema.optional(),
+          })
+          .refine(({ src, variant }) => Boolean(src || variant), {
+            message: "debe definir src o variant",
+          }),
+      )
+      .min(1),
+  }),
+});
+
+export const projectManifestSchema = z.discriminatedUnion("layout", [
+  socialManifestSchema,
+  uxManifestSchema,
+  brandingManifestSchema,
+  graphicManifestSchema,
+]);
+
+const detailSchema = z.object({
+  label: z.string().min(1),
+  value: z.string().min(1),
+});
+
+const screenSchema = z.object({
+  eyebrow: z.string().min(1),
+  title: z.string().min(1),
+  copy: z.string().min(1),
+  action: z.string().min(1),
+});
+
+const pieceCopySchema = z.object({
+  title: z.string().min(1),
+  meta: z.string().min(1),
+});
+
+export const localizedProjectCopySchema = z.object({
+  title: z.string().min(1),
+  railTitle: z.string().min(1).optional(),
+  headline: z.array(z.string().min(1)).min(1).max(4),
+  summary: z.string().min(1),
+  details: z.array(detailSchema).default([]),
+  coverAlt: z.string().min(1).optional(),
+  feedAlts: z.array(z.string().min(1)).optional(),
+  storyAlts: z.array(z.string().min(1)).optional(),
+  galleryAlts: z.array(z.string().min(1)).optional(),
+  screens: z.array(screenSchema).optional(),
+  pieces: z.array(pieceCopySchema).optional(),
+});
+
+export type ProjectManifestInput = z.infer<typeof projectManifestSchema>;
+export type LocalizedProjectCopyInput = z.infer<typeof localizedProjectCopySchema>;

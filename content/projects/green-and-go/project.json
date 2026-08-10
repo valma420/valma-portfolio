@@ -1,0 +1,19 @@
+{
+  "slug": "green-and-go",
+  "client": "GREEN & GO",
+  "year": 2026,
+  "category": "ux-ui",
+  "layout": "responsive-prototype",
+  "featured": true,
+  "order": 1,
+  "draft": false,
+  "externalUrl": "https://www.behance.net/valentinamasso1",
+  "rail": {
+    "size": "wide",
+    "artwork": "sky"
+  },
+  "media": {
+    "appName": "G&G",
+    "appDomain": "greenandgo.app"
+  }
+}

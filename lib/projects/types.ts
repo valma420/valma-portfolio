@@ -1,0 +1,105 @@
+export const languages = ["en", "es"] as const;
+
+export type Language = (typeof languages)[number];
+export type ProjectCategory = "social-media" | "ux-ui" | "branding" | "graphic-systems";
+export type ProjectLayout = "feed-and-stories" | "responsive-prototype" | "brand-mosaic" | "graphic-carousel";
+export type RailSize = "narrow" | "medium" | "wide";
+export type RailArtwork = "wine" | "sky" | "cream";
+
+export type ProjectDetail = {
+  label: string;
+  value: string;
+};
+
+export type PrototypeScreen = {
+  eyebrow: string;
+  title: string;
+  copy: string;
+  action: string;
+};
+
+export type GraphicPieceCopy = {
+  title: string;
+  meta: string;
+};
+
+export type LocalizedProjectCopy = {
+  title: string;
+  railTitle?: string;
+  headline: string[];
+  summary: string;
+  details: ProjectDetail[];
+  coverAlt?: string;
+  feedAlts?: string[];
+  storyAlts?: string[];
+  galleryAlts?: string[];
+  screens?: PrototypeScreen[];
+  pieces?: GraphicPieceCopy[];
+  body: string;
+};
+
+type ProjectBase = {
+  slug: string;
+  client: string;
+  year: number;
+  category: ProjectCategory;
+  featured: boolean;
+  order: number;
+  draft: boolean;
+  externalUrl?: string;
+  rail: {
+    size: RailSize;
+    cover?: string;
+    artwork?: RailArtwork;
+  };
+  translations: Record<Language, LocalizedProjectCopy>;
+};
+
+export type SocialMediaProject = ProjectBase & {
+  category: "social-media";
+  layout: "feed-and-stories";
+  media: {
+    feed: string[];
+    stories: string[];
+  };
+};
+
+export type UxUiProject = ProjectBase & {
+  category: "ux-ui";
+  layout: "responsive-prototype";
+  media: {
+    appName: string;
+    appDomain: string;
+  };
+};
+
+export type BrandingProject = ProjectBase & {
+  category: "branding";
+  layout: "brand-mosaic";
+  media: {
+    gallery: Array<{
+      src: string;
+      fit: "cover" | "contain";
+    }>;
+  };
+};
+
+export type GraphicSystemsProject = ProjectBase & {
+  category: "graphic-systems";
+  layout: "graphic-carousel";
+  media: {
+    pieces: Array<{
+      id: string;
+      variant?: "mulholland" | "distort" | "frame";
+      src?: string;
+    }>;
+  };
+};
+
+export type PortfolioProject =
+  | SocialMediaProject
+  | UxUiProject
+  | BrandingProject
+  | GraphicSystemsProject;
+
+export type ProjectByLayout<TLayout extends ProjectLayout> = Extract<PortfolioProject, { layout: TLayout }>;

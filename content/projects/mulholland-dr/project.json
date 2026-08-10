@@ -1,0 +1,21 @@
+{
+  "slug": "mulholland-dr",
+  "client": "MULHOLLAND DR.",
+  "year": 2025,
+  "category": "graphic-systems",
+  "layout": "graphic-carousel",
+  "featured": true,
+  "order": 1,
+  "draft": false,
+  "rail": {
+    "size": "narrow",
+    "artwork": "wine"
+  },
+  "media": {
+    "pieces": [
+      { "id": "mulholland", "variant": "mulholland" },
+      { "id": "distort", "variant": "distort" },
+      { "id": "frame", "variant": "frame" }
+    ]
+  }
+}

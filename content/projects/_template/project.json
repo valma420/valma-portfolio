@@ -1,0 +1,18 @@
+{
+  "slug": "nombre-del-proyecto",
+  "client": "NOMBRE DEL CLIENTE",
+  "year": 2026,
+  "category": "social-media",
+  "layout": "feed-and-stories",
+  "featured": false,
+  "order": 99,
+  "draft": true,
+  "rail": {
+    "size": "wide",
+    "cover": "/projects/nombre-del-proyecto/cover.webp"
+  },
+  "media": {
+    "feed": ["/projects/nombre-del-proyecto/feed-01.webp"],
+    "stories": ["/projects/nombre-del-proyecto/story-01.webp"]
+  }
+}
