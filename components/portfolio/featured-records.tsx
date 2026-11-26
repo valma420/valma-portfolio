@@ -17,7 +17,7 @@ function Arrow({ up = false }: { up?: boolean }) {
   return <svg viewBox="0 0 48 48" aria-hidden="true" style={up ? { transform: "rotate(180deg)" } : undefined}><path d="M24 9v29M13 27l11 11 11-11" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>;
 }
 
-export function FeaturedRecords({ records, language, caseOpen, onOpen, onBusyChange }: { records: PortfolioProject[]; language: Language; caseOpen: boolean; onOpen: (project: PortfolioProject) => void; onBusyChange: (busy: boolean) => void }) {
+export function FeaturedRecords({ records, language, caseOpen, onOpen }: { records: PortfolioProject[]; language: Language; caseOpen: boolean; onOpen: (project: PortfolioProject) => void }) {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [moving, setMoving] = useState(false);
@@ -58,16 +58,14 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen, onBusyCha
       if (!alive.current) return;
       locked.current = false;
       setPhase("ready");
-      onBusyChange(false);
       requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
     }
     void returnRecord();
-  }, [phase, caseOpen, reduceMotion, arm, record, spin, light, onBusyChange]);
+  }, [phase, caseOpen, reduceMotion, arm, record, spin, light]);
 
   async function play() {
     if (!project || locked.current || moving) return;
     locked.current = true;
-    onBusyChange(true);
     setHover(false);
     if (!reduceMotion) {
       setPhase("lifting");
@@ -107,7 +105,7 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen, onBusyCha
     slot,
     item: records[(index + slot + records.length) % records.length],
   }));
-  return <section className={styles.featured} aria-labelledby="featured-title" aria-roledescription={es ? "carrusel de proyectos" : "project carousel"} aria-busy={phase !== "ready" && phase !== "case"} data-playback={phase} onKeyDown={event => { if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); move(event.key === "ArrowDown" ? 1 : -1); } }}>
+  return <section id="featured" className={styles.featured} aria-labelledby="featured-title" aria-roledescription={es ? "carrusel de proyectos" : "project carousel"} aria-busy={phase !== "ready" && phase !== "case"} data-playback={phase} onKeyDown={event => { if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); move(event.key === "ArrowDown" ? 1 : -1); } }}>
     <h2 id="featured-title">{es ? "Proyectos destacados" : "Highlighted projects"}</h2>
     <div className={styles.sceneViewport}><div className={styles.scene}>
       <div className={styles.turntable} aria-label={es ? "Tocadiscos" : "Turntable"}>

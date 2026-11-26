@@ -15,9 +15,9 @@ export function SiteNavigation({ language, onLanguageChange, categoryPage = fals
 
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) setActive(["categories", "work"].includes(entry.target.id) ? "work" : entry.target.id);
+      for (const entry of entries) if (entry.isIntersecting) setActive(["categories", "featured"].includes(entry.target.id) ? "work" : entry.target.id);
     }, { rootMargin: "-12% 0px -55% 0px" });
-    for (const id of ["home", "categories", "work", "about", "contact"]) {
+    for (const id of ["home", "categories", "featured", "about", "contact"]) {
       const node = document.getElementById(id);
       if (node) observer.observe(node);
     }
