@@ -41,8 +41,8 @@
 .featured { width: 100%; flex: 1; min-height: 0; padding-bottom: 12px; display: flex; flex-direction: column; }
 .featured > h2 { margin: 0 0 clamp(4px, 1.4svh, 16px); text-align: center; font: 400 clamp(22px, 3.5svh, 36px)/1.2 var(--font-display); letter-spacing: -.04em; flex-shrink: 0; }
 .sceneViewport { flex: 1; min-height: 0; display: grid; place-items: center; container: record-stage / size; }
-.scene { --sleeve-left: 8%; --sleeve-top: 20%; --sleeve-width: 31%; --side-left: 3%; --side-width: 14.6%; --previous-top: 1%; --next-top: 69%; --record-rest-left: 8.5%; --record-rest-top: 20.5%; --record-rest-width: 30%; --record-left: 19%; --record-top: 20.5%; --record-width: 30%; --loaded-left: 57.9%; --loaded-top: 25%; --loaded-width: 25%; --ejected-left: 39.5%; --ejected-top: 20.5%; --ejected-width: 30%; position: relative; width: min(100cqw, calc(100cqh * 1.846153846)); max-width: 1600px; aspect-ratio: 1440/780; overflow: hidden; container-type: inline-size; }
-.turntable { position: absolute; top: 4%; left: 50.5%; width: 48%; aspect-ratio: 1; pointer-events: none; z-index: 1; }
+.scene { --sleeve-left: 5.5%; --sleeve-top: 17.5%; --sleeve-width: 34%; --side-left: 1.5%; --side-width: 16%; --previous-top: .5%; --next-top: 69%; --record-rest-left: 6%; --record-rest-top: 18%; --record-rest-width: 33%; --record-left: 17.5%; --record-top: 18%; --record-width: 33%; --loaded-left: 56.8167%; --loaded-top: 23.25%; --loaded-width: 27.0833%; --ejected-left: 40%; --ejected-top: 18%; --ejected-width: 33%; position: relative; width: min(100cqw, calc(100cqh * 1.846153846)); max-width: 1600px; aspect-ratio: 1440/780; overflow: hidden; container-type: inline-size; }
+.turntable { position: absolute; top: .5%; left: 48.8%; width: 52%; aspect-ratio: 1; pointer-events: none; z-index: 1; }
 .tonearm { z-index: 4; transform-origin: 74.4% 35.8%; filter: drop-shadow(1px 3px 2px #0008); }
 .tonearm img { transform-origin: 74.4% 35.8%; transform: translate(1.2%, -1.2%) scale(.84); }
 .playerLight { position: absolute; left: 15.2%; top: 74.8%; width: .6%; aspect-ratio: 1; border-radius: 50%; background: var(--sky); box-shadow: 0 0 5px 2px #c9d9e3aa; }
@@ -54,15 +54,15 @@
 .albumSleeve { position: absolute; aspect-ratio: 1; padding: 0; border: 0; background: var(--wine); box-shadow: 5px 12px 20px #0005; }
 .albumSleeve img, .tileCover img, .introCover img { object-fit: cover; }
 .albumRack { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-.albumHitArea { position: absolute; left: 8%; top: 20%; width: 43.5%; height: 57.5%; z-index: 6; padding: 0; border: 0; background: transparent; }
+.albumHitArea { position: absolute; left: var(--sleeve-left); top: var(--sleeve-top); width: 45%; height: 62.8%; z-index: 6; padding: 0; border: 0; background: transparent; }
 .albumHitArea:disabled { pointer-events: none; }
 .albumHitArea:focus-visible { outline-offset: 6px; }
-.hint { position: absolute; left: 8%; top: 81%; margin: 0; padding: 3px 5px; background: #222e; font: 14px/1.5 var(--font-code), monospace; color: var(--sky); }
-.selectedInfo { position: absolute; left: 57%; top: 76%; width: 33%; }
-.selectedInfo h2 { margin: 0 0 8px; font: 700 clamp(20px, 2.2cqw, 34px)/1 var(--font-display); letter-spacing: -.03em; }
-.selectedInfo p { margin: 0 0 8px; font: 14px/1.4 var(--font-code), monospace; }
-.selectedInfo .summary { font: 16px/1.45 var(--font-display); color: #f2efebba; max-width: 440px; }
-.recordControls { position: absolute; right: 1%; top: 38%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.selectedInfo { position: absolute; left: 40%; top: 49%; width: 15.5%; transform: translateY(-50%); text-align: center; pointer-events: none; transition: opacity 220ms ease; }
+.selectedInfo[data-obscured="true"] { opacity: 0; }
+.selectedInfo h2 { margin: 0 0 12px; font: 700 clamp(18px, 2.2cqw, 34px)/1.05 var(--font-display); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.selectedInfo p { margin: 0; font: clamp(10px, 1cqw, 14px)/1.6 var(--font-code), monospace; }
+.selectedInfo p span { display: block; }
+.recordControls { position: absolute; left: 0; top: 38%; z-index: 7; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .recordControls span { font: 14px var(--font-code), monospace; margin-bottom: 8px; }
 .recordControls button, .caseControls button, .caseHeader button { width: 48px; height: 48px; border: 0; padding: 0; background: transparent; color: var(--cream); cursor: pointer; }
 .recordControls svg, .caseControls svg, .caseHeader svg { display: block; width: 48px; height: 48px; }
@@ -144,14 +144,9 @@
 .graphicSlide { min-height: 100%; position: relative; background: var(--wine); display: flex; flex-direction: column; gap: 40px; padding: 40px; }
 .graphicSlide strong { font: 700 clamp(55px, 10vw, 150px)/.9 var(--font-display); letter-spacing: -.07em; overflow-wrap: anywhere; }
 .graphicSlide small, .graphicSlide > span { font: 14px var(--font-code), monospace; }
-@container record-stage (max-height: 650px) { .selectedInfo .summary { display: none; } }
 @media (max-width: 900px) {
   .designerDark .designerGrid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
   .designerDark .designerGrid > :last-child { grid-column: 2; }
-  .selectedInfo .summary { display: none; }
-  .hint { font-size: 12px; top: 84%; }
-  .selectedInfo { top: 80%; }
-  .selectedInfo p { font-size: 12px; }
   .catalogue { padding-top: 70px; }
   .about { grid-template-columns: 1fr; gap: 30px; }
 }
@@ -179,16 +174,17 @@
   .header img { width: 92px; }
   .header nav { gap: 10px 16px; max-width: 210px; justify-content: flex-end; font-size: 12px; }
   .featured > h2 { font-size: clamp(20px, 3svh, 26px); }
-  .scene { --sleeve-left: 9%; --sleeve-top: 13%; --sleeve-width: 48%; --side-left: 4%; --side-width: 20.5%; --previous-top: -3%; --next-top: 45.5%; --record-rest-left: 9.7%; --record-rest-top: 13.4%; --record-rest-width: 46.5%; --record-left: 31%; --record-top: 13.4%; --record-width: 46.5%; --loaded-left: 42.75%; --loaded-top: 45.25%; --loaded-width: 43.5%; --ejected-left: 57.5%; --ejected-top: 13.4%; --ejected-width: 40%; aspect-ratio: 390/620; width: min(100cqw, calc(100cqh * .629032258)); max-width: 600px; }
-  .turntable { left: 29.9%; top: 32.8%; width: 83.5%; }
+  .scene { --sleeve-left: 12%; --sleeve-top: 11%; --sleeve-width: 51%; --side-left: 6%; --side-width: 22.5%; --previous-top: -3%; --next-top: 45.5%; --record-rest-left: 12.7%; --record-rest-top: 11.4%; --record-rest-width: 49.5%; --record-left: 34%; --record-top: 11.4%; --record-width: 49.5%; --loaded-left: 41.1117%; --loaded-top: 46.8973%; --loaded-width: 45.0629%; --ejected-left: 59%; --ejected-top: 11.4%; --ejected-width: 43%; aspect-ratio: 390/620; width: min(100cqw, calc(100cqh * .629032258)); max-width: 600px; }
+  .turntable { left: 27.8%; top: 34%; width: 86.5%; }
   .record { transform-origin: center; }
   .recordLabel { font-size: 5px; }
-  .albumHitArea { left: 9%; top: 13%; width: 70%; height: 31%; }
-  .hint { top: 46%; left: 9%; width: 37%; font-size: 12px; }
-  .selectedInfo { left: 9%; top: 79%; width: 64%; }
-  .selectedInfo h2 { font-size: 28px; }
-  .selectedInfo p { font-size: 14px; }
-  .recordControls { right: 3%; top: auto; bottom: 2%; gap: 2px; }
+  .albumHitArea { width: 72%; height: 32.1%; }
+  .selectedInfo { left: 10%; top: 84%; width: 80%; transform: none; }
+  .selectedInfo h2 { font-size: 24px; margin-bottom: 8px; }
+  .selectedInfo p { font-size: 12px; }
+  .selectedInfo p span { display: inline; }
+  .selectedInfo p span + span::before { content: " / "; }
+  .recordControls { left: 0; top: 20%; gap: 2px; }
   .recordControls button { width: 44px; height: 44px; }
   .recordControls span { font-size: 12px; }
   .categoryAccess { padding: 60px 2% 70px; }

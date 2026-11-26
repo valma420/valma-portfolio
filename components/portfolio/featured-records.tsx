@@ -100,7 +100,6 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
   }
 
   if (!project) return null;
-  const copy = project.translations[language];
   const visibleSleeves = [-1, 0, 1].filter(slot => slot === 0 || records.length > 2 || (records.length === 2 && slot === 1)).map(slot => ({
     slot,
     item: records[(index + slot + records.length) % records.length],
@@ -109,11 +108,11 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
     <h2 id="featured-title">{es ? "Proyectos destacados" : "Highlighted projects"}</h2>
     <div className={styles.sceneViewport}><div className={styles.scene}>
       <div className={styles.turntable} aria-label={es ? "Tocadiscos" : "Turntable"}>
-        <Image src="/assets/records/turntable-empty.png" alt="" fill sizes="(max-width: 600px) 84vw, 48vw" quality={90} priority />
+        <Image src="/assets/records/turntable-empty.png" alt="" fill sizes="(max-width: 600px) 87vw, 52vw" quality={90} priority />
         <motion.span className={styles.playerLight} initial={{ opacity: .15 }} animate={light} aria-hidden="true" />
       </div>
-      <motion.div className={`${styles.turntable} ${styles.tonearm}`} initial={{ rotate: -41 }} animate={arm} aria-hidden="true"><Image src="/assets/records/tonearm.png" alt="" fill sizes="(max-width: 600px) 84vw, 48vw" quality={90} priority /></motion.div>
-      <motion.div className={styles.record} initial={rest} animate={record} aria-hidden="true"><motion.div className={styles.spinningRecord} animate={spin}><Image src="/assets/records/vinyl-original.png" alt="" fill sizes="(max-width: 600px) 48vw, 32vw" quality={90} priority /><span className={styles.recordLabel}>{project.client}</span></motion.div></motion.div>
+      <motion.div className={`${styles.turntable} ${styles.tonearm}`} initial={{ rotate: -41 }} animate={arm} aria-hidden="true"><Image src="/assets/records/tonearm.png" alt="" fill sizes="(max-width: 600px) 87vw, 52vw" quality={90} priority /></motion.div>
+      <motion.div className={styles.record} initial={rest} animate={record} aria-hidden="true"><motion.div className={styles.spinningRecord} animate={spin}><Image src="/assets/records/vinyl-original.png" alt="" fill sizes="(max-width: 600px) 51vw, 33vw" quality={90} priority /><span className={styles.recordLabel}>{project.client}</span></motion.div></motion.div>
       <div className={styles.albumRack} aria-hidden="true">
         <AnimatePresence initial={false} custom={direction}>
           {visibleSleeves.map(({ slot, item }) => <motion.div
@@ -138,8 +137,7 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
         </AnimatePresence>
       </div>
       <button ref={trigger} className={styles.albumHitArea} type="button" aria-label={es ? `Ver el caso completo de ${project.client}` : `View the full ${project.client} case`} onPointerEnter={event => { if (event.pointerType === "mouse" && phase === "ready" && !moving) setHover(true); }} onPointerLeave={() => setHover(false)} onFocus={event => { if (phase === "ready" && !moving && event.currentTarget.matches(":focus-visible")) setHover(true); }} onBlur={() => setHover(false)} onClick={() => void play()} disabled={phase !== "ready" || moving} />
-      <p className={styles.hint} aria-live="polite">{phase === "ready" ? (es ? "Elegí un disco para ver el proyecto" : "Choose a record to view the project") : (es ? `Preparando ${project.client}…` : `Getting ${project.client} ready…`)}</p>
-      <div className={styles.selectedInfo} aria-live="polite" aria-atomic="true"><h2>{project.client}</h2><p>{categories[project.category]} / {project.year}</p><p className={styles.summary}>{copy.summary}</p></div>
+      <div className={styles.selectedInfo} data-obscured={hover || (phase !== "ready" && phase !== "case")} aria-live="polite" aria-atomic="true"><h2>{project.client}</h2><p><span>{categories[project.category]}</span><span>{project.year}</span></p></div>
       {records.length > 1 && <div className={styles.recordControls}><span>{index + 1} / {records.length}</span><button type="button" onClick={() => move(-1)} disabled={phase !== "ready" || moving} aria-label={es ? "Proyecto destacado anterior" : "Previous highlighted project"}><Arrow up /></button><button type="button" onClick={() => move(1)} disabled={phase !== "ready" || moving} aria-label={es ? "Proyecto destacado siguiente" : "Next highlighted project"}><Arrow /></button></div>}
     </div></div>
   </section>;
