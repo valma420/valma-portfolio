@@ -1,0 +1,127 @@
+"use client";
+
+import Image from "next/image";
+import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import type { Language, PortfolioProject } from "@/lib/projects/types";
+import { ProjectCover } from "./project-case";
+import styles from "./records.module.css";
+
+type Phase = "ready" | "lifting" | "inserting" | "lowering" | "spinning" | "case" | "returning";
+const rest = { left: "var(--record-rest-left)", top: "var(--record-rest-top)", width: "var(--record-rest-width)", opacity: 1 };
+const preview = { left: "var(--record-left)", top: "var(--record-top)", width: "var(--record-width)", opacity: 1 };
+const deck = { left: "var(--loaded-left)", top: "var(--loaded-top)", width: "var(--loaded-width)", opacity: 1 };
+const categories = { "social-media": "Social Media", "branding": "Branding", "ux-ui": "UX/UI", "graphic-systems": "Gráfica" };
+
+function Arrow({ up = false }: { up?: boolean }) {
+  return <svg viewBox="0 0 48 48" aria-hidden="true" style={up ? { transform: "rotate(180deg)" } : undefined}><path d="M24 9v29M13 27l11 11 11-11" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>;
+}
+
+export function FeaturedRecords({ records, language, caseOpen, onOpen, onBusyChange }: { records: PortfolioProject[]; language: Language; caseOpen: boolean; onOpen: (project: PortfolioProject) => void; onBusyChange: (busy: boolean) => void }) {
+  const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [moving, setMoving] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [phase, setPhase] = useState<Phase>("ready");
+  const alive = useRef(true);
+  const locked = useRef(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const record = useAnimationControls();
+  const arm = useAnimationControls();
+  const spin = useAnimationControls();
+  const light = useAnimationControls();
+  const reduceMotion = useReducedMotion();
+  const es = language === "es";
+  const project = records[index];
+
+  useEffect(() => {
+    alive.current = true;
+    return () => { alive.current = false; record.stop(); arm.stop(); spin.stop(); light.stop(); };
+  }, [record, arm, spin, light]);
+
+  useEffect(() => {
+    if (phase === "ready" && !moving) void record.start({ ...(hover ? preview : rest), transition: { duration: reduceMotion ? 0 : .38, ease: [.22, 1, .36, 1] } });
+  }, [hover, phase, moving, record, reduceMotion]);
+
+  useEffect(() => {
+    if (phase !== "case" || caseOpen) return;
+    async function returnRecord() {
+      setPhase("returning");
+      setHover(false);
+      if (!reduceMotion) await arm.start({ rotate: -44, y: -5, scale: 1.02, transition: { duration: .25 } });
+      if (!alive.current) return;
+      spin.stop();
+      light.set({ opacity: .15 });
+      spin.set({ rotate: 0 });
+      await record.start({ ...rest, transition: { duration: reduceMotion ? 0 : .65, ease: [.4, 0, .2, 1] } });
+      await arm.start({ rotate: -41, y: 0, scale: 1, transition: { duration: reduceMotion ? 0 : .22 } });
+      if (!alive.current) return;
+      locked.current = false;
+      setPhase("ready");
+      onBusyChange(false);
+      requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
+    }
+    void returnRecord();
+  }, [phase, caseOpen, reduceMotion, arm, record, spin, light, onBusyChange]);
+
+  async function play() {
+    if (!project || locked.current || moving) return;
+    locked.current = true;
+    onBusyChange(true);
+    setHover(false);
+    if (!reduceMotion) {
+      setPhase("lifting");
+      await Promise.all([
+        arm.start({ rotate: -44, y: -5, scale: 1.02, transition: { duration: .3 } }),
+        record.start({ left: "var(--ejected-left)", top: "var(--ejected-top)", width: "var(--ejected-width)", transition: { duration: .6, ease: [.4, 0, .2, 1] } }),
+      ]);
+      if (!alive.current) return;
+      setPhase("inserting");
+      await record.start({ ...deck, transition: { duration: .7, ease: [.4, 0, .2, 1] } });
+      if (!alive.current) return;
+      setPhase("lowering");
+      await arm.start({ rotate: 0, y: 0, scale: 1, transition: { duration: .45, ease: "easeInOut" } });
+      if (!alive.current) return;
+      setPhase("spinning");
+      void spin.start({ rotate: [0, 360], transition: { duration: 1.8, repeat: Infinity, ease: "linear" } });
+      await light.start({ opacity: [0, 1, .5, 1], transition: { duration: .8 } });
+      if (!alive.current) return;
+    }
+    setPhase("case");
+    onOpen(project);
+  }
+
+  function move(value: number) {
+    if (phase !== "ready" || moving || records.length < 2) return;
+    setHover(false);
+    setMoving(true);
+    record.stop();
+    record.set({ ...rest, opacity: 0 });
+    setDirection(value);
+    setIndex(current => (current + value + records.length) % records.length);
+  }
+
+  if (!project) return null;
+  const copy = project.translations[language];
+  return <section className={styles.featured} aria-labelledby="featured-title" aria-roledescription={es ? "carrusel de proyectos" : "project carousel"} aria-busy={phase !== "ready" && phase !== "case"} data-playback={phase} onKeyDown={event => { if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); move(event.key === "ArrowDown" ? 1 : -1); } }}>
+    <h1 id="featured-title">{es ? "Proyectos destacados" : "Highlighted projects"}</h1>
+    <div className={styles.sceneViewport}><div className={styles.scene}>
+      <div className={styles.turntable} aria-label={es ? "Tocadiscos" : "Turntable"}>
+        <Image src="/assets/records/turntable-empty.png" alt="" fill sizes="(max-width: 600px) 84vw, 48vw" quality={90} priority />
+        <motion.span className={styles.playerLight} initial={{ opacity: .15 }} animate={light} aria-hidden="true" />
+      </div>
+      <motion.div className={`${styles.turntable} ${styles.tonearm}`} initial={{ rotate: -41 }} animate={arm} aria-hidden="true"><Image src="/assets/records/tonearm.png" alt="" fill sizes="(max-width: 600px) 84vw, 48vw" quality={90} priority /></motion.div>
+      <motion.div className={styles.record} initial={rest} animate={record} aria-hidden="true"><motion.div className={styles.spinningRecord} animate={spin}><Image src="/assets/records/vinyl-original.png" alt="" fill sizes="(max-width: 600px) 48vw, 32vw" quality={90} priority /><span className={styles.recordLabel}>{project.client}</span></motion.div></motion.div>
+      <AnimatePresence initial={false} mode="sync" custom={direction}>
+        <motion.div className={styles.albumRack} key={project.slug} custom={direction} variants={{ enter: (value: number) => ({ y: reduceMotion ? 0 : `${value * 90}%`, opacity: reduceMotion ? 1 : .3 }), center: { y: 0, opacity: 1 }, leave: (value: number) => ({ y: reduceMotion ? 0 : `${-value * 90}%`, opacity: reduceMotion ? 1 : .3 }) }} initial="enter" animate="center" exit="leave" transition={{ duration: reduceMotion ? 0 : .72, ease: [.22, 1, .36, 1] }} onAnimationComplete={definition => { if (definition === "center") setMoving(false); }} aria-hidden="true">
+          <div className={styles.sleeveStack}>{[2, 1].map(offset => records.length > offset && <div className={styles.backSleeve} key={offset}><ProjectCover project={records[(index + offset) % records.length]} language={language} /></div>)}</div>
+          <div className={styles.frontSleeve}><ProjectCover project={project} language={language} priority /></div>
+        </motion.div>
+      </AnimatePresence>
+      <button ref={trigger} className={styles.albumHitArea} type="button" aria-label={es ? `Ver el caso completo de ${project.client}` : `View the full ${project.client} case`} onPointerEnter={event => { if (event.pointerType === "mouse" && phase === "ready" && !moving) setHover(true); }} onPointerLeave={() => setHover(false)} onFocus={event => { if (phase === "ready" && !moving && event.currentTarget.matches(":focus-visible")) setHover(true); }} onBlur={() => setHover(false)} onClick={() => void play()} disabled={phase !== "ready" || moving} />
+      <p className={styles.hint} aria-live="polite">{phase === "ready" ? (es ? "Elegí un disco para ver el proyecto" : "Choose a record to view the project") : (es ? `Preparando ${project.client}…` : `Getting ${project.client} ready…`)}</p>
+      <div className={styles.selectedInfo} aria-live="polite" aria-atomic="true"><h2>{project.client}</h2><p>{categories[project.category]} / {project.year}</p><p className={styles.summary}>{copy.summary}</p></div>
+      {records.length > 1 && <div className={styles.recordControls}><span>{index + 1} / {records.length}</span><button type="button" onClick={() => move(-1)} disabled={phase !== "ready" || moving} aria-label={es ? "Proyecto destacado anterior" : "Previous highlighted project"}><Arrow up /></button><button type="button" onClick={() => move(1)} disabled={phase !== "ready" || moving} aria-label={es ? "Proyecto destacado siguiente" : "Next highlighted project"}><Arrow /></button></div>}
+    </div></div>
+  </section>;
+}

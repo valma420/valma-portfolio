@@ -1,0 +1,46 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import type { Language } from "@/lib/projects/types";
+import original from "../../app/page.module.css";
+import styles from "./records.module.css";
+
+export function SiteNavigation({ language, onLanguageChange, categoryPage = false }: { language: Language; onLanguageChange: () => void; categoryPage?: boolean }) {
+  const [active, setActive] = useState("work");
+  const menu = useRef<HTMLDetailsElement>(null);
+  const es = language === "es";
+  const base = categoryPage ? "/" : "";
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) setActive(["categories", "work"].includes(entry.target.id) ? "work" : entry.target.id);
+    }, { rootMargin: "-12% 0px -55% 0px" });
+    for (const id of ["home", "categories", "work", "about", "contact"]) {
+      const node = document.getElementById(id);
+      if (node) observer.observe(node);
+    }
+    const closeMenu = (event: PointerEvent) => { if (menu.current && !menu.current.contains(event.target as Node)) menu.current.open = false; };
+    document.addEventListener("pointerdown", closeMenu);
+    return () => { observer.disconnect(); document.removeEventListener("pointerdown", closeMenu); };
+  }, []);
+
+  return <header className={`${original.fixedNavigation} ${original.fixedNavigationInverted} ${styles.restoredNavigation}`}>
+    <div className={original.fixedNavigationGroup}>
+      <Link className={original.fixedHome} href={`${base}#home`} aria-label={es ? "Volver al inicio" : "Back to top"}><Image src="/assets/star.png" width={29} height={33} alt="" /></Link>
+      <nav className={original.navigation} aria-label={es ? "Navegación principal" : "Main navigation"}>
+        <details className={original.workMenu} ref={menu}>
+          <summary className={`${original.navLink} ${active === "work" || active === "home" ? original.active : ""}`}>{es ? "PROYECTOS" : "WORK"} <span aria-hidden="true">▾</span></summary>
+          <div className={original.categoryMenu}>
+            <Link href={`${base}#categories`} onClick={() => { if (menu.current) menu.current.open = false; }}>{es ? "Todas las disciplinas" : "All disciplines"}</Link>
+            {[["social-media", "Social Media"], ["branding", "Branding"], ["ux-ui", "UX/UI"], ["graphic-systems", es ? "Gráfica" : "Graphic Systems"]].map(([slug, name]) => <Link href={`/trabajos/${slug}`} key={slug} onClick={() => { if (menu.current) menu.current.open = false; }}>{name}</Link>)}
+          </div>
+        </details>
+        <Link className={`${original.navLink} ${active === "about" ? original.active : ""}`} href={`${base}#about`}>{es ? "SOBRE MÍ" : "ABOUT"}</Link>
+        <Link className={`${original.navLink} ${active === "contact" ? original.active : ""}`} href={`${base}#contact`}>{es ? "CONTACTO" : "CONTACT"}</Link>
+        <button className={`${original.navLink} ${original.languageToggle}`} type="button" onClick={onLanguageChange} aria-label={es ? "Switch the portfolio to English" : "Cambiar el portfolio a español"}>{es ? "EN" : "ES"}</button>
+      </nav>
+    </div>
+  </header>;
+}
