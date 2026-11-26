@@ -103,8 +103,12 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen, onBusyCha
 
   if (!project) return null;
   const copy = project.translations[language];
+  const visibleSleeves = [-1, 0, 1].filter(slot => slot === 0 || records.length > 2 || (records.length === 2 && slot === 1)).map(slot => ({
+    slot,
+    item: records[(index + slot + records.length) % records.length],
+  }));
   return <section className={styles.featured} aria-labelledby="featured-title" aria-roledescription={es ? "carrusel de proyectos" : "project carousel"} aria-busy={phase !== "ready" && phase !== "case"} data-playback={phase} onKeyDown={event => { if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); move(event.key === "ArrowDown" ? 1 : -1); } }}>
-    <h1 id="featured-title">{es ? "Proyectos destacados" : "Highlighted projects"}</h1>
+    <h2 id="featured-title">{es ? "Proyectos destacados" : "Highlighted projects"}</h2>
     <div className={styles.sceneViewport}><div className={styles.scene}>
       <div className={styles.turntable} aria-label={es ? "Tocadiscos" : "Turntable"}>
         <Image src="/assets/records/turntable-empty.png" alt="" fill sizes="(max-width: 600px) 84vw, 48vw" quality={90} priority />
@@ -112,12 +116,29 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen, onBusyCha
       </div>
       <motion.div className={`${styles.turntable} ${styles.tonearm}`} initial={{ rotate: -41 }} animate={arm} aria-hidden="true"><Image src="/assets/records/tonearm.png" alt="" fill sizes="(max-width: 600px) 84vw, 48vw" quality={90} priority /></motion.div>
       <motion.div className={styles.record} initial={rest} animate={record} aria-hidden="true"><motion.div className={styles.spinningRecord} animate={spin}><Image src="/assets/records/vinyl-original.png" alt="" fill sizes="(max-width: 600px) 48vw, 32vw" quality={90} priority /><span className={styles.recordLabel}>{project.client}</span></motion.div></motion.div>
-      <AnimatePresence initial={false} mode="sync" custom={direction}>
-        <motion.div className={styles.albumRack} key={project.slug} custom={direction} variants={{ enter: (value: number) => ({ y: reduceMotion ? 0 : `${value * 90}%`, opacity: reduceMotion ? 1 : .3 }), center: { y: 0, opacity: 1 }, leave: (value: number) => ({ y: reduceMotion ? 0 : `${-value * 90}%`, opacity: reduceMotion ? 1 : .3 }) }} initial="enter" animate="center" exit="leave" transition={{ duration: reduceMotion ? 0 : .72, ease: [.22, 1, .36, 1] }} onAnimationComplete={definition => { if (definition === "center") setMoving(false); }} aria-hidden="true">
-          <div className={styles.sleeveStack}>{[2, 1].map(offset => records.length > offset && <div className={styles.backSleeve} key={offset}><ProjectCover project={records[(index + offset) % records.length]} language={language} /></div>)}</div>
-          <div className={styles.frontSleeve}><ProjectCover project={project} language={language} priority /></div>
-        </motion.div>
-      </AnimatePresence>
+      <div className={styles.albumRack} aria-hidden="true">
+        <AnimatePresence initial={false} custom={direction}>
+          {visibleSleeves.map(({ slot, item }) => <motion.div
+            className={styles.albumSleeve}
+            key={item.slug}
+            data-sleeve={item.slug}
+            data-slot={slot}
+            initial={{ left: "var(--side-left)", top: direction > 0 ? "108%" : "-30%", width: "var(--side-width)", opacity: 0, rotate: direction > 0 ? 6 : -6 }}
+            animate={{
+              left: slot === 0 ? "var(--sleeve-left)" : "var(--side-left)",
+              top: slot === 0 ? "var(--sleeve-top)" : slot < 0 ? "var(--previous-top)" : "var(--next-top)",
+              width: slot === 0 ? "var(--sleeve-width)" : "var(--side-width)",
+              opacity: slot === 0 ? 1 : .55,
+              rotate: slot === 0 ? 0 : slot < 0 ? -5 : 5,
+            }}
+            exit="leave"
+            variants={{ leave: (value: number) => ({ top: value > 0 ? "-30%" : "108%", opacity: 0, transition: { duration: reduceMotion ? 0 : .55, ease: [.4, 0, .2, 1] } }) }}
+            transition={{ duration: reduceMotion ? 0 : .82, delay: reduceMotion ? 0 : slot === 0 ? .12 : slot === direction ? .22 : 0, ease: [.22, 1, .36, 1] }}
+            style={{ zIndex: slot === 0 ? 3 : 1 }}
+            onAnimationComplete={() => { if (slot === 0) setMoving(false); }}
+          ><ProjectCover project={item} language={language} priority={slot === 0} /></motion.div>)}
+        </AnimatePresence>
+      </div>
       <button ref={trigger} className={styles.albumHitArea} type="button" aria-label={es ? `Ver el caso completo de ${project.client}` : `View the full ${project.client} case`} onPointerEnter={event => { if (event.pointerType === "mouse" && phase === "ready" && !moving) setHover(true); }} onPointerLeave={() => setHover(false)} onFocus={event => { if (phase === "ready" && !moving && event.currentTarget.matches(":focus-visible")) setHover(true); }} onBlur={() => setHover(false)} onClick={() => void play()} disabled={phase !== "ready" || moving} />
       <p className={styles.hint} aria-live="polite">{phase === "ready" ? (es ? "Elegí un disco para ver el proyecto" : "Choose a record to view the project") : (es ? `Preparando ${project.client}…` : `Getting ${project.client} ready…`)}</p>
       <div className={styles.selectedInfo} aria-live="polite" aria-atomic="true"><h2>{project.client}</h2><p>{categories[project.category]} / {project.year}</p><p className={styles.summary}>{copy.summary}</p></div>

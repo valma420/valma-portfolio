@@ -7,6 +7,7 @@ import { ProjectCase, ProjectCover } from "./project-case";
 import { FeaturedRecords } from "./featured-records";
 import { SiteNavigation } from "./site-navigation";
 import { DesignerSection } from "./designer-section";
+import { UniverseHero } from "./universe-hero";
 import styles from "./records.module.css";
 
 const categoryNames: Record<ProjectCategory, string> = {
@@ -38,6 +39,7 @@ export function RecordPortfolio({ projects }: { projects: PortfolioProject[] }) 
   return (
     <main className={styles.page} id="home">
       <SiteNavigation language={language} onLanguageChange={() => setLanguage(current => current === "es" ? "en" : "es")} />
+      <UniverseHero />
       <div className={styles.firstScreen}>
         <FeaturedRecords records={records} language={language} caseOpen={openProject !== null} onOpen={item => { setOpenProject(item); }} onBusyChange={setBusy} />
       </div>

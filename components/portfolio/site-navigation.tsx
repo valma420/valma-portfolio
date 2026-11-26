@@ -27,19 +27,19 @@ export function SiteNavigation({ language, onLanguageChange, categoryPage = fals
   }, []);
 
   return <header className={`${original.fixedNavigation} ${original.fixedNavigationInverted} ${styles.restoredNavigation}`}>
-    <div className={original.fixedNavigationGroup}>
-      <Link className={original.fixedHome} href={`${base}#home`} aria-label={es ? "Volver al inicio" : "Back to top"}><Image src="/assets/star.png" width={29} height={33} alt="" /></Link>
-      <nav className={original.navigation} aria-label={es ? "Navegación principal" : "Main navigation"}>
+    <div className={`${original.fixedNavigationGroup} ${styles.navGroup}`}>
+      <Link className={`${original.fixedHome} ${styles.navHome}`} href={`${base}#home`} aria-label={es ? "Volver al inicio" : "Back to top"}><Image src="/assets/star.png" width={29} height={33} alt="" /></Link>
+      <nav className={`${original.navigation} ${styles.navPill}`} aria-label={es ? "Navegación principal" : "Main navigation"}>
         <details className={original.workMenu} ref={menu}>
-          <summary className={`${original.navLink} ${active === "work" || active === "home" ? original.active : ""}`}>{es ? "PROYECTOS" : "WORK"} <span aria-hidden="true">▾</span></summary>
+          <summary className={`${original.navLink} ${styles.navItem} ${active === "work" ? original.active : ""}`}>{es ? "PROYECTOS" : "WORK"} <span aria-hidden="true">▾</span></summary>
           <div className={original.categoryMenu}>
             <Link href={`${base}#categories`} onClick={() => { if (menu.current) menu.current.open = false; }}>{es ? "Todas las disciplinas" : "All disciplines"}</Link>
             {[["social-media", "Social Media"], ["branding", "Branding"], ["ux-ui", "UX/UI"], ["graphic-systems", es ? "Gráfica" : "Graphic Systems"]].map(([slug, name]) => <Link href={`/trabajos/${slug}`} key={slug} onClick={() => { if (menu.current) menu.current.open = false; }}>{name}</Link>)}
           </div>
         </details>
-        <Link className={`${original.navLink} ${active === "about" ? original.active : ""}`} href={`${base}#about`}>{es ? "SOBRE MÍ" : "ABOUT"}</Link>
-        <Link className={`${original.navLink} ${active === "contact" ? original.active : ""}`} href={`${base}#contact`}>{es ? "CONTACTO" : "CONTACT"}</Link>
-        <button className={`${original.navLink} ${original.languageToggle}`} type="button" onClick={onLanguageChange} aria-label={es ? "Switch the portfolio to English" : "Cambiar el portfolio a español"}>{es ? "EN" : "ES"}</button>
+        <Link className={`${original.navLink} ${styles.navItem} ${active === "about" ? original.active : ""}`} href={`${base}#about`}>{es ? "SOBRE MÍ" : "ABOUT"}</Link>
+        <Link className={`${original.navLink} ${styles.navItem} ${active === "contact" ? original.active : ""}`} href={`${base}#contact`}>{es ? "CONTACTO" : "CONTACT"}</Link>
+        <button className={`${original.navLink} ${original.languageToggle} ${styles.navItem} ${styles.navLanguage}`} type="button" onClick={onLanguageChange} aria-label={es ? "Switch the portfolio to English" : "Cambiar el portfolio a español"}>{es ? "EN" : "ES"}</button>
       </nav>
     </div>
   </header>;
