@@ -1,7 +1,8 @@
 :root {
   --cream: #f2efeb;
   --wine: #4f0c28;
-  --sky: #c5d2f8;
+  --sky: #c9d9e3;
+  --brown: #300304;
   --cement: #222222;
   --wine-hero: var(--wine);
   --charcoal: var(--cement);
@@ -23,8 +24,8 @@ body {
   margin: 0;
   max-width: 100%;
   overflow-x: clip;
-  color: var(--wine);
-  background: var(--cream);
+  color: var(--cream);
+  background: var(--cement);
   font-family: var(--font-display);
 }
 
