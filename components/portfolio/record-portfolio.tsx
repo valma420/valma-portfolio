@@ -41,7 +41,12 @@ export function RecordPortfolio({ projects }: { projects: PortfolioProject[] }) 
       </section>
 
       <DesignerSection language={language} />
-      <footer className={styles.footer} id="contact"><p>{es ? "¿Tenés una idea en mente?" : "Have an idea in mind?"}</p><a className={styles.email} href="mailto:vm.valentinamasso@gmail.com">{es ? "Hablemos." : "Let’s talk."}</a><div><a href="mailto:vm.valentinamasso@gmail.com">vm.valentinamasso@gmail.com</a><a href="https://www.instagram.com/_vm.diseno_/" target="_blank" rel="noreferrer">Instagram</a><span>Buenos Aires, Argentina</span></div></footer>
+      <footer className={styles.footer} id="contact" aria-labelledby="contact-title">
+        <div className={styles.footerIntro}><p>{es ? "¿Tenés una idea en mente?" : "Have an idea in mind?"}</p><span>{es ? "Diseño gráfico / digital" : "Graphic / digital design"}</span></div>
+        <h2 id="contact-title"><a className={styles.email} href="mailto:vm.valentinamasso@gmail.com"><span>{es ? "Hablemos" : "Let’s talk"}</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 86 86 14M14 14h72v72" /></svg></a></h2>
+        <div className={styles.footerLinks}><a className={styles.footerMail} href="mailto:vm.valentinamasso@gmail.com">vm.valentinamasso@gmail.com</a><nav aria-label={es ? "Redes sociales" : "Social links"}><a href="https://www.instagram.com/_vm.diseno_/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://www.behance.net/valentinamasso1" target="_blank" rel="noreferrer">Behance ↗</a><a href="https://www.linkedin.com/in/valentina-masso/" target="_blank" rel="noreferrer">LinkedIn ↗</a></nav></div>
+        <div className={styles.footerBottom}><span>VALMA / Valentina Massó</span><span>Buenos Aires, Argentina</span><a href="#home">{es ? "Volver arriba" : "Back to top"} ↑</a></div>
+      </footer>
       {openProject && <ProjectCase key={openProject.slug} project={openProject} language={language} onClose={() => setOpenProject(null)} />}
     </main>
   );
