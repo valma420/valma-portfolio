@@ -37,7 +37,7 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background: url("/assets/backgrounds/stone-wall.webp") center top / cover no-repeat;
-  opacity: 0.69;
+  opacity: 0.7;
 }
 
 button,
