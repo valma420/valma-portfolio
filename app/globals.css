@@ -22,11 +22,22 @@ html {
 
 body {
   margin: 0;
+  isolation: isolate;
   max-width: 100%;
   overflow-x: clip;
   color: var(--cream);
   background: var(--cement);
   font-family: var(--font-display);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/assets/backgrounds/stone-wall.webp") center top / cover no-repeat;
+  opacity: 0.69;
 }
 
 button,

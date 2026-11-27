@@ -1,4 +1,4 @@
-.page { color: var(--cream); background: var(--cement); min-height: 100svh; }
+.page { color: var(--cream); background: transparent; min-height: 100svh; }
 .universeHero { height: 100svh; padding-top: 15.08svh; padding-bottom: 5.06svh; }
 .universeViewport { height: 100%; display: grid; place-items: center; container: universe / size; }
 .universeScene { position: relative; width: min(100cqw, calc(100cqh * 2.175226586)); aspect-ratio: 1440 / 662; overflow: hidden; container-type: inline-size; }
@@ -19,7 +19,7 @@
 .restoredNavigation .navHome img { width: 29px; height: 33px; }
 .restoredNavigation .navPill .navItem { min-height: 32px; padding: 6px 16px; }
 .restoredNavigation .navPill .navLanguage { min-width: 32px; padding-inline: 9px; }
-.designerDark.designerDark { background: var(--cement); color: var(--cream); scroll-margin-top: 80px; }
+.designerDark.designerDark { background: transparent; color: var(--cream); scroll-margin-top: 80px; }
 .designerDark .designerGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, .8fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
 .designerDark .designerPortrait { top: 0; height: auto; width: 100%; aspect-ratio: 1; grid-row: auto; }
 .designerDark .designerBio { min-width: 0; }
@@ -108,7 +108,7 @@
 .about { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; max-width: 1400px; margin: auto; padding: 100px 6%; }
 .about p { font-size: 20px; line-height: 1.6; margin-top: 0; max-width: 650px; }
 .about a { display: inline-block; margin-right: 24px; font: 14px var(--font-code), monospace; }
-.footer { padding: 80px 6% 36px; background: var(--wine); scroll-margin-top: 90px; }
+.footer { padding: 80px 6% 36px; scroll-margin-top: 90px; }
 .footer > p { font: 16px var(--font-code), monospace; }
 .email { display: inline-block; margin: 15px 0 60px; font: 700 clamp(64px, 12vw, 180px)/.9 var(--font-display); letter-spacing: -.07em; text-decoration: none; }
 .footer > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; font: 14px/1.5 var(--font-code), monospace; overflow-wrap: anywhere; }
