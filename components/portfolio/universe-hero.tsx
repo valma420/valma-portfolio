@@ -1,51 +1,59 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
+import { motion, useMotionValue, useReducedMotion } from "motion/react";
+import { useRef, type RefObject } from "react";
 import type { Language } from "@/lib/projects/types";
 import styles from "./records.module.css";
 import s from "./universe-motion.module.css";
 
 type ObjectKind = "dice" | "cursor" | "chrome" | "lighter" | "ball" | "stars";
 const objects: Array<{ kind: ObjectKind; asset: string; position: string; size: string; es: string; en: string }> = [
-  { kind: "dice", asset: "dice", position: "universeDice", size: "(max-width: 600px) 18vw, 11vw", es: "Dados: hacer rodar", en: "Dice: roll" },
-  { kind: "cursor", asset: "cursor", position: "universeCursor", size: "(max-width: 600px) 9vw, 6vw", es: "Cursor: mover", en: "Cursor: move" },
-  { kind: "chrome", asset: "chrome-strip", position: "universeChrome", size: "(max-width: 600px) 24vw, 12vw", es: "Metal: inclinar", en: "Metal: tilt" },
-  { kind: "lighter", asset: "lighter", position: "universeLighter", size: "(max-width: 600px) 30vw, 18vw", es: "Encendedor: abrir y prender", en: "Lighter: open and light" },
-  { kind: "ball", asset: "eight-ball", position: "universeBall", size: "(max-width: 600px) 34vw, 27vw", es: "Bola 8: girar", en: "Eight ball: spin" },
-  { kind: "stars", asset: "stars", position: "universeStars", size: "(max-width: 600px) 30vw, 18vw", es: "Estrellas: hacer brillar", en: "Stars: sparkle" },
+  { kind: "dice", asset: "dice", position: "universeDice", size: "(max-width: 600px) 18vw, 11vw", es: "Dados: arrastrar", en: "Dice: drag" },
+  { kind: "cursor", asset: "cursor", position: "universeCursor", size: "(max-width: 600px) 9vw, 6vw", es: "Cursor: arrastrar", en: "Cursor: drag" },
+  { kind: "chrome", asset: "chrome-strip", position: "universeChrome", size: "(max-width: 600px) 24vw, 12vw", es: "Metal: arrastrar", en: "Metal: drag" },
+  { kind: "lighter", asset: "lighter", position: "universeLighter", size: "(max-width: 600px) 30vw, 18vw", es: "Encendedor: arrastrar", en: "Lighter: drag" },
+  { kind: "ball", asset: "eight-ball", position: "universeBall", size: "(max-width: 600px) 34vw, 27vw", es: "Bola 8: arrastrar", en: "Eight ball: drag" },
+  { kind: "stars", asset: "stars", position: "universeStars", size: "(max-width: 600px) 30vw, 18vw", es: "Estrellas: arrastrar", en: "Stars: drag" },
 ];
 
-function HeroObject({ object, language }: { object: typeof objects[number]; language: Language }) {
-  const [hover, setHover] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [tapped, setTapped] = useState(false);
+function HeroObject({ object, language, bounds }: { object: typeof objects[number]; language: Language; bounds: RefObject<HTMLDivElement | null> }) {
   const reduced = useReducedMotion();
-  const active = hover || focused || tapped;
-  const animate = !active || reduced ? { rotate: 0, rotateX: 0, rotateY: 0, x: 0, y: 0, scale: 1 } : object.kind === "ball" ? { rotate: [0, 360] } : object.kind === "dice" ? { rotate: [0, -10, 8, 0], rotateX: [0, 18, 0], rotateY: [0, -20, 0], y: [0, -12, 0] } : object.kind === "chrome" ? { rotateY: [0, -18, 18, 0], y: [0, -5, 0] } : object.kind === "stars" ? { rotate: [0, 8, -5, 0], scale: [1, 1.1, 1.03, 1] } : object.kind === "cursor" ? { x: [0, 10, 0], y: [0, -12, 0], rotate: [0, -20, 0] } : { rotate: 0 };
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
   const label = language === "es" ? object.es : object.en;
   return <div className={`${styles[object.position]} ${s.objectPosition}`}>
-    <motion.button className={s.object} type="button" aria-label={label} aria-pressed={active} data-object={object.kind} data-active={active}
-      onPointerEnter={event => { if (event.pointerType === "mouse") setHover(true); }} onPointerLeave={() => setHover(false)}
-      onFocus={event => { if (event.currentTarget.matches(":focus-visible")) setFocused(true); }} onBlur={() => { setFocused(false); setTapped(false); }}
-      onClick={event => { if (event.detail === 0) setFocused(value => !value); else if (window.matchMedia("(hover: none)").matches) setTapped(value => !value); }}
-      animate={animate} transition={active && !reduced ? { duration: object.kind === "ball" ? 2.4 : 1.6, repeat: Infinity, ease: object.kind === "ball" ? "linear" : "easeInOut" } : { duration: reduced ? 0 : .35 }}>
+    <motion.button className={s.object} type="button" aria-label={label} aria-describedby="universe-help" data-object={object.kind}
+      drag dragConstraints={bounds} dragMomentum={false} dragElastic={0} style={{ x, y }}
+      whileHover={reduced ? undefined : { scale: 1.025, rotate: -2 }} whileDrag={{ cursor: "grabbing", scale: reduced ? 1 : 1.025 }}
+      transition={{ duration: reduced ? 0 : .22, ease: "easeOut" }}
+      onKeyDown={event => {
+        if (event.key === "Home" || event.key === "Escape") { event.preventDefault(); x.set(0); y.set(0); return; }
+        const steps: Record<string, [number, number]> = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] };
+        const step = steps[event.key];
+        if (!step || !bounds.current) return;
+        event.preventDefault();
+        const frame = bounds.current.getBoundingClientRect();
+        const item = event.currentTarget.getBoundingClientRect();
+        x.set(x.get() + Math.max(frame.left - item.left, Math.min(step[0], frame.right - item.right)));
+        y.set(y.get() + Math.max(frame.top - item.top, Math.min(step[1], frame.bottom - item.bottom)));
+      }}>
       {object.kind === "lighter" ? <>
         <Image className={s.lighterBody} src="/assets/home/lighter.png" fill sizes={object.size} alt="" priority />
-        <motion.span className={s.lighterLid} initial={{ rotate: 123 }} animate={{ rotate: active ? 0 : 123 }} transition={{ duration: reduced ? 0 : .5, ease: [.22, 1, .36, 1] }}><Image src="/assets/home/lighter.png" fill sizes={object.size} alt="" /></motion.span>
-        <span className={s.flame} aria-hidden="true"><span /></span>
+        <span className={s.lighterLid}><Image src="/assets/home/lighter.png" fill sizes={object.size} alt="" /></span>
       </> : <Image src={`/assets/home/${object.asset}.png`} fill sizes={object.size} alt="" priority={object.kind !== "cursor"} />}
     </motion.button>
   </div>;
 }
 
 export function UniverseHero({ language = "es" }: { language?: Language }) {
+  const bounds = useRef<HTMLDivElement>(null);
   return <section className={styles.universeHero} aria-label="VALMA">
-    <div className={styles.universeViewport}><div className={styles.universeScene}>
+    <p id="universe-help" className={s.visuallyHidden}>{language === "es" ? "Arrastrá los objetos para moverlos. Con teclado, usá las flechas y la tecla Inicio para devolverlos a su lugar." : "Drag the objects to move them. With a keyboard, use the arrow keys and Home to reset their position."}</p>
+    <div className={styles.universeViewport}><div className={styles.universeScene} ref={bounds}>
       <p className={styles.universeWelcome}>Welcome to my little universe</p>
       <h1 className={styles.universeLogo}><Image src="/assets/home/logo.png" fill sizes="(max-width: 600px) 82vw, 45vw" alt="VALMA" priority /></h1>
-      {objects.map(object => <HeroObject object={object} language={language} key={object.kind} />)}
+      {objects.map(object => <HeroObject object={object} language={language} bounds={bounds} key={object.kind} />)}
     </div></div>
   </section>;
 }

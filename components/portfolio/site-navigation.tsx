@@ -7,8 +7,8 @@ import type { Language } from "@/lib/projects/types";
 import original from "../../app/page.module.css";
 import styles from "./records.module.css";
 
-export function SiteNavigation({ language, onLanguageChange, categoryPage = false }: { language: Language; onLanguageChange: () => void; categoryPage?: boolean }) {
-  const [active, setActive] = useState("work");
+export function SiteNavigation({ language, onLanguageChange, categoryPage = false, contactPage = false }: { language: Language; onLanguageChange: () => void; categoryPage?: boolean; contactPage?: boolean }) {
+  const [active, setActive] = useState(contactPage ? "contact" : "work");
   const menu = useRef<HTMLDetailsElement>(null);
   const es = language === "es";
   const base = categoryPage ? "/" : "";
@@ -38,7 +38,7 @@ export function SiteNavigation({ language, onLanguageChange, categoryPage = fals
           </div>
         </details>
         <Link className={`${original.navLink} ${styles.navItem} ${active === "about" ? original.active : ""}`} href={`${base}#about`}>{es ? "SOBRE MÍ" : "ABOUT"}</Link>
-        <Link className={`${original.navLink} ${styles.navItem} ${active === "contact" ? original.active : ""}`} href={`${base}#contact`}>{es ? "CONTACTO" : "CONTACT"}</Link>
+        <Link className={`${original.navLink} ${styles.navItem} ${contactPage ? original.active : ""}`} href="/contacto" aria-current={contactPage ? "page" : undefined}>{es ? "CONTACTO" : "CONTACT"}</Link>
         <button className={`${original.navLink} ${original.languageToggle} ${styles.navItem} ${styles.navLanguage}`} type="button" onClick={onLanguageChange} aria-label={es ? "Switch the portfolio to English" : "Cambiar el portfolio a español"}>{es ? "EN" : "ES"}</button>
       </nav>
     </div>
