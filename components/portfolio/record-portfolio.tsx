@@ -24,7 +24,7 @@ export function RecordPortfolio({ projects }: { projects: PortfolioProject[] }) 
   return (
     <main className={styles.page} id="home">
       <SiteNavigation language={language} onLanguageChange={() => setLanguage(current => current === "es" ? "en" : "es")} />
-      <UniverseHero />
+      <UniverseHero language={language} />
       <div className={styles.firstScreen}>
         <FeaturedRecords records={records} language={language} caseOpen={openProject !== null} onOpen={setOpenProject} />
       </div>

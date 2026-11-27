@@ -15,5 +15,5 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const { category } = await params;
   if (!Object.hasOwn(disciplines, category)) notFound();
   const projects = await getPortfolioProjects();
-  return <CategoryGallery title={disciplines[category as ProjectCategory]} projects={projects.filter(project => project.category === category)} />;
+  return <CategoryGallery category={category as ProjectCategory} projects={projects} />;
 }

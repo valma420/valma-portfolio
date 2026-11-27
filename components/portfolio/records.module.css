@@ -134,6 +134,8 @@
 .mediaPiece img { object-fit: contain; }
 .caseControls { display: flex; justify-content: space-between; align-items: center; padding: 8px 36px 16px; flex-shrink: 0; font: 14px var(--font-code), monospace; }
 .caseControls > div { display: flex; gap: 20px; }
+.caseControls > button { width: auto; height: auto; padding: 10px 0; font-size: 12px; }
+.caseControls > a { font-size: 12px; }
 .screenSlide { max-width: 880px; margin: auto; color: var(--brown); background: var(--sky); padding: 30px; }
 .screenSlide > p { font: 14px var(--font-code), monospace; }
 .screenMockup { padding: 50px 20px; }
