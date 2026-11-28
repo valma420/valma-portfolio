@@ -33,7 +33,7 @@ export function RecordPortfolio({ projects }: { projects: PortfolioProject[] }) 
         <div className={styles.wristbands}>
           {(["social-media", "branding", "ux-ui", "graphic-systems"] as ProjectCategory[]).map((category, i) => <Link className={`${styles.wristband} ${i % 2 ? styles.wristbandWine : styles.wristbandSky}`} href={`/trabajos/${category}`} key={category} aria-label={`${es ? "Ver todos los proyectos de" : "View all projects in"} ${disciplineNames[category][language]}`}>
             <span className={styles.wristbandClosure} aria-hidden="true" />
-            <span className={styles.wristbandBody}><span className={styles.wristbandGlobe} aria-hidden="true" /><span className={styles.wristbandTitle}>{disciplineNames[category][language]}</span><span className={styles.wristbandGlobe} aria-hidden="true" /></span>
+            <span className={styles.wristbandBody}><span className={styles.wristbandGlobe} aria-hidden="true" /><span className={styles.wristbandTitle} lang="en">{disciplineNames[category][language]}</span><span className={styles.wristbandGlobe} aria-hidden="true" /></span>
             <span className={styles.wristbandTab} aria-hidden="true">{[0, 1, 2].map(n => <svg viewBox="0 0 26 16" key={n}><path d="M3 8h19M17 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth=".8" /></svg>)}</span>
           </Link>)}
         </div>

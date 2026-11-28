@@ -71,7 +71,7 @@ export function UniverseHero({ language = "en" }: { language?: Language }) {
       <div className={s.metadata}><p>Valentina Massó</p><p>{es ? "Diseñadora gráfica" : "Graphic designer"}</p><p>25 // 26</p><p>{es ? "[ Trabajos seleccionados ]" : "[ Selected work ]"}</p></div>
       <div className={s.artwork}>
         {decorations.filter(object => object.background).map(object => <HeroObject object={object} language={language} key={object.id} />)}
-        <h1 className={`${s.headline} ${es ? s.spanishHeadline : ""}`} id="universe-title"><span>{es ? "Bienvenidos" : "Welcome"}</span><span>{es ? "a mi" : "to my"}</span><span>{es ? "porfolio" : "portfolio"}</span></h1>
+        <h1 className={s.headline} id="universe-title" lang="en"><span>Welcome</span>{" "}<span>to my</span>{" "}<span>portfolio</span></h1>
         {decorations.filter(object => !object.background).map(object => <HeroObject object={object} language={language} key={object.id} />)}
       </div>
     </div></div>

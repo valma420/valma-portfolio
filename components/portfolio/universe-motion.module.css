@@ -4,7 +4,6 @@
 .artwork { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; }
 .headline { position: absolute; z-index: 1; left: 2.083333%; top: 15.10574%; width: 95.90278%; height: 87.16012%; margin: 0; color: var(--sky); font: 700 17.787778cqw/12.640694cqw var(--font-display); letter-spacing: -1.059701cqw; text-transform: uppercase; pointer-events: none; }
 .headline span { display: block; white-space: nowrap; }
-.spanishHeadline span:first-child { font-size: 14cqw; letter-spacing: -.9cqw; }
 .metadata { position: absolute; z-index: 4; top: 0; left: 50%; transform: translateX(-50%); width: min(87.6cqw, 1600px); display: flex; justify-content: space-between; align-items: start; gap: 16px; color: var(--cream); font: 400 clamp(9px, .972222cqw, 14px)/normal var(--font-code), monospace; letter-spacing: .55px; text-transform: uppercase; white-space: nowrap; }
 .metadata p { margin: 0; }
 .metadata p:nth-child(3) { letter-spacing: 1px; }
