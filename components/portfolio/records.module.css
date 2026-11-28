@@ -1,16 +1,4 @@
 .page { color: var(--cream); background: transparent; min-height: 100svh; }
-.universeHero { height: 100svh; padding-top: 15.08svh; padding-bottom: 5.06svh; }
-.universeViewport { height: 100%; display: grid; place-items: center; container: universe / size; }
-.universeScene { position: relative; width: min(100cqw, calc(100cqh * 2.175226586)); aspect-ratio: 1440 / 662; overflow: hidden; container-type: inline-size; }
-.universeScene img { object-fit: contain; user-select: none; pointer-events: none; }
-.universeWelcome { position: absolute; top: 21.6%; left: 50%; transform: translateX(-50%); margin: 0; font: 450 1.389cqw/1.3 var(--font-code), monospace; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
-.universeLogo { position: absolute; top: 32.63%; left: 27.57%; width: 44.86%; height: 24.02%; margin: 0; }
-.universeDice { position: absolute; left: 12.22%; top: 3.47%; width: 10.97%; height: 33.53%; }
-.universeCursor { position: absolute; left: 64.1%; top: 71.3%; width: 5.97%; aspect-ratio: 1; }
-.universeChrome { position: absolute; left: 73.21%; top: 7.74%; width: 11.28%; aspect-ratio: 162.5 / 106.199; transform: rotate(9.93deg); }
-.universeLighter { position: absolute; left: 36.3%; top: 64.02%; width: 17.46%; aspect-ratio: 1; transform: rotate(-12.96deg); }
-.universeBall { position: absolute; left: 70.73%; top: 31.51%; width: 26.39%; aspect-ratio: 1; transform: rotate(19.54deg); }
-.universeStars { position: absolute; left: 5.69%; top: 53.47%; width: 17.99%; aspect-ratio: 1; }
 .firstScreen { height: 100svh; display: flex; flex-direction: column; padding-top: clamp(84px, 11svh, 104px); }
 .restoredNavigation.restoredNavigation { z-index: 80; top: clamp(16px, 3vw, 42px); }
 .restoredNavigation .navGroup { width: min(calc(100% - 12.4%), 1600px); }
@@ -161,16 +149,6 @@
   .about { grid-template-columns: 1fr; gap: 30px; }
 }
 @media (max-width: 600px) {
-  .universeHero { padding-top: 88px; padding-bottom: 20px; }
-  .universeScene { aspect-ratio: 390 / 620; width: min(100cqw, calc(100cqh * .629032258)); }
-  .universeWelcome { top: 29%; font-size: 2.55cqw; }
-  .universeLogo { left: 9%; top: 35%; width: 82%; height: 12.7%; }
-  .universeDice { left: 12%; top: 0; width: 18%; height: 22%; }
-  .universeChrome { left: 68%; top: 8%; width: 24%; }
-  .universeStars { left: 5%; top: 57%; width: 30%; }
-  .universeLighter { left: 41%; top: 68%; width: 30%; }
-  .universeBall { left: 66%; top: 51%; width: 34%; }
-  .universeCursor { left: 62%; top: 85%; width: 9%; }
   .restoredNavigation.restoredNavigation { top: 12px; }
   .restoredNavigation .navGroup { width: calc(100% - 24px); gap: 8px; }
   .restoredNavigation .navPill { font-size: 11px; gap: 0; padding: 4px; min-height: 40px; }
