@@ -5,6 +5,9 @@ export type ProjectCategory = "social-media" | "ux-ui" | "branding" | "graphic-s
 export type ProjectLayout = "feed-and-stories" | "responsive-prototype" | "brand-mosaic" | "graphic-carousel";
 export type RailSize = "narrow" | "medium" | "wide";
 export type RailArtwork = "wine" | "sky" | "cream";
+export type SocialPresentation = "posts-stories" | "posts-stories-reels" | "stories" | "posts" | "reels";
+export type UxPresentation = "mobile" | "responsive";
+export type GraphicPresentation = "single" | "system";
 
 export type ProjectDetail = {
   label: string;
@@ -32,6 +35,7 @@ export type LocalizedProjectCopy = {
   coverAlt?: string;
   feedAlts?: string[];
   storyAlts?: string[];
+  reelAlts?: string[];
   galleryAlts?: string[];
   screens?: PrototypeScreen[];
   pieces?: GraphicPieceCopy[];
@@ -58,15 +62,18 @@ type ProjectBase = {
 export type SocialMediaProject = ProjectBase & {
   category: "social-media";
   layout: "feed-and-stories";
+  presentation?: SocialPresentation;
   media: {
     feed: string[];
     stories: string[];
+    reels?: string[];
   };
 };
 
 export type UxUiProject = ProjectBase & {
   category: "ux-ui";
   layout: "responsive-prototype";
+  presentation?: UxPresentation;
   media: {
     appName: string;
     appDomain: string;
@@ -87,6 +94,7 @@ export type BrandingProject = ProjectBase & {
 export type GraphicSystemsProject = ProjectBase & {
   category: "graphic-systems";
   layout: "graphic-carousel";
+  presentation?: GraphicPresentation;
   media: {
     pieces: Array<{
       id: string;

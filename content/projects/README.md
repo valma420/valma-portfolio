@@ -36,6 +36,7 @@ categoría. Los demás se muestran automáticamente en el carril “More in…�
 - `year`: año numérico.
 - `category`: `social-media`, `ux-ui`, `branding` o `graphic-systems`.
 - `layout`: presentación visual compatible con la categoría.
+- `presentation`: variante de la maqueta de Figma, opcional (ver abajo).
 - `featured`: prioriza el proyecto dentro de su categoría.
 - `order`: orden ascendente, sin repetir dentro de la categoría.
 - `draft`: oculta el proyecto en producción.
@@ -50,10 +51,20 @@ categoría. Los demás se muestran automáticamente en el carril “More in…�
 Categoría `social-media`. Requiere arrays `feed` y `stories`. Cada idioma debe
 proporcionar un alt por cada pieza mediante `feedAlts` y `storyAlts`.
 
+Variantes de `presentation`: `posts-stories` (por defecto), `posts`, `stories`,
+`posts-stories-reels` y `reels`. Se pueden dejar vacíos los arrays que no se
+utilicen. Los reels se declaran en `media.reels`, con sus `reelAlts` por idioma.
+La validación exige los recursos correspondientes a la variante elegida.
+Las páginas actuales conservan placeholders hasta cargar las imágenes finales.
+
 ### `responsive-prototype`
 
 Categoría `ux-ui`. Define el nombre y dominio del producto. Cada idioma debe
 incluir al menos dos entradas en `screens`.
+
+`presentation: "responsive"` muestra monitor y teléfono sincronizados (por
+defecto); `"mobile"` muestra cuatro teléfonos. Ambas incluyen los tres recortes
+superiores, tal como están en Figma.
 
 ### `brand-mosaic`
 
@@ -65,6 +76,18 @@ proporcionar el mismo número de entradas en `galleryAlts`.
 Categoría `graphic-systems`. Cada pieza puede usar una imagen real (`src`) o
 una variante gráfica existente (`variant`). Los textos localizados van en
 `pieces` dentro de cada `.mdx`.
+
+`presentation: "single"` muestra una pieza central (por defecto); `"system"`
+usa el conjunto de seis piezas con sus diferentes proporciones.
+
+## Maquetas para revisar las variantes
+
+Los espacios `por-sumar-*` son maquetas, no proyectos publicados de clientes.
+En Social Media: 02 = feed; 03 = historias; 04 = feed + historias + reels;
+05 = reels; 06 = feed + historias. En UX/UI, los espacios pares usan mobile y
+los impares monitor + mobile. En Gráfica, los pares muestran un sistema y los
+impares una pieza. Branding conserva el mosaico horizontal de aplicaciones.
+Cuando se incorpora un proyecto real, su `presentation` define la composición.
 
 ## Comprobaciones
 

@@ -77,6 +77,7 @@ function collectAssetPaths(manifest: ProjectManifestInput) {
   if (manifest.layout === "feed-and-stories") {
     manifest.media.feed.forEach((asset) => paths.add(asset));
     manifest.media.stories.forEach((asset) => paths.add(asset));
+    manifest.media.reels?.forEach((asset) => paths.add(asset));
   }
   if (manifest.layout === "brand-mosaic") {
     manifest.media.gallery.forEach((asset) => paths.add(asset.src));
@@ -112,11 +113,21 @@ function validateLocalizedMedia(manifest: ProjectManifestInput, copy: LocalizedP
   }
 
   if (manifest.layout === "feed-and-stories") {
-    if (copy.feedAlts?.length !== manifest.media.feed.length) {
+    const presentation = manifest.presentation ?? "posts-stories";
+    const needsFeed = presentation.startsWith("posts");
+    const needsStories = presentation.includes("stories");
+    const needsReels = presentation.includes("reels");
+    if ((needsFeed && !manifest.media.feed.length) || (needsStories && !manifest.media.stories.length) || (needsReels && !manifest.media.reels?.length)) {
+      throw new Error(`${label}: faltan recursos para la presentación ${presentation}`);
+    }
+    if ((copy.feedAlts?.length ?? 0) !== manifest.media.feed.length) {
       throw new Error(`${label}: feedAlts debe tener ${manifest.media.feed.length} elementos`);
     }
-    if (copy.storyAlts?.length !== manifest.media.stories.length) {
+    if ((copy.storyAlts?.length ?? 0) !== manifest.media.stories.length) {
       throw new Error(`${label}: storyAlts debe tener ${manifest.media.stories.length} elementos`);
+    }
+    if ((copy.reelAlts?.length ?? 0) !== (manifest.media.reels?.length ?? 0)) {
+      throw new Error(`${label}: reelAlts debe tener ${manifest.media.reels?.length ?? 0} elementos`);
     }
   }
 

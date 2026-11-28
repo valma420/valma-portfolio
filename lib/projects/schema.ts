@@ -27,15 +27,18 @@ const baseManifestSchema = z.object({
 const socialManifestSchema = baseManifestSchema.extend({
   category: z.literal("social-media"),
   layout: z.literal("feed-and-stories"),
+  presentation: z.enum(["posts-stories", "posts-stories-reels", "stories", "posts", "reels"]).optional(),
   media: z.object({
-    feed: z.array(projectAssetSchema).min(1),
-    stories: z.array(projectAssetSchema).min(1),
+    feed: z.array(projectAssetSchema).default([]),
+    stories: z.array(projectAssetSchema).default([]),
+    reels: z.array(projectAssetSchema).optional(),
   }),
 });
 
 const uxManifestSchema = baseManifestSchema.extend({
   category: z.literal("ux-ui"),
   layout: z.literal("responsive-prototype"),
+  presentation: z.enum(["mobile", "responsive"]).optional(),
   media: z.object({
     appName: z.string().min(1),
     appDomain: z.string().min(1),
@@ -60,6 +63,7 @@ const brandingManifestSchema = baseManifestSchema.extend({
 const graphicManifestSchema = baseManifestSchema.extend({
   category: z.literal("graphic-systems"),
   layout: z.literal("graphic-carousel"),
+  presentation: z.enum(["single", "system"]).optional(),
   media: z.object({
     pieces: z
       .array(
@@ -110,6 +114,7 @@ export const localizedProjectCopySchema = z.object({
   coverAlt: z.string().min(1).optional(),
   feedAlts: z.array(z.string().min(1)).optional(),
   storyAlts: z.array(z.string().min(1)).optional(),
+  reelAlts: z.array(z.string().min(1)).optional(),
   galleryAlts: z.array(z.string().min(1)).optional(),
   screens: z.array(screenSchema).optional(),
   pieces: z.array(pieceCopySchema).optional(),
