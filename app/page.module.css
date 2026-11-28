@@ -20,6 +20,7 @@
   color: var(--wine);
   font: 500 21px var(--font-code), monospace;
   letter-spacing: 0.65px;
+  text-transform: uppercase;
 }
 
 .heroTopline { top: 64px; }
@@ -49,6 +50,7 @@
   font: 500 clamp(21px, 1.25vw, 24px) var(--font-code), monospace;
   letter-spacing: 0.5px;
   transform: translateX(-50%);
+  text-transform: uppercase;
 }
 
 .heroLogo { width: clamp(110px, 7vw, 140px); height: auto; object-fit: contain; }
@@ -79,6 +81,7 @@
   box-shadow: 0 12px 28px rgb(34 34 34 / 18%);
   font: 500 clamp(21px, 1.25vw, 24px) var(--font-code), monospace;
   letter-spacing: 0.5px;
+  text-transform: uppercase;
 }
 
 .fixedHome {
@@ -173,6 +176,7 @@
   background: var(--wine);
   font: 500 21px var(--font-code), monospace;
   letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 .tickerTrack { display: flex; width: max-content; height: 100%; animation: ticker 28s linear infinite; }
@@ -254,11 +258,11 @@
   padding-block: 112px 64px;
 }
 .projectHeroBody { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(36px, 4vw, 74px); align-items: end; }
-.projectContents { grid-column: 2; grid-row: 1; margin: 0; align-self: end; justify-self: end; padding-bottom: 0.08em; font: 600 18px/1.45 var(--font-code), monospace; letter-spacing: 0.6px; text-align: right; white-space: nowrap; }
+.projectContents { grid-column: 2; grid-row: 1; margin: 0; align-self: end; justify-self: end; padding-bottom: 0.08em; font: 600 18px/1.45 var(--font-code), monospace; letter-spacing: 0.6px; text-align: right; white-space: nowrap; text-transform: uppercase; }
 .projectHeader h2 { display: grid; grid-column: 1; grid-row: 1; width: fit-content; margin: 0; font: 700 clamp(88px, min(9.6vw, 16svh), 180px) / 0.84 var(--font-display); letter-spacing: -6px; }
 .page[lang="es"] .projectHeader h2 { font-size: clamp(78px, min(8.6vw, 15svh), 160px); }
 .projectHeader h2 span:last-child { padding-left: 16%; }
-.projectCue { position: absolute; bottom: 44px; left: 50%; display: grid; width: 54px; height: 54px; border: 0; color: inherit; background: transparent; font: 500 36px var(--font-code), monospace; text-decoration: none; transform: translateX(-50%); transition: opacity 180ms ease, transform 180ms ease; place-items: center; }
+.projectCue { position: absolute; bottom: 44px; left: 50%; display: grid; width: 54px; height: 54px; border: 0; color: inherit; background: transparent; font: 500 36px var(--font-code), monospace; text-decoration: none; transform: translateX(-50%); transition: opacity 180ms ease, transform 180ms ease; place-items: center; text-transform: uppercase; }
 .projectCue:hover,
 .projectCue:focus-visible { opacity: 0.62; transform: translateX(-50%) translateY(3px); }
 .uxSection .projectCue:hover,
@@ -272,7 +276,7 @@
 .projectSection .railCard h3,
 .projectSection .railCard > p,
 .projectSection button,
-.projectSection figcaption { font-family: var(--font-code), monospace; letter-spacing: 0.5px; }
+.projectSection figcaption { font-family: var(--font-code), monospace; letter-spacing: 0.5px; text-transform: uppercase; }
 
 .caseCopy h3,
 .uxIntro h3,
@@ -285,7 +289,7 @@
 .projectNumber,
 .brandCopy > span,
 .graphicCopy > span,
-.uxIntro span { font: 600 18px var(--font-code), monospace; }
+.uxIntro span { font: 600 18px var(--font-code), monospace; text-transform: uppercase; }
 .caseCopy dl,
 .brandCopy dl,
 .graphicCopy dl,
@@ -322,7 +326,7 @@
 .feedPost { position: relative; display: block; aspect-ratio: 4 / 5; padding: 0; overflow: hidden; border: 0; color: var(--cream); background: var(--wine); cursor: zoom-in; }
 .feedPost img { object-fit: cover; }
 .feedPost > span,
-.brandTile > span { position: absolute; z-index: 2; top: 10px; right: 10px; display: grid; width: 38px; height: 38px; border-radius: 50%; color: var(--wine); background: var(--cream); font: 600 18px var(--font-code), monospace; opacity: 0; transform: scale(0.8); transition: opacity 180ms ease, transform 180ms ease; place-items: center; }
+.brandTile > span { position: absolute; z-index: 2; top: 10px; right: 10px; display: grid; width: 38px; height: 38px; border-radius: 50%; color: var(--wine); background: var(--cream); font: 600 18px var(--font-code), monospace; opacity: 0; transform: scale(0.8); transition: opacity 180ms ease, transform 180ms ease; place-items: center; text-transform: uppercase; }
 .feedPost:hover > span,
 .feedPost:focus-visible > span,
 .brandTile:hover > span,
@@ -366,7 +370,7 @@
 
 .prototypeArea { margin-top: 46px; color: var(--wine); }
 .prototypeHeading,
-.prototypeNavigation { display: flex; min-height: 54px; align-items: center; justify-content: space-between; gap: 20px; font: 600 18px var(--font-code), monospace; }
+.prototypeNavigation { display: flex; min-height: 54px; align-items: center; justify-content: space-between; gap: 20px; font: 600 18px var(--font-code), monospace; text-transform: uppercase; }
 .prototypeNavigation > button {
   width: 50px;
   min-height: 50px;
@@ -399,18 +403,18 @@
 .productDesktop .prototypeScreen { height: calc(100% - 44px); min-height: 0; }
 .productDesktop .prototypeContent { height: calc(100% - 46px); min-height: 0; }
 .productPhone { width: 100%; max-width: 330px; justify-self: center; border-width: 6px; border-radius: 34px; }
-.deviceChrome { display: flex; height: 44px; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid rgb(79 12 40 / 24%); font: 500 18px var(--font-code), monospace; }
+.deviceChrome { display: flex; height: 44px; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid rgb(79 12 40 / 24%); font: 500 18px var(--font-code), monospace; text-transform: uppercase; }
 .deviceChrome i { width: 9px; height: 9px; border-radius: 50%; background: var(--wine); }
 .deviceChrome span { margin-left: auto; }
 .prototypeScreen { min-height: 390px; padding: 22px; }
 .prototypeScreen > header { display: flex; align-items: center; justify-content: space-between; }
 .prototypeScreen header strong { font-size: 26px; }
-.prototypeScreen nav { font: 500 18px var(--font-code), monospace; }
+.prototypeScreen nav { font: 500 18px var(--font-code), monospace; text-transform: uppercase; }
 .prototypeContent { display: grid; min-height: 320px; grid-template-columns: 1fr 0.9fr; gap: clamp(22px, 4vw, 60px); align-items: stretch; margin-top: 18px; }
 .prototypeImage { position: relative; display: flex; align-items: flex-end; padding: 24px; overflow: hidden; color: var(--cream); background: var(--wine); }
 .prototypeImage i { position: absolute; right: -10%; bottom: -36%; width: 75%; aspect-ratio: 1; border: 2px solid var(--cream); border-radius: 50%; }
 .prototypeCopy { display: flex; flex-direction: column; justify-content: center; }
-.prototypeCopy > span { font: 600 18px var(--font-code), monospace; }
+.prototypeCopy > span { font: 600 18px var(--font-code), monospace; text-transform: uppercase; }
 .prototypeCopy h4 { margin: 18px 0; font-size: clamp(36px, 4vw, 62px); line-height: 0.92; letter-spacing: -3px; }
 .prototypeCopy p { margin: 0; font-size: 18px; line-height: 1.4; }
 .prototypeCopy button { align-self: flex-start; min-height: 50px; margin-top: 34px; padding: 10px 22px; border: 2px solid var(--wine); border-radius: 28px; color: var(--cream); background: var(--wine); font-size: 18px; cursor: pointer; transition: color 180ms ease, background-color 180ms ease; }
@@ -488,12 +492,12 @@
 }
 .graphicViewer { min-width: 0; }
 .graphicViewerTop,
-.graphicControls { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: 22px; font: 600 18px var(--font-code), monospace; }
+.graphicControls { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: 22px; font: 600 18px var(--font-code), monospace; text-transform: uppercase; }
 .graphicPiece { position: relative; display: flex; height: min(70svh, 760px); flex-direction: column; justify-content: center; padding: clamp(28px, 5vw, 82px); overflow: hidden; }
 .graphicPiece > img { object-fit: contain; }
-.graphicPiece > span { position: absolute; top: 24px; left: 28px; font: 600 18px var(--font-code), monospace; }
+.graphicPiece > span { position: absolute; top: 24px; left: 28px; font: 600 18px var(--font-code), monospace; text-transform: uppercase; }
 .graphicPiece strong { position: relative; z-index: 2; font-size: clamp(82px, 9vw, 168px); line-height: 0.7; letter-spacing: -8px; }
-.graphicPiece i { position: absolute; right: 28px; bottom: 24px; font: 600 18px var(--font-code), monospace; }
+.graphicPiece i { position: absolute; right: 28px; bottom: 24px; font: 600 18px var(--font-code), monospace; text-transform: uppercase; }
 .graphicMulholland { color: var(--cream); background: var(--wine); }
 .graphicMulholland::after { position: absolute; top: -22%; right: -8%; width: 48%; height: 145%; border: 2px solid var(--cream); content: ""; transform: rotate(24deg); }
 .graphicDistort { color: var(--cement); background: var(--sky); }
@@ -522,7 +526,7 @@
 .railCard:hover .railVisual img { transform: scale(1.025); }
 .railVisual > span,
 .railVisual > strong { position: relative; z-index: 2; }
-.railVisual > span { align-self: flex-start; font: 600 18px var(--font-code), monospace; }
+.railVisual > span { align-self: flex-start; font: 600 18px var(--font-code), monospace; text-transform: uppercase; }
 .railVisual > strong { max-width: 78%; font-size: clamp(30px, 3vw, 48px); line-height: 0.85; text-align: right; }
 .railArtworkWine { color: var(--cream); background: var(--wine); }
 .railArtworkSky { color: var(--wine); background: var(--sky); }
@@ -543,24 +547,24 @@
 .contactTopline,
 .contactMain,
 .contactFooter { width: 100%; max-width: 1800px; margin-inline: auto; }
-.contactTopline { display: flex; align-items: center; justify-content: space-between; gap: 24px; font: 500 18px var(--font-code), monospace; letter-spacing: 0.7px; }
+.contactTopline { display: flex; align-items: center; justify-content: space-between; gap: 24px; font: 500 18px var(--font-code), monospace; letter-spacing: 0.7px; text-transform: uppercase; }
 .contactMain { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.55fr); gap: clamp(48px, 7vw, 132px); align-items: end; margin-top: clamp(78px, 8vw, 148px); }
-.contactMain > div:first-child > p { margin: 0 0 24px; font: 600 18px var(--font-code), monospace; letter-spacing: 0.7px; }
+.contactMain > div:first-child > p { margin: 0 0 24px; font: 600 18px var(--font-code), monospace; letter-spacing: 0.7px; text-transform: uppercase; }
 .contactSection h2 { margin: 0; font-size: clamp(72px, 8.1vw, 150px); line-height: 0.82; letter-spacing: -5px; }
 .contactAction { display: grid; gap: 30px; padding-bottom: 4px; }
 .contactAction > p { max-width: 460px; margin: 0; font-size: clamp(17px, 1.2vw, 21px); font-weight: 350; line-height: 1.5; }
-.contactCta { display: flex; width: fit-content; min-height: 64px; align-items: center; justify-content: space-between; justify-self: start; gap: 28px; padding: 16px 22px; border-radius: 999px; color: var(--wine); background: var(--cream); font: 600 17px var(--font-code), monospace; text-decoration: none; transition: color 180ms ease, background-color 180ms ease, transform 180ms ease; }
+.contactCta { display: flex; width: fit-content; min-height: 64px; align-items: center; justify-content: space-between; justify-self: start; gap: 28px; padding: 16px 22px; border-radius: 999px; color: var(--wine); background: var(--cream); font: 600 17px var(--font-code), monospace; text-decoration: none; transition: color 180ms ease, background-color 180ms ease, transform 180ms ease; text-transform: uppercase; }
 .contactCta span { font-size: 26px; line-height: 1; }
 .contactCta:hover,
 .contactCta:focus-visible { color: var(--cream); background: var(--cement); transform: translateY(-3px); }
 .contactFooter { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 34px clamp(40px, 7vw, 130px); align-items: end; margin-top: auto; padding-top: clamp(70px, 9vw, 150px); border-top: 1px solid rgb(242 239 235 / 45%); }
 .contactBrand { display: grid; width: fit-content; text-decoration: none; }
 .contactLogo { width: clamp(180px, 18vw, 280px); height: auto; }
-.contactBrand span { margin-top: 12px; font: 500 13px/1.25 var(--font-code), monospace; letter-spacing: 0.5px; }
-.contactSocials { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 18px clamp(22px, 3vw, 52px); font: 500 17px var(--font-code), monospace; }
+.contactBrand span { margin-top: 12px; font: 500 13px/1.25 var(--font-code), monospace; letter-spacing: 0.5px; text-transform: uppercase; }
+.contactSocials { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 18px clamp(22px, 3vw, 52px); font: 500 17px var(--font-code), monospace; text-transform: uppercase; }
 .contactSocials a,
 .contactBottom a { text-underline-offset: 5px; }
-.contactBottom { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 24px; padding-top: 22px; border-top: 1px solid rgb(242 239 235 / 22%); font: 500 13px var(--font-code), monospace; letter-spacing: 0.4px; }
+.contactBottom { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 24px; padding-top: 22px; border-top: 1px solid rgb(242 239 235 / 22%); font: 500 13px var(--font-code), monospace; letter-spacing: 0.4px; text-transform: uppercase; }
 
 @media (min-width: 1600px) {
   .heroTopline,

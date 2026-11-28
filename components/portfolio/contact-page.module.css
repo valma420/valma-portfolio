@@ -1,17 +1,17 @@
 .contact { width: min(1440px, 100%); margin-inline: auto; padding: 144px min(5vw, 72px) 60px; }
 .contact h1 { margin: 0 0 72px; font: 700 clamp(72px, 12.9861vw, 187px)/.94 var(--font-display); letter-spacing: -.065em; }
 .columns { display: grid; grid-template-columns: minmax(0, 38.5802%) minmax(0, 47.5309%); justify-content: space-between; align-items: start; }
-.details { display: flex; align-items: flex-start; flex-direction: column; gap: 22px; font: 400 clamp(12px, 1.25vw, 18px)/1.5 var(--font-code), monospace; }
+.details { display: flex; align-items: flex-start; flex-direction: column; gap: 22px; font: 400 clamp(12px, 1.25vw, 18px)/1.5 var(--font-code), monospace; text-transform: uppercase; }
 .mail { overflow-wrap: anywhere; text-decoration: none; }
 .details p { margin: 0; color: var(--sky); }
 .details nav { display: flex; flex-direction: column; gap: 14.908px; }
 .details nav a { text-decoration: none; }
 .details a:hover { color: var(--sky); }
 .form { display: flex; flex-direction: column; gap: 30px; min-width: 0; }
-.form label { display: flex; flex-direction: column; height: 70px; min-width: 0; font: 400 clamp(12px, 1.1111vw, 16px)/1.5 var(--font-code), monospace; }
+.form label { display: flex; flex-direction: column; height: 70px; min-width: 0; font: 400 clamp(12px, 1.1111vw, 16px)/1.5 var(--font-code), monospace; text-transform: uppercase; }
 .nameFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 0; margin: 0; border: 0; min-width: 0; }
 .nameFields legend { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
-.form input, .form textarea { flex: 1; width: 100%; min-height: 0; border: 0; border-bottom: 1px solid var(--cream); border-radius: 0; background: transparent; color: var(--cream); font: 400 18px/1.5 var(--font-display); padding: 6px 0; }
+.form input, .form textarea { flex: 1; width: 100%; min-height: 0; border: 0; border-bottom: 1px solid var(--cream); border-radius: 0; background: transparent; color: var(--cream); font: 400 18px/1.5 var(--font-display); padding: 6px 0; text-transform: none; }
 .form .messageField { height: 150px; }
 .form textarea { resize: none; }
 .form input:focus-visible, .form textarea:focus-visible { outline: 0; border-bottom-color: var(--sky); box-shadow: 0 2px 0 var(--sky); }
