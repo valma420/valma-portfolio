@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import type { Language } from "@/lib/projects/types";
 import { SiteNavigation } from "./site-navigation";
@@ -35,16 +34,15 @@ export function ContactPage() {
             <a href="https://www.behance.net/valentinamasso1" target="_blank" rel="noreferrer">Behance ↗</a>
             <a href="https://www.linkedin.com/in/valentina-masso/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
           </nav>
-          <Link className={s.back} href="/">← {es ? "Volver al inicio" : "Back home"}</Link>
         </aside>
         <form className={s.form} onSubmit={prepareEmail}>
           <fieldset className={s.nameFields}><legend>{es ? "Nombre" : "Name"}</legend>
-            <label>{es ? "Nombre (obligatorio)" : "First name (required)"}<input name="firstName" autoComplete="given-name" required maxLength={80} /></label>
+            <label>{es ? "Nombre" : "First name"}<input name="firstName" autoComplete="given-name" required maxLength={80} /></label>
             <label>{es ? "Apellido" : "Last name"}<input name="lastName" autoComplete="family-name" maxLength={80} /></label>
           </fieldset>
-          <label>{es ? "Email (obligatorio)" : "Email (required)"}<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
-          <label>{es ? "Mensaje (obligatorio)" : "Message (required)"}<textarea name="message" rows={4} required maxLength={2000} /></label>
-          <div className={s.formAction}><button type="submit">{es ? "Enviar por email" : "Send by email"} ↗</button><p>{es ? "Se abre tu aplicación de correo con el mensaje preparado." : "Opens your email app with the message ready to send."}</p></div>
+          <label>Email<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
+          <label className={s.messageField}>{es ? "Mensaje" : "Message"}<textarea name="message" rows={4} required maxLength={2000} /></label>
+          <div className={s.formAction}><button type="submit">{es ? "ENVIAR" : "SEND"}</button></div>
         </form>
       </div>
     </section>
