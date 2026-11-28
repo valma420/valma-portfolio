@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fira_Code } from "next/font/google";
+import { LanguageProvider } from "@/components/portfolio/language-provider";
 import "./globals.css";
 
 const firaCode = Fira_Code({
@@ -10,13 +11,13 @@ const firaCode = Fira_Code({
 
 export const metadata: Metadata = {
   title: "VALMA — Graphic Design Portfolio",
-  description: "Portfolio de diseño gráfico de Valentina Massó.",
+  description: "Valentina Massó’s graphic design portfolio.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" data-scroll-behavior="smooth">
-      <body className={firaCode.variable}>{children}</body>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body className={firaCode.variable}><LanguageProvider>{children}</LanguageProvider></body>
     </html>
   );
 }

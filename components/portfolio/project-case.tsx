@@ -5,15 +5,16 @@ import Link from "next/link";
 import { ProjectPresentation } from "./project-presentation";
 import { useEffect, useRef } from "react";
 import type { Language, PortfolioProject } from "@/lib/projects/types";
+import { disciplineNames } from "@/lib/projects/catalogue";
 import styles from "./records.module.css";
 
-export function ProjectCover({ project, priority = false, language = "es" }: { project: PortfolioProject; priority?: boolean; language?: Language }) {
+export function ProjectCover({ project, priority = false, language = "en" }: { project: PortfolioProject; priority?: boolean; language?: Language }) {
   const source = project.slug === "vicio" ? "/projects/vicio/feed-10.jpg" : project.rail.cover ?? (project.layout === "brand-mosaic" ? project.media.gallery[0]?.src : undefined);
-  if (source) return <Image src={source} alt={project.translations[language].coverAlt ?? `Tapa del proyecto ${project.client}`} fill sizes="(max-width: 700px) 72vw, 450px" priority={priority} />;
-  return <div className={`${styles.typeCover} ${project.category === "ux-ui" ? styles.skyCover : styles.wineCover}`}><small>{project.category === "ux-ui" ? "UX/UI" : "Gráfica"}</small><strong>{project.client}</strong><span>{project.year}</span></div>;
+  if (source) return <Image src={source} alt={project.translations[language].coverAlt ?? `${language === "es" ? "Tapa del proyecto" : "Project cover for"} ${project.client}`} fill sizes="(max-width: 700px) 72vw, 450px" priority={priority} />;
+  return <div className={`${styles.typeCover} ${project.category === "ux-ui" ? styles.skyCover : styles.wineCover}`}><small>{disciplineNames[project.category][language]}</small><strong>{project.client}</strong><span>{project.year}</span></div>;
 }
 
-export function ProjectCase({ project, onClose, language = "es" }: { project: PortfolioProject; onClose: () => void; language?: Language }) {
+export function ProjectCase({ project, onClose, language = "en" }: { project: PortfolioProject; onClose: () => void; language?: Language }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const es = language === "es";
   useEffect(() => {

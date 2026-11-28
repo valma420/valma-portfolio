@@ -11,7 +11,7 @@ export function ArrowIcon({ next = false }: { next?: boolean }) {
   return <span className={`${s.arrowIcon} ${next ? s.arrowNext : ""}`} aria-hidden="true" />;
 }
 
-export function MediaPlaceholder({ label, className = "", language = "es", video = false }: { label: string; className?: string; language?: Language; video?: boolean }) {
+export function MediaPlaceholder({ label, className = "", language = "en", video = false }: { label: string; className?: string; language?: Language; video?: boolean }) {
   const hint = video ? (language === "es" ? "Video por sumar" : "Video to add") : (language === "es" ? "Imagen por sumar" : "Image to add");
   return <div className={`${s.placeholder} ${className}`} data-placeholder="media"><span>{label}</span><small>{hint}</small><i aria-hidden="true" /></div>;
 }
@@ -41,9 +41,9 @@ function PhoneGallery({ labels, language, video = false, ux = false }: { labels:
 function Feed({ count, language }: { count: number; language: Language }) {
   const [paused, setPaused] = useState(false);
   const es = language === "es";
-  return <div className={s.feedViewport} data-paused={paused} tabIndex={0} role="region" aria-label={es ? "Vista previa del feed" : "Feed preview"}>
+  return <div className={s.feedViewport} data-paused={paused} tabIndex={0} role="region" aria-label={es ? "Vista previa de las publicaciones" : "Feed preview"}>
     <div className={s.feedTrack}>{[0, 1].map(sequence => <div className={s.feedSequence} key={sequence} aria-hidden={sequence === 1}>{Array.from({ length: count }, (_, i) => <MediaPlaceholder label={`${es ? "Publicación" : "Post"} ${String(i + 1).padStart(2, "0")}`} className={s.feedPost} language={language} key={i} />)}</div>)}</div>
-    <button type="button" className={s.pauseFeed} onClick={() => setPaused(value => !value)}>{paused ? (es ? "Reanudar feed" : "Resume feed") : (es ? "Pausar feed" : "Pause feed")}</button>
+    <button type="button" className={s.pauseFeed} onClick={() => setPaused(value => !value)}>{paused ? (es ? "Reanudar publicaciones" : "Resume feed") : (es ? "Pausar publicaciones" : "Pause feed")}</button>
   </div>;
 }
 
@@ -57,16 +57,16 @@ function SocialDisplay({ entry, language }: { entry: ProjectEntry; language: Lan
   const reels = mode.includes("reels");
   const storyCount = project?.media.stories.length || 4;
   const move = (by: number) => setStory(value => (value + by + storyCount) % storyCount);
-  const heading = posts ? (stories ? (es ? "Feed e historias" : "Feed and stories") : "Feed") : (stories ? (es ? "Historias" : "Stories") : "Reels");
+  const heading = posts ? (stories ? (es ? "Publicaciones e historias" : "Feed and stories") : (es ? "Publicaciones" : "Feed")) : (stories ? (es ? "Historias" : "Stories") : (es ? "Videos cortos" : "Reels"));
   return <div className={s.socialSections} data-display="social">
     <section className={s.displaySection} aria-label={heading}>
       <div className={s.displayHeading}><h2>{heading}</h2></div>
       {posts ? <div className={s.socialDisplay} data-paired={stories}>
         <Feed count={project?.media.feed.length || 12} language={language} />
         {stories && <div className={s.storyColumn}><PhoneFrame label={`${es ? "Historia" : "Story"} ${story + 1}`} language={language} /><Controls index={story} total={storyCount} onMove={move} previous={es ? "Historia anterior" : "Previous story"} next={es ? "Historia siguiente" : "Next story"} /></div>}
-      </div> : <PhoneGallery labels={Array.from({ length: stories ? storyCount : project?.media.reels?.length || 4 }, (_, i) => stories ? `${es ? "Historia" : "Story"} ${i + 1}` : `REEL ${i + 1}`)} language={language} video={reels} />}
+      </div> : <PhoneGallery labels={Array.from({ length: stories ? storyCount : project?.media.reels?.length || 4 }, (_, i) => stories ? `${es ? "Historia" : "Story"} ${i + 1}` : `${es ? "VIDEO" : "REEL"} ${i + 1}`)} language={language} video={reels} />}
     </section>
-    {posts && reels && <section className={s.displaySection} aria-label="Reels"><div className={s.displayHeading}><h2>Reels</h2></div><div className={s.phoneRow}>{Array.from({ length: 4 }, (_, i) => <PhoneFrame key={i} label="REEL" language={language} video />)}</div></section>}
+    {posts && reels && <section className={s.displaySection} aria-label={es ? "Videos cortos" : "Reels"}><div className={s.displayHeading}><h2>{es ? "Videos cortos" : "Reels"}</h2></div><div className={s.phoneRow}>{Array.from({ length: 4 }, (_, i) => <PhoneFrame key={i} label={es ? "VIDEO" : "REEL"} language={language} video />)}</div></section>}
   </div>;
 }
 
@@ -74,7 +74,7 @@ function BrandDisplay({ language }: { language: Language }) {
   const viewport = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const es = language === "es";
-  const labels = es ? ["Logotipo", "Isotipo", "Sistema gráfico", "Aplicación principal", "Papelería", "Packaging / objeto", "Manual de identidad"] : ["Logotype", "Brand mark", "Graphic system", "Main application", "Stationery", "Packaging / object", "Brand guidelines"];
+  const labels = es ? ["Logotipo", "Isotipo", "Sistema gráfico", "Aplicación principal", "Papelería", "Empaque / objeto", "Manual de identidad"] : ["Logotype", "Brand mark", "Graphic system", "Main application", "Stationery", "Packaging / object", "Brand guidelines"];
   const move = (by: number) => viewport.current?.scrollBy({ left: by * viewport.current.clientWidth * .75, behavior: reduce ? "auto" : "smooth" });
   return <section className={s.displaySection} aria-label={es ? "Mosaico de identidad" : "Brand mosaic"} data-display="branding">
     <div className={s.mosaicViewport} ref={viewport} tabIndex={0} role="region" aria-label={es ? "Aplicaciones de la identidad" : "Brand applications"}><div className={s.brandMosaic}>{labels.map((label, i) => <MediaPlaceholder key={label} label={label} className={i === 0 || i === 3 ? s.mosaicTall : s.mosaicTile} language={language} />)}</div></div>
@@ -94,8 +94,8 @@ function UxDisplay({ entry, language }: { entry: ProjectEntry; language: Languag
   return <section className={`${s.displaySection} ${s.uxDisplay}`} aria-label={es ? "Pantallas del proyecto" : "Project screens"} data-display="ux">
     <div className={s.wireframeRow}>{[1, 2, 3].map(i => <MediaPlaceholder label={`${es ? "recorte" : "detail"} ${i}`} language={language} key={i} />)}</div>
     <div className={s.displayHeading}><h2>{es ? "Pantallas" : "Screens"}</h2></div>
-    {mobile ? <PhoneGallery labels={Array.from({ length: total }, (_, i) => `Mobile / ${screens?.[i]?.title ?? `${es ? "Pantalla" : "Screen"} ${i + 1}`}`)} language={language} ux /> : <div>
-      <div className={s.devicePair}><div className={s.computer}><div className={s.desktopDevice}><div className={s.browserChrome}><i /><i /><i /><span>{entry.project?.client ?? (es ? "Nombre del producto" : "Product name")}</span></div><MediaPlaceholder label={`Desktop / ${name}`} className={s.desktopScreen} language={language} /></div><div className={s.computerStand} /></div><PhoneFrame label={`Mobile / ${name}`} language={language} ux /></div>
+    {mobile ? <PhoneGallery labels={Array.from({ length: total }, (_, i) => `${es ? "Móvil" : "Mobile"} / ${screens?.[i]?.title ?? `${es ? "Pantalla" : "Screen"} ${i + 1}`}`)} language={language} ux /> : <div>
+      <div className={s.devicePair}><div className={s.computer}><div className={s.desktopDevice}><div className={s.browserChrome}><i /><i /><i /><span>{entry.project?.client ?? (es ? "Nombre del producto" : "Product name")}</span></div><MediaPlaceholder label={`${es ? "Escritorio" : "Desktop"} / ${name}`} className={s.desktopScreen} language={language} /></div><div className={s.computerStand} /></div><PhoneFrame label={`${es ? "Móvil" : "Mobile"} / ${name}`} language={language} ux /></div>
       <Controls spread onMove={move} previous={es ? "Pantalla anterior" : "Previous screen"} next={es ? "Pantalla siguiente" : "Next screen"} />
       <span className={s.srOnly} aria-live="polite">{name}, {screen + 1} / {total}</span>
     </div>}

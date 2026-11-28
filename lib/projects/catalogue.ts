@@ -1,8 +1,8 @@
 import type { Language, PortfolioProject, ProjectCategory } from "./types";
 
 export const disciplineNames: Record<ProjectCategory, Record<Language, string>> = {
-  "social-media": { es: "Social Media", en: "Social Media" },
-  branding: { es: "Branding", en: "Branding" },
+  "social-media": { es: "Redes sociales", en: "Social Media" },
+  branding: { es: "Identidad", en: "Branding" },
   "ux-ui": { es: "UX/UI", en: "UX/UI" },
   "graphic-systems": { es: "Gráfica", en: "Graphic Systems" },
 };

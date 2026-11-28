@@ -21,7 +21,7 @@ async function resolveEntry(params: Promise<{ category: string; slug: string }>)
 
 export async function generateMetadata({ params }: { params: Promise<{ category: string; slug: string }> }) {
   const { entry } = await resolveEntry(params);
-  return { title: `${entryTitle(entry, "es")} — VALMA`, robots: entry.project ? undefined : { index: false, follow: true } };
+  return { title: `${entryTitle(entry, "en")} — VALMA`, robots: entry.project ? undefined : { index: false, follow: true } };
 }
 
 export default async function ProjectRoute({ params }: { params: Promise<{ category: string; slug: string }> }) {

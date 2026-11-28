@@ -64,14 +64,14 @@ function HeroObject({ object, language }: { object: HeroDecoration; language: La
   </div>;
 }
 
-export function UniverseHero({ language = "es" }: { language?: Language }) {
+export function UniverseHero({ language = "en" }: { language?: Language }) {
+  const es = language === "es";
   return <section className={s.hero} aria-labelledby="universe-title">
-
     <div className={s.viewport}><div className={s.scene}>
-      <div className={s.metadata}><p>Valentina Massó</p><p>Graphic designer</p><p>25 // 26</p><p>[ Selected work ]</p></div>
+      <div className={s.metadata}><p>Valentina Massó</p><p>{es ? "Diseñadora gráfica" : "Graphic designer"}</p><p>25 // 26</p><p>{es ? "[ Trabajos seleccionados ]" : "[ Selected work ]"}</p></div>
       <div className={s.artwork}>
         {decorations.filter(object => object.background).map(object => <HeroObject object={object} language={language} key={object.id} />)}
-        <h1 className={s.headline} id="universe-title"><span>Welcome</span><span>to my</span><span>portfolio</span></h1>
+        <h1 className={`${s.headline} ${es ? s.spanishHeadline : ""}`} id="universe-title"><span>{es ? "Bienvenidos" : "Welcome"}</span><span>{es ? "a mi" : "to my"}</span><span>{es ? "porfolio" : "portfolio"}</span></h1>
         {decorations.filter(object => !object.background).map(object => <HeroObject object={object} language={language} key={object.id} />)}
       </div>
     </div></div>
