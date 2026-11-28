@@ -100,7 +100,10 @@
 .email { display: flex; align-items: flex-end; gap: 24px; font: 700 clamp(48px, 15.67cqw, 198.7px)/.94 var(--font-display); letter-spacing: -.065em; text-decoration: none; }
 .email span { white-space: nowrap; }
 .email > span:first-child { text-box-trim: trim-both; text-box-edge: cap alphabetic; }
-.contactArrow { display: block; width: .6945em; height: .6945em; flex-shrink: 0; background: currentColor; mask: url('/assets/icons/contact-arrow.svg') center / contain no-repeat; }
+.contactArrow { display: block; width: .6945em; height: .6945em; flex-shrink: 0; background: currentColor; mask: url('/assets/icons/contact-arrow.svg') center / contain no-repeat; transition: transform 300ms cubic-bezier(.22, 1, .36, 1); }
+.email:focus-visible .contactArrow { transform: translate(8px, -8px); }
+@media (hover: hover) and (pointer: fine) { .email:hover .contactArrow { transform: translate(8px, -8px); } }
+@media (prefers-reduced-motion: reduce) { .email:hover .contactArrow, .email:focus-visible .contactArrow { transform: none; } }
 .email:hover, .email:focus-visible { color: var(--sky); }
 .footerSpacer { height: 38px; }
 .footerLinks { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 24px 40px; }

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Language, PortfolioProject } from "@/lib/projects/types";
 import { disciplineNames } from "@/lib/projects/catalogue";
 import { ProjectCover } from "./project-case";
+import { RevealText } from "./scroll-reveal";
 import styles from "./records.module.css";
 
 type Phase = "ready" | "lifting" | "inserting" | "lowering" | "spinning" | "case" | "returning";
@@ -105,7 +106,7 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
     item: records[(index + slot + records.length) % records.length],
   }));
   return <section id="featured" className={styles.featured} aria-labelledby="featured-title" aria-roledescription={es ? "carrusel de proyectos" : "project carousel"} aria-busy={phase !== "ready" && phase !== "case"} data-playback={phase} onKeyDown={event => { if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); move(event.key === "ArrowDown" ? 1 : -1); } }}>
-    <h2 id="featured-title">{es ? "Proyectos destacados" : "Highlighted projects"}</h2>
+    <h2 id="featured-title"><RevealText>{es ? "Proyectos destacados" : "Highlighted projects"}</RevealText></h2>
     <div className={styles.sceneViewport}><div className={styles.scene}>
       <div className={styles.turntable} aria-label={es ? "Tocadiscos" : "Turntable"}>
         <Image src="/assets/records/turntable-empty.png" alt="" fill sizes="(max-width: 600px) 87vw, 52vw" quality={90} priority />

@@ -207,7 +207,7 @@
   font: 700 clamp(88px, min(12.15vw, 21svh), 225px) / 0.76 var(--font-display);
   letter-spacing: clamp(-14px, -0.97vw, -8px);
 }
-.aboutTitle span:last-child { padding-left: 15%; }
+.aboutTitle > span:last-child { padding-left: 15%; }
 .aboutGrid { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(360px, 1.3fr) minmax(300px, 0.9fr); gap: clamp(38px, 4.3vw, 84px); align-items: stretch; }
 .portrait {
   position: relative;
@@ -733,7 +733,7 @@
 
   .about { min-height: auto; padding: 120px 20px 104px; }
   .aboutTitle { margin: 26px 0 36px; font-size: clamp(58px, 20vw, 90px); line-height: 0.82; letter-spacing: -5px; }
-  .aboutTitle span:last-child { padding-left: 0; }
+  .aboutTitle > span:last-child { padding-left: 0; }
   .aboutGrid { grid-template-columns: 1fr; gap: 36px; }
   .portrait { top: 0; height: auto; min-height: 0; grid-row: auto; aspect-ratio: 1; }
   .skills { grid-column: auto; }

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Language } from "@/lib/projects/types";
+import { RevealText } from "./scroll-reveal";
 import original from "../../app/page.module.css";
 import styles from "./records.module.css";
 
@@ -10,7 +11,7 @@ const tools = [
 export function DesignerSection({ language }: { language: Language }) {
   const es = language === "es";
   return <section className={`${original.about} ${styles.designerDark}`} id="about" aria-labelledby="about-title">
-    <h2 className={original.aboutTitle} id="about-title" lang="en" style={{ color: "var(--cream)" }}><span>THE</span>{" "}<span>DESIGNER</span></h2>
+    <h2 className={original.aboutTitle} id="about-title" lang="en" style={{ color: "var(--cream)" }}><span><RevealText>THE</RevealText></span>{" "}<span><RevealText>DESIGNER</RevealText></span></h2>
     <div className={`${original.aboutGrid} ${styles.designerGrid}`}>
       <div className={`${original.portrait} ${styles.designerPortrait}`}><Image src="/assets/portrait.png" fill sizes="(max-width: 700px) 90vw, 28vw" alt={es ? "Retrato de Valentina Massó" : "Portrait of Valentina Massó"} /></div>
       <div className={`${original.bio} ${styles.designerBio}`} style={{ color: "var(--cream)" }}>
