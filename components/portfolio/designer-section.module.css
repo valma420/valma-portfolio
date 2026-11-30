@@ -4,9 +4,12 @@
 .designer h3 { margin: 0 0 .638978cqw; color: var(--sky); font: 700 clamp(18px, 1.916933cqw, 24px)/1.17 var(--font-display); letter-spacing: -.079872cqw; }
 .designer p, .designer a, .specialties ul { margin: 0; color: var(--cream); font: 300 clamp(16px, 1.597444cqw, 20px)/1.2 var(--font-display); letter-spacing: -.079872cqw; }
 .photo { position: relative; align-self: end; padding-top: .638978cqw; }
+.photoArtwork { position: relative; container-type: inline-size; }
 .portrait { position: relative; width: 100%; aspect-ratio: 231/273; border: 10px solid var(--sky); overflow: hidden; }
 .portrait img { width: 130.61% !important; height: 147.35% !important; left: -15.25% !important; top: -21.11% !important; object-fit: cover; }
-.pin { position: absolute; top: -6.629393cqw; left: 11.25%; width: 60.77%; height: auto; transform: rotate(-18.88deg); pointer-events: none; }
+/* Figma pin bounds (36, -81.151, 178.252) relative to the 251px outer photo frame. */
+.pin { position: absolute; top: -32.331076cqw; left: 14.342629%; width: 71.016633%; aspect-ratio: 1; display: grid; place-items: center; pointer-events: none; }
+.pin img { display: block; width: 78.754319%; height: auto; transform: rotate(-18.878724deg); }
 .biography { display: flex; flex-direction: column; justify-content: space-between; gap: 3.035144cqw; min-width: 0; }
 .tools { min-width: 0; }
 .toolList { display: flex; justify-content: space-between; gap: .638978cqw; list-style: none; margin: 0; padding: 1.038339cqw 1.4377cqw; border-radius: 17px; background: #f2efeb33; box-shadow: 4px 4px 8px #0004; }
@@ -44,7 +47,6 @@
   .title { font-size: clamp(42px, 11.8cqw, 64px); margin-bottom: 88px; }
   .grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .photo { width: min(70%, 256px); margin-inline: auto; grid-row: auto; }
-  .pin { top: -72px; }
   .details { grid-column: auto; gap: 36px; }
   .designer h3 { font-size: 22px; }
   .designer p, .designer a, .specialties ul { font-size: 18px; line-height: 1.35; }
