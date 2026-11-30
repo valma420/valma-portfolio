@@ -1,5 +1,5 @@
-.contact { width: min(1440px, 100%); margin-inline: auto; padding: 144px min(5vw, 72px) 60px; }
-.contact h1 { margin: 0 0 72px; font: 700 clamp(72px, 12.9861vw, 187px)/.94 var(--font-display); letter-spacing: -.065em; }
+.contact { width: var(--site-width); margin-inline: auto; padding-block: 144px 60px; container-type: inline-size; }
+.contact h1 { margin: 0 0 72px; font: 700 clamp(72px, 14.4cqw, 187px)/.94 var(--font-display); letter-spacing: -.065em; }
 .columns { display: grid; grid-template-columns: minmax(0, 38.5802%) minmax(0, 47.5309%); justify-content: space-between; align-items: start; }
 .details { display: flex; align-items: flex-start; flex-direction: column; gap: 22px; font: 400 clamp(12px, 1.25vw, 18px)/1.5 var(--font-code), monospace; text-transform: uppercase; }
 .mail { overflow-wrap: anywhere; text-decoration: none; }
@@ -19,7 +19,7 @@
 .formAction button { display: flex; align-items: center; justify-content: center; height: 44px; padding: 12px 24px; border: 0; border-radius: 68px; background: var(--cream); color: var(--cement); font: 700 18px/1.5 Helvetica, Arial, sans-serif; cursor: pointer; }
 .formAction button:hover { background: var(--sky); }
 @media (max-width: 700px) {
-  .contact { padding: 124px 6% 48px; }
+  .contact { padding-block: 124px 48px; }
   .contact h1 { font-size: clamp(56px, 14vw, 98px); margin-bottom: 44px; }
   .columns { grid-template-columns: minmax(0, 1fr); gap: 44px; }
   .details { gap: 22px; font-size: 14px; }

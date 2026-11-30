@@ -1,10 +1,10 @@
-.hero { height: 100svh; padding-top: 15.08svh; padding-bottom: 5.06svh; background: transparent; }
-.viewport { height: 100%; display: grid; place-items: center; container: universe / size; }
-.scene { position: relative; width: min(100cqw, calc(100cqh * 2.175226586)); aspect-ratio: 1440 / 662; overflow: visible; }
+.hero { min-height: 100svh; display: grid; align-items: center; padding-top: calc(var(--site-nav-top) + 100px); padding-bottom: 40px; background: transparent; }
+.viewport { width: var(--site-width); margin-inline: auto; container: universe / inline-size; }
+.scene { position: relative; width: 100%; aspect-ratio: 1440 / 662; overflow: visible; }
 .artwork { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; }
 .headline { position: absolute; z-index: 1; left: 2.083333%; top: 15.10574%; width: 95.90278%; height: 87.16012%; margin: 0; color: var(--sky); font: 700 17.787778cqw/12.640694cqw var(--font-display); letter-spacing: -1.059701cqw; text-transform: uppercase; pointer-events: none; }
 .headline span { display: block; white-space: nowrap; }
-.metadata { position: absolute; z-index: 4; top: 0; left: 50%; transform: translateX(-50%); width: min(87.6cqw, 1600px); display: flex; justify-content: space-between; align-items: start; gap: 16px; color: var(--cream); font: 400 clamp(9px, .972222cqw, 14px)/normal var(--font-code), monospace; letter-spacing: .55px; text-transform: uppercase; white-space: nowrap; }
+.metadata { position: absolute; z-index: 4; top: 0; left: 0; width: 100%; display: flex; justify-content: space-between; align-items: start; gap: 16px; color: var(--cream); font: 400 clamp(9px, 1.028754cqw, 14px)/normal var(--font-code), monospace; letter-spacing: .55px; text-transform: uppercase; white-space: nowrap; }
 .metadata p { margin: 0; }
 .metadata p:nth-child(3) { letter-spacing: 1px; }
 .metadata p:last-child { font-size: clamp(8px, .902778cqw, 13px); letter-spacing: .6px; }
@@ -20,10 +20,10 @@
 .emblemDisc { position: absolute; top: 1.290323%; left: 0; width: 100%; height: auto; pointer-events: none; user-select: none; }
 .emblemStar { position: absolute; left: 13.129412%; top: 4.542258%; width: 80.16536%; height: 89.44258%; transform: rotate(7.09deg); }
 @media (max-width: 600px) {
-  .hero { height: min(100svh, 660px); min-height: 450px; padding-top: 104px; padding-bottom: 28px; }
-  .scene { aspect-ratio: 1440 / 840; width: min(100cqw, calc(100cqh * 1.714285714)); }
+  .hero { min-height: min(100svh, 660px); padding-top: 104px; padding-bottom: 28px; }
+  .scene { aspect-ratio: 1440 / 840; }
   .artwork { inset: 40px 0 auto; aspect-ratio: 1440 / 662; }
-  .metadata { width: calc(100cqw - 24px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; font-size: 10px; letter-spacing: .3px; }
+  .metadata { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; font-size: 10px; letter-spacing: .3px; }
   .metadata p:nth-child(even) { text-align: right; }
   .metadata p:last-child { font-size: 9px; letter-spacing: .3px; }
 }

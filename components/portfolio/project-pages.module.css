@@ -1,4 +1,4 @@
-.category, .projectPage { width: min(1440px, 100%); margin-inline: auto; padding: 144px min(5vw, 72px) 60px; }
+.category, .projectPage { width: var(--site-width); margin-inline: auto; padding-block: 144px 60px; }
 .category { container-type: inline-size; }
 .arrowIcon { display: block; width: 39px; height: 39px; flex: 0 0 auto; background: currentColor; mask: url('/assets/icons/arrow-back.svg') center / contain no-repeat; }
 .arrowNext { transform: rotate(180deg); }
@@ -153,7 +153,7 @@
   .graphicCaption { font-size: 11px; }
 }
 @media (max-width: 600px) {
-  .category, .projectPage { padding: 104px 6% 32px; }
+  .category, .projectPage { padding-block: 104px 32px; }
   .categoryHeading { gap: 14px; }
   .categoryHeading h1 { font-size: clamp(38px, 10cqw, 56px); }
   .backLink, .arrowIcon { width: 32px; height: 32px; }

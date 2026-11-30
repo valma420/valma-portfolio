@@ -8,6 +8,11 @@
   --charcoal: var(--cement);
   --lavender: var(--sky);
   --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Shared content grid: wide screens add outer space, never larger content. */
+  --site-max-width: 1252px;
+  --site-gutter: clamp(20px, 5vw, 72px);
+  --site-width: min(var(--site-max-width), calc(100% - 2 * var(--site-gutter)));
+  --site-nav-top: clamp(16px, 3vw, 42px);
 }
 
 * {
@@ -63,6 +68,13 @@ button {
 ::selection {
   color: var(--cream);
   background: var(--wine);
+}
+
+@media (max-width: 600px) {
+  :root {
+    --site-gutter: 20px;
+    --site-nav-top: 12px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
