@@ -84,7 +84,7 @@
 .projectTile > small { display: block; margin-top: 7px; font: 14px var(--font-code), monospace; color: var(--sky); text-transform: uppercase; }
 .projectTile:hover .tileCover { outline: 1px solid var(--sky); outline-offset: 3px; }
 .typeCover { position: absolute; inset: 0; padding: 9%; display: flex; flex-direction: column; justify-content: space-between; text-align: left; overflow: hidden; }
-.typeCover strong { font: 700 clamp(30px, 4vw, 70px)/.9 var(--font-display); letter-spacing: -.06em; overflow-wrap: anywhere; }
+.typeCover strong { font: 700 clamp(30px, 4vw, 70px)/.9 var(--font-display); letter-spacing: -.06em; overflow-wrap: normal; word-break: normal; }
 .typeCover small, .typeCover > span { font: 14px var(--font-code), monospace; text-transform: uppercase; }
 .skyCover { background: var(--sky); color: var(--brown); }
 .wineCover { background: var(--wine); color: var(--cream); }

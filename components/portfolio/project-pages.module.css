@@ -22,10 +22,10 @@
   .categoryCard:hover .cardArrow { opacity: 1; transform: translateX(4px); }
 }
 .cardCaption { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; min-height: 28px; padding-top: 1px; }
-.cardCaption h2 { flex: 1; min-width: 0; margin: 0; font: 500 20px/1.2 var(--font-display); text-transform: uppercase; text-box-trim: trim-both; text-box-edge: cap alphabetic; overflow-wrap: anywhere; }
+.cardCaption h2 { flex: 1; min-width: 0; margin: 0; font: 500 20px/1.2 var(--font-display); text-transform: uppercase; text-box-trim: trim-both; text-box-edge: cap alphabetic; overflow-wrap: normal; word-break: normal; }
 .cardCaption > p { flex-shrink: 0; font: 11px/1.5 var(--font-code), monospace; color: var(--sky); margin: 0; text-transform: uppercase; }
 .placeholder { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 12px; text-align: center; background: #c9d9e30f; border: 1px solid #f2efeb42; color: var(--cream); }
-.placeholder > span { font: 400 12px/1.5 var(--font-code), monospace; overflow-wrap: anywhere; text-transform: uppercase; }
+.placeholder > span { font: 400 12px/1.5 var(--font-code), monospace; overflow-wrap: normal; word-break: normal; text-transform: uppercase; }
 .placeholder > small { font: 10px/1.5 var(--font-code), monospace; opacity: .6; text-transform: uppercase; }
 .placeholder > i, .placeholder::after { position: absolute; width: 5px; height: 5px; background: currentColor; }
 .placeholder > i { top: -1px; left: -1px; }
@@ -40,7 +40,7 @@
 .presentation[data-project-category="social-media"]:not([data-presentation="posts-stories"]) .discipline { margin-bottom: 48px; }
 .presentation[data-project-category="social-media"]:not([data-presentation="posts-stories"]) .projectIntro { margin-bottom: 0; }
 .projectDetails { display: flex; flex-direction: column; gap: 41px; min-width: 0; }
-.projectIntro h1 { font: 700 clamp(44px, 8.889cqw, 115.2px)/1 var(--font-display); letter-spacing: -.05em; text-transform: uppercase; margin: 0; text-box-trim: trim-both; text-box-edge: cap alphabetic; overflow-wrap: anywhere; }
+.projectIntro h1 { font: 700 clamp(44px, 8.889cqw, 115.2px)/1 var(--font-display); letter-spacing: -.05em; text-transform: uppercase; margin: 0; text-box-trim: trim-both; text-box-edge: cap alphabetic; overflow-wrap: normal; word-break: normal; }
 .projectDetails dl { display: grid; gap: 24px; margin: 0; }
 .projectDetails dt { font: 16px/1.5 var(--font-code), monospace; color: var(--sky); margin-bottom: 6px; text-transform: uppercase; }
 .projectDetails dd { margin: 0; font: 18px/1.6 var(--font-display); }
@@ -129,7 +129,7 @@
 .projectPage:has(.presentation[data-project-category="ux-ui"], .presentation[data-project-category="graphic-systems"]) .projectNavigation { margin-top: 166px; }
 .projectNavigation a { display: flex; align-items: center; gap: 20px; text-decoration: none; min-width: 0; max-width: 48%; }
 .projectNavigation a:last-child { text-align: right; }
-.projectNavigation span:not(.arrowIcon) { font: 500 20px/1.4 var(--font-code), monospace; text-transform: uppercase; overflow-wrap: anywhere; }
+.projectNavigation span:not(.arrowIcon) { font: 500 20px/1.4 var(--font-code), monospace; text-transform: uppercase; overflow-wrap: normal; word-break: normal; }
 .projectNavigation a:hover { color: var(--sky); }
 .overlayPresentation .projectIntro { margin-bottom: 30px; }
 .overlayPresentation .projectSummary > p { font-size: 22px; }

@@ -5,6 +5,7 @@ import { useReducedMotion } from "motion/react";
 import { disciplineNames, entryTitle, type ProjectEntry } from "@/lib/projects/catalogue";
 import { entryPresentation } from "@/lib/projects/presentation";
 import type { Language } from "@/lib/projects/types";
+import { FittedText } from "./fitted-text";
 import s from "./project-pages.module.css";
 
 export function ArrowIcon({ next = false }: { next?: boolean }) {
@@ -122,7 +123,7 @@ export function ProjectPresentation({ entry, language, overlay = false }: { entr
   return <article className={`${s.presentation} ${overlay ? s.overlayPresentation : ""}`} data-project-category={entry.category} data-presentation={entryPresentation(entry)}>
     <p className={s.discipline}>{disciplineNames[entry.category][language]}{entry.project ? ` / ${entry.project.year}` : ""}</p>
     <header className={s.projectIntro}><div className={s.projectDetails}>
-      {!overlay && <h1>{entryTitle(entry, language)}</h1>}
+      {!overlay && <h1><FittedText>{entryTitle(entry, language)}</FittedText></h1>}
       <dl>{(copy?.details ?? [{ label: es ? "ROL" : "ROLE", value: es ? "Por completar" : "To complete" }, { label: es ? "ENTREGABLES" : "DELIVERABLES", value: es ? "Por completar" : "To complete" }]).map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{detail.value}</dd></div>)}</dl>
     </div><div className={s.projectSummary}><p>{copy?.summary ?? (es ? "Espacio para presentar el proyecto, su contexto y el objetivo del trabajo." : "Space to introduce the project, its context, and its objective.")}</p></div></header>
     {entry.category === "social-media" && <SocialDisplay entry={entry} language={language} />}
