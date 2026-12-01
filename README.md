@@ -9,3 +9,5 @@ Portfolio personal de Valentina Massó, desarrollado a partir del diseño de Fig
 3. Abrir `http://localhost:3000` en el navegador.
 
 El formulario usa `RESEND_API_KEY` y `RESEND_EMAIL_DOMAIN` en el servidor. Para probar el envío con un proveedor simulado, ejecutá `npm run test:contact`.
+
+Antes de subir cambios a `main`, ejecutá `npm run verify`.
