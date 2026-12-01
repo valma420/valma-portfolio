@@ -53,7 +53,8 @@ Variantes de `presentation`: `posts-stories` (por defecto), `posts`, `stories`,
 `posts-stories-reels` y `reels`. Se pueden dejar vacíos los arrays que no se
 utilicen. Los reels se declaran en `media.reels`, con sus `reelAlts` por idioma.
 La validación exige los recursos correspondientes a la variante elegida.
-Las páginas actuales conservan placeholders hasta cargar las imágenes finales.
+Las piezas con archivos vinculados se muestran y pueden abrirse en el visor con
+flechas; los espacios sin archivos conservan sus placeholders.
 
 ### `responsive-prototype`
 
@@ -63,6 +64,11 @@ incluir al menos dos entradas en `screens`.
 `presentation: "responsive"` muestra monitor y teléfono sincronizados (por
 defecto); `"mobile"` muestra cuatro teléfonos. Ambas incluyen los tres recortes
 superiores, tal como están en Figma.
+
+Las capturas opcionales se cargan en `media.screens` como objetos con `desktop`
+y/o `mobile` (rutas `/projects/...`). `media.wireframes` permite hasta tres
+recortes superiores. Las capturas usan el mismo visor ampliado que las demás
+categorías.
 
 ### `brand-mosaic`
 

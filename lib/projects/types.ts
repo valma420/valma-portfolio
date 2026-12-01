@@ -77,6 +77,8 @@ export type UxUiProject = ProjectBase & {
   media: {
     appName: string;
     appDomain: string;
+    screens?: Array<{ desktop?: string; mobile?: string }>;
+    wireframes?: string[];
   };
 };
 

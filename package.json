@@ -10,7 +10,8 @@
     "test:contact": "tsx --test tests/contact.test.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "projects:check": "tsx scripts/validate-projects.ts",
-    "verify": "npm run lint && npm run typecheck && npm run projects:check && npm run test:contact && npm run build"
+    "verify": "npm run lint && npm run typecheck && npm run projects:check && npm run test:contact && npm run test:media && npm run build",
+    "test:media": "tsx --test tests/project-media.test.ts"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { disciplineNames, entryTitle, type ProjectEntry } from "@/lib/projects/catalogue";
 import { entryPresentation } from "@/lib/projects/presentation";
+import { projectMedia } from "@/lib/projects/media";
+import { ProjectMedia, ProjectMediaGallery, useProjectMedia } from "./project-media";
 import type { Language } from "@/lib/projects/types";
 import { FittedText } from "./fitted-text";
 import s from "./project-pages.module.css";
@@ -12,7 +14,9 @@ export function ArrowIcon({ next = false }: { next?: boolean }) {
   return <span className={`${s.arrowIcon} ${next ? s.arrowNext : ""}`} aria-hidden="true" />;
 }
 
-export function MediaPlaceholder({ label, className = "", language = "en", video = false }: { label: string; className?: string; language?: Language; video?: boolean }) {
+export function MediaPlaceholder({ label, className = "", language = "en", video = false, mediaId, tabIndex }: { label: string; className?: string; language?: Language; video?: boolean; mediaId?: string; tabIndex?: number }) {
+  const item = useProjectMedia(mediaId);
+  if (item) return <ProjectMedia item={item} className={`${s.mediaSlot} ${className}`} tabIndex={tabIndex} />;
   const hint = video ? (language === "es" ? "Video por sumar" : "Video to add") : (language === "es" ? "Imagen por sumar" : "Image to add");
   return <div className={`${s.placeholder} ${className}`} data-placeholder="media"><span>{label}</span><small>{hint}</small><i aria-hidden="true" /></div>;
 }
@@ -25,16 +29,16 @@ function Controls({ index, total, onMove, previous, next, spread = false }: { in
   </div>;
 }
 
-function PhoneFrame({ label, language, video = false, ux = false }: { label: string; language: Language; video?: boolean; ux?: boolean }) {
-  return <div className={`${s.phone} ${ux ? s.uxPhone : ""}`}><div className={s.phoneNotch} /><MediaPlaceholder label={label} language={language} video={video} className={s.phoneMedia} /></div>;
+function PhoneFrame({ label, language, video = false, ux = false, mediaId }: { label: string; language: Language; video?: boolean; ux?: boolean; mediaId?: string }) {
+  return <div className={`${s.phone} ${ux ? s.uxPhone : ""}`}><div className={s.phoneNotch} /><MediaPlaceholder label={label} language={language} video={video} mediaId={mediaId} className={s.phoneMedia} /></div>;
 }
 
-function PhoneGallery({ labels, language, video = false, ux = false }: { labels: string[]; language: Language; video?: boolean; ux?: boolean }) {
+function PhoneGallery({ labels, language, video = false, ux = false, mediaPrefix }: { labels: string[]; language: Language; video?: boolean; ux?: boolean; mediaPrefix?: string }) {
   const [index, setIndex] = useState(0);
   const es = language === "es";
   const move = (by: number) => setIndex(value => (value + by + labels.length) % labels.length);
   return <div className={s.phoneGallery}>
-    <div className={`${s.phoneRow} ${ux ? s.uxPhoneRow : ""}`} aria-live="polite">{Array.from({ length: Math.min(4, labels.length) }, (_, i) => <PhoneFrame key={i} label={labels[(index + i) % labels.length]} language={language} video={video} ux={ux} />)}</div>
+    <div className={`${s.phoneRow} ${ux ? s.uxPhoneRow : ""}`} aria-live="polite">{Array.from({ length: Math.min(4, labels.length) }, (_, i) => <PhoneFrame key={i} label={labels[(index + i) % labels.length]} language={language} video={video} ux={ux} mediaId={mediaPrefix ? `${mediaPrefix}-${(index + i) % labels.length}` : undefined} />)}</div>
     <Controls onMove={move} spread previous={es ? "Pantallas anteriores" : "Previous screens"} next={es ? "Pantallas siguientes" : "Next screens"} />
   </div>;
 }
@@ -43,7 +47,7 @@ function Feed({ count, language }: { count: number; language: Language }) {
   const [paused, setPaused] = useState(false);
   const es = language === "es";
   return <div className={s.feedViewport} data-paused={paused} tabIndex={0} role="region" aria-label={es ? "Vista previa de las publicaciones" : "Feed preview"}>
-    <div className={s.feedTrack}>{[0, 1].map(sequence => <div className={s.feedSequence} key={sequence} aria-hidden={sequence === 1}>{Array.from({ length: count }, (_, i) => <MediaPlaceholder label={`${es ? "Publicación" : "Post"} ${String(i + 1).padStart(2, "0")}`} className={s.feedPost} language={language} key={i} />)}</div>)}</div>
+    <div className={s.feedTrack}>{[0, 1].map(sequence => <div className={s.feedSequence} key={sequence} aria-hidden={sequence === 1}>{Array.from({ length: count }, (_, i) => <MediaPlaceholder label={`${es ? "Publicación" : "Post"} ${String(i + 1).padStart(2, "0")}`} className={s.feedPost} mediaId={`feed-${i}`} tabIndex={sequence === 1 ? -1 : undefined} language={language} key={i} />)}</div>)}</div>
     <button type="button" className={s.pauseFeed} onClick={() => setPaused(value => !value)}>{paused ? (es ? "Reanudar publicaciones" : "Resume feed") : (es ? "Pausar publicaciones" : "Pause feed")}</button>
   </div>;
 }
@@ -64,10 +68,10 @@ function SocialDisplay({ entry, language }: { entry: ProjectEntry; language: Lan
       <div className={s.displayHeading}><h2>{heading}</h2></div>
       {posts ? <div className={s.socialDisplay} data-paired={stories}>
         <Feed count={project?.media.feed.length || 12} language={language} />
-        {stories && <div className={s.storyColumn}><PhoneFrame label={`${es ? "Historia" : "Story"} ${story + 1}`} language={language} /><Controls index={story} total={storyCount} onMove={move} previous={es ? "Historia anterior" : "Previous story"} next={es ? "Historia siguiente" : "Next story"} /></div>}
-      </div> : <PhoneGallery labels={Array.from({ length: stories ? storyCount : project?.media.reels?.length || 4 }, (_, i) => stories ? `${es ? "Historia" : "Story"} ${i + 1}` : `${es ? "VIDEO" : "REEL"} ${i + 1}`)} language={language} video={reels} />}
+        {stories && <div className={s.storyColumn}><PhoneFrame label={`${es ? "Historia" : "Story"} ${story + 1}`} language={language} mediaId={`story-${story}`} /><Controls index={story} total={storyCount} onMove={move} previous={es ? "Historia anterior" : "Previous story"} next={es ? "Historia siguiente" : "Next story"} /></div>}
+      </div> : <PhoneGallery labels={Array.from({ length: stories ? storyCount : project?.media.reels?.length || 4 }, (_, i) => stories ? `${es ? "Historia" : "Story"} ${i + 1}` : `${es ? "VIDEO" : "REEL"} ${i + 1}`)} language={language} video={reels} mediaPrefix={stories ? "story" : "reel"} />}
     </section>
-    {posts && reels && <section className={s.displaySection} aria-label={es ? "Videos cortos" : "Reels"}><div className={s.displayHeading}><h2>{es ? "Videos cortos" : "Reels"}</h2></div><div className={s.phoneRow}>{Array.from({ length: 4 }, (_, i) => <PhoneFrame key={i} label={es ? "VIDEO" : "REEL"} language={language} video />)}</div></section>}
+    {posts && reels && <section className={s.displaySection} aria-label={es ? "Videos cortos" : "Reels"}><div className={s.displayHeading}><h2>{es ? "Videos cortos" : "Reels"}</h2></div><div className={s.phoneRow}>{Array.from({ length: 4 }, (_, i) => <PhoneFrame key={i} label={es ? "VIDEO" : "REEL"} language={language} video mediaId={`reel-${i}`} />)}</div></section>}
   </div>;
 }
 
@@ -78,7 +82,7 @@ function BrandDisplay({ language }: { language: Language }) {
   const labels = es ? ["Logotipo", "Isotipo", "Sistema gráfico", "Aplicación principal", "Papelería", "Empaque / objeto", "Manual de identidad"] : ["Logotype", "Brand mark", "Graphic system", "Main application", "Stationery", "Packaging / object", "Brand guidelines"];
   const move = (by: number) => viewport.current?.scrollBy({ left: by * viewport.current.clientWidth * .75, behavior: reduce ? "auto" : "smooth" });
   return <section className={s.displaySection} aria-label={es ? "Mosaico de identidad" : "Brand mosaic"} data-display="branding">
-    <div className={s.mosaicViewport} ref={viewport} tabIndex={0} role="region" aria-label={es ? "Aplicaciones de la identidad" : "Brand applications"}><div className={s.brandMosaic}>{labels.map((label, i) => <MediaPlaceholder key={label} label={label} className={i === 0 || i === 3 ? s.mosaicTall : s.mosaicTile} language={language} />)}</div></div>
+    <div className={s.mosaicViewport} ref={viewport} tabIndex={0} role="region" aria-label={es ? "Aplicaciones de la identidad" : "Brand applications"}><div className={s.brandMosaic}>{labels.map((label, i) => <MediaPlaceholder key={label} label={label} className={i === 0 || i === 3 ? s.mosaicTall : s.mosaicTile} mediaId={`gallery-${i}`} language={language} />)}</div></div>
     <Controls spread onMove={move} previous={es ? "Aplicaciones anteriores" : "Previous applications"} next={es ? "Aplicaciones siguientes" : "Next applications"} />
     <div className={s.brandFoundation}><div><h3>{es ? "Sistema visual" : "Visual system"}</h3><p>{es ? "Espacio para explicar la idea, las decisiones de identidad y cómo se aplican." : "Space to explain the idea, identity decisions, and their applications."}</p></div><MediaPlaceholder label={es ? "Paleta / tipografía / recursos" : "Palette / typography / assets"} language={language} /></div>
   </section>;
@@ -88,15 +92,16 @@ function UxDisplay({ entry, language }: { entry: ProjectEntry; language: Languag
   const [screen, setScreen] = useState(0);
   const es = language === "es";
   const screens = entry.project?.translations[language].screens;
-  const total = screens?.length || 4;
+  const uxMedia = entry.project?.category === "ux-ui" ? entry.project.media : null;
+  const total = Math.max(screens?.length || 0, uxMedia?.screens?.length || 0) || 4;
   const name = screens?.[screen]?.title ?? `${es ? "Pantalla" : "Screen"} ${screen + 1}`;
   const move = (by: number) => setScreen(value => (value + by + total) % total);
   const mobile = entryPresentation(entry) === "mobile";
   return <section className={`${s.displaySection} ${s.uxDisplay}`} aria-label={es ? "Pantallas del proyecto" : "Project screens"} data-display="ux">
-    <div className={s.wireframeRow}>{[1, 2, 3].map(i => <MediaPlaceholder label={`${es ? "recorte" : "detail"} ${i}`} language={language} key={i} />)}</div>
+    <div className={s.wireframeRow}>{[1, 2, 3].map(i => <MediaPlaceholder label={`${es ? "recorte" : "detail"} ${i}`} language={language} mediaId={`wireframe-${i - 1}`} key={i} />)}</div>
     <div className={s.displayHeading}><h2>{es ? "Pantallas" : "Screens"}</h2></div>
-    {mobile ? <PhoneGallery labels={Array.from({ length: total }, (_, i) => `${es ? "Móvil" : "Mobile"} / ${screens?.[i]?.title ?? `${es ? "Pantalla" : "Screen"} ${i + 1}`}`)} language={language} ux /> : <div>
-      <div className={s.devicePair}><div className={s.computer}><div className={s.desktopDevice}><div className={s.browserChrome}><i /><i /><i /><span>{entry.project?.client ?? (es ? "Nombre del producto" : "Product name")}</span></div><MediaPlaceholder label={`${es ? "Escritorio" : "Desktop"} / ${name}`} className={s.desktopScreen} language={language} /></div><div className={s.computerStand} /></div><PhoneFrame label={`${es ? "Móvil" : "Mobile"} / ${name}`} language={language} ux /></div>
+    {mobile ? <PhoneGallery labels={Array.from({ length: total }, (_, i) => `${es ? "Móvil" : "Mobile"} / ${screens?.[i]?.title ?? `${es ? "Pantalla" : "Screen"} ${i + 1}`}`)} language={language} ux mediaPrefix="mobile" /> : <div>
+      <div className={s.devicePair}><div className={s.computer}><div className={s.desktopDevice}><div className={s.browserChrome}><i /><i /><i /><span>{entry.project?.client ?? (es ? "Nombre del producto" : "Product name")}</span></div><MediaPlaceholder label={`${es ? "Escritorio" : "Desktop"} / ${name}`} className={s.desktopScreen} language={language} mediaId={`desktop-${screen}`} /></div><div className={s.computerStand} /></div><PhoneFrame label={`${es ? "Móvil" : "Mobile"} / ${name}`} language={language} ux mediaId={`mobile-${screen}`} /></div>
       <Controls spread onMove={move} previous={es ? "Pantalla anterior" : "Previous screen"} next={es ? "Pantalla siguiente" : "Next screen"} />
       <span className={s.srOnly} aria-live="polite">{name}, {screen + 1} / {total}</span>
     </div>}
@@ -111,7 +116,7 @@ function GraphicDisplay({ entry, language }: { entry: ProjectEntry; language: La
   return <section className={`${s.displaySection} ${s.graphicDisplay}`} aria-label={system ? (es ? "Sistema gráfico" : "Graphic system") : (es ? "Pieza gráfica" : "Graphic piece")} data-display="graphic">
     <div className={s.displayHeading}><h2>{system ? (es ? "Sistema Gráfico" : "Graphic System") : (es ? "Pieza" : "Piece")}</h2></div>
     <div className={s.graphicViewer}><div className={s.graphicCaption}><span>{entry.project?.client ?? (es ? "Nombre del proyecto" : "Project name")}</span><span>{piece?.meta ?? (es ? "Formato por definir" : "Format to define")}</span></div>
-      {system ? <div className={s.graphicSystem}><MediaPlaceholder label={label} language={language} className={s.systemTall} /><div className={s.systemMiddle}><MediaPlaceholder label={label} language={language} /><MediaPlaceholder label={label} language={language} /></div><div className={s.systemRight}>{[1, 2, 3].map(i => <MediaPlaceholder key={i} label={label} language={language} />)}</div></div> : <div className={s.posterStage}><MediaPlaceholder label={label} language={language} className={s.poster} /></div>}
+      {system ? <div className={s.graphicSystem}><MediaPlaceholder label={label} language={language} className={s.systemTall} mediaId="piece-0" /><div className={s.systemMiddle}><MediaPlaceholder label={label} language={language} mediaId="piece-1" /><MediaPlaceholder label={label} language={language} mediaId="piece-2" /></div><div className={s.systemRight}>{[1, 2, 3].map(i => <MediaPlaceholder key={i} label={label} language={language} mediaId={`piece-${i + 2}`} />)}</div></div> : <div className={s.posterStage}><MediaPlaceholder label={label} language={language} className={s.poster} mediaId="piece-0" /></div>}
     </div>
     <div className={s.editorialPair}><MediaPlaceholder label={es ? "detalle" : "detail"} language={language} /><MediaPlaceholder label={es ? "Detalle / materialidad" : "Detail / material"} language={language} /></div>
   </section>;
@@ -120,7 +125,7 @@ function GraphicDisplay({ entry, language }: { entry: ProjectEntry; language: La
 export function ProjectPresentation({ entry, language, overlay = false }: { entry: ProjectEntry; language: Language; overlay?: boolean }) {
   const es = language === "es";
   const copy = entry.project?.translations[language];
-  return <article className={`${s.presentation} ${overlay ? s.overlayPresentation : ""}`} data-project-category={entry.category} data-presentation={entryPresentation(entry)}>
+  return <ProjectMediaGallery items={projectMedia(entry, language)} language={language}><article className={`${s.presentation} ${overlay ? s.overlayPresentation : ""}`} data-project-category={entry.category} data-presentation={entryPresentation(entry)}>
     <p className={s.discipline}>{disciplineNames[entry.category][language]}{entry.project ? ` / ${entry.project.year}` : ""}</p>
     <header className={s.projectIntro}><div className={s.projectDetails}>
       {!overlay && <h1><FittedText>{entryTitle(entry, language)}</FittedText></h1>}
@@ -131,5 +136,5 @@ export function ProjectPresentation({ entry, language, overlay = false }: { entr
     {entry.category === "ux-ui" && <UxDisplay entry={entry} language={language} />}
     {entry.category === "graphic-systems" && <GraphicDisplay entry={entry} language={language} />}
     <section className={s.process}><h2>{es ? "Detrás del proyecto" : "Behind the project"}</h2><div>{(es ? ["Punto de partida", "Decisiones de diseño", "Resultado"] : ["Starting point", "Design decisions", "Outcome"]).map(title => <div key={title}><h3>{title}</h3><p>{es ? "Texto del caso por completar." : "Case text to complete."}</p></div>)}</div></section>
-  </article>;
+  </article></ProjectMediaGallery>;
 }

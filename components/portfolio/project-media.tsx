@@ -1,0 +1,85 @@
+"use client";
+
+import Image from "next/image";
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
+import { createPortal } from "react-dom";
+import type { ProjectMediaItem } from "@/lib/projects/media";
+import type { Language } from "@/lib/projects/types";
+import s from "./project-media.module.css";
+
+const GalleryContext = createContext<{ items: ProjectMediaItem[]; open: (id: string) => void; language: Language } | null>(null);
+
+export function useProjectMedia(id?: string) {
+  return useContext(GalleryContext)?.items.find(item => item.id === id);
+}
+
+export function ProjectMedia({ item, className = "", tabIndex }: { item: ProjectMediaItem; className?: string; tabIndex?: number }) {
+  const gallery = useContext(GalleryContext);
+  const es = gallery?.language === "es";
+  return <button type="button" tabIndex={tabIndex} className={`${s.thumbnail} ${className}`} onClick={() => gallery?.open(item.id)} aria-label={`${es ? "Ampliar" : "Enlarge"}: ${item.alt}`}>
+    {item.video ? <video src={item.src} preload="metadata" muted playsInline aria-label={item.alt} /> : <Image src={item.src} alt={item.alt} fill sizes="(max-width: 600px) 100vw, 800px" style={{ objectFit: item.fit ?? "contain" }} />}
+    <span className={s.expand} aria-hidden="true">{item.video ? (es ? "VER VIDEO" : "PLAY VIDEO") : (es ? "AMPLIAR" : "ENLARGE")}</span>
+  </button>;
+}
+
+export function ProjectMediaGallery({ items, language, children }: { items: ProjectMediaItem[]; language: Language; children: ReactNode }) {
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const activeIndex = items.findIndex(item => item.id === activeId);
+  function open(id: string) {
+    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setActiveId(id);
+  }
+  return <GalleryContext.Provider value={{ items, language, open }}>
+    {children}
+    {activeIndex >= 0 && createPortal(<MediaViewer items={items} initialIndex={activeIndex} language={language} returnFocus={opener} onClose={() => setActiveId(null)} />, document.body)}
+  </GalleryContext.Provider>;
+}
+
+function MediaViewer({ items, initialIndex, language, returnFocus, onClose }: { items: ProjectMediaItem[]; initialIndex: number; language: Language; returnFocus: RefObject<HTMLElement | null>; onClose: () => void }) {
+  const [index, setIndex] = useState(initialIndex);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const captionId = useId();
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const es = language === "es";
+  const item = items[index];
+  const move = (by: number) => setIndex(value => (value + by + items.length) % items.length);
+
+  useEffect(() => {
+    const element = dialog.current;
+    const previousFocus = returnFocus.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    element?.showModal();
+    return () => {
+      element?.close();
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus({ preventScroll: true });
+    };
+  }, [returnFocus]);
+
+  return <dialog ref={dialog} className={s.viewer} aria-label={es ? "Galería del proyecto en pantalla completa" : "Full-screen project gallery"} aria-describedby={captionId}
+    onCancel={event => { event.preventDefault(); event.stopPropagation(); onClose(); }}
+    onClick={event => { if (event.target === event.currentTarget) onClose(); }}
+    onKeyDown={event => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        event.stopPropagation();
+        if (items.length > 1) move(event.key === "ArrowLeft" ? -1 : 1);
+      }
+    }}>
+    <header className={s.toolbar}><p aria-live="polite">{index + 1} / {items.length}</p><button autoFocus type="button" className={s.close} onClick={onClose} aria-label={es ? "Cerrar galería" : "Close gallery"}><span aria-hidden="true" /></button></header>
+    <div className={s.stage} onTouchStart={event => { const touch = event.changedTouches[0]; start.current = { x: touch.clientX, y: touch.clientY }; }} onTouchEnd={event => {
+      const touch = event.changedTouches[0];
+      if (start.current && !item.video && items.length > 1 && Math.abs(touch.clientX - start.current.x) > 50 && Math.abs(touch.clientY - start.current.y) < 60) move(touch.clientX < start.current.x ? 1 : -1);
+      start.current = null;
+    }}>
+      {item.video ? <video key={item.src} src={item.src} controls playsInline autoPlay aria-label={item.alt} /> : <Image key={item.src} src={item.src} alt={item.alt} fill sizes="100vw" priority draggable={false} />}
+    </div>
+    <footer className={s.navigation}>
+      <button type="button" onClick={() => move(-1)} disabled={items.length < 2} aria-label={es ? "Imagen anterior" : "Previous image"}><span className={s.arrow} aria-hidden="true" /></button>
+      <p id={captionId}>{item.alt}</p>
+      <button type="button" onClick={() => move(1)} disabled={items.length < 2} aria-label={es ? "Imagen siguiente" : "Next image"}><span className={`${s.arrow} ${s.next}`} aria-hidden="true" /></button>
+    </footer>
+  </dialog>;
+}

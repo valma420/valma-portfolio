@@ -82,6 +82,13 @@ function collectAssetPaths(manifest: ProjectManifestInput) {
   if (manifest.layout === "brand-mosaic") {
     manifest.media.gallery.forEach((asset) => paths.add(asset.src));
   }
+  if (manifest.layout === "responsive-prototype") {
+    manifest.media.wireframes?.forEach(asset => paths.add(asset));
+    manifest.media.screens?.forEach(screen => {
+      if (screen.desktop) paths.add(screen.desktop);
+      if (screen.mobile) paths.add(screen.mobile);
+    });
+  }
   if (manifest.layout === "graphic-carousel") {
     manifest.media.pieces.forEach((asset) => {
       if (asset.src) paths.add(asset.src);

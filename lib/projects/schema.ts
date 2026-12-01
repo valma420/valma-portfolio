@@ -42,6 +42,8 @@ const uxManifestSchema = baseManifestSchema.extend({
   media: z.object({
     appName: z.string().min(1),
     appDomain: z.string().min(1),
+    screens: z.array(z.object({ desktop: projectAssetSchema.optional(), mobile: projectAssetSchema.optional() }).refine(screen => Boolean(screen.desktop || screen.mobile), { message: "debe definir desktop o mobile" })).optional(),
+    wireframes: z.array(projectAssetSchema).optional(),
   }),
 });
 

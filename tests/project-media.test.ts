@@ -1,0 +1,42 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { collectAssetPaths, readPortfolioProjects } from "../lib/projects/loader-core";
+import { projectMedia } from "../lib/projects/media";
+import { projectManifestSchema } from "../lib/projects/schema";
+
+const projects = readPortfolioProjects();
+
+test("a social gallery includes every linked post and story, without the animated feed duplicates", async () => {
+  const project = (await projects).find(project => project.slug === "vicio");
+  assert.ok(project?.category === "social-media");
+  const items = projectMedia({ project, slug: project.slug, category: project.category, position: 1 }, "en");
+  assert.equal(items.length, project.media.feed.length + project.media.stories.length);
+  assert.equal(new Set(items.map(item => item.id)).size, items.length);
+  assert.equal(items[0].alt, project.translations.en.feedAlts?.[0]);
+  assert.equal(items.at(-1)?.src, project.media.stories.at(-1));
+  assert.ok(items.every(item => item.src && item.alt));
+});
+
+test("only the selected social presentation enters the full-screen gallery", async () => {
+  const base = (await projects).find(project => project.slug === "vicio");
+  assert.ok(base?.category === "social-media");
+  const project = { ...base, presentation: "stories" as const };
+  const items = projectMedia({ project, slug: project.slug, category: project.category, position: 1 }, "es");
+  assert.deepEqual(items.map(item => item.src), project.media.stories);
+  assert.equal(items[0].alt, project.translations.es.storyAlts?.[0]);
+});
+
+test("UX screenshots are validated and included in the same gallery while existing projects remain valid", async () => {
+  const base = (await projects).find(project => project.category === "ux-ui");
+  assert.ok(base?.category === "ux-ui");
+  const media = { ...base.media, screens: [{ desktop: "/projects/example/desktop.jpg", mobile: "/projects/example/mobile.jpg" }], wireframes: ["/projects/example/wireframe.jpg"] };
+  const manifest = projectManifestSchema.parse({ ...base, media });
+  assert.ok(collectAssetPaths(manifest).includes(media.screens[0].mobile));
+  const items = projectMedia({ project: { ...base, media }, slug: base.slug, category: base.category, position: 1 }, "en");
+  assert.equal(items.length, 3);
+  assert.deepEqual(new Set(items.map(item => item.src)), new Set([media.screens[0].desktop, media.screens[0].mobile, ...media.wireframes]));
+});
+
+test("an empty project slot does not create fake gallery images", () => {
+  assert.deepEqual(projectMedia({ project: null, category: "social-media", position: 1 }, "en"), []);
+});

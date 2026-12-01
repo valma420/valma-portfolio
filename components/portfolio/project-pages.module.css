@@ -30,6 +30,7 @@
 .placeholder > i, .placeholder::after { position: absolute; width: 5px; height: 5px; background: currentColor; }
 .placeholder > i { top: -1px; left: -1px; }
 .placeholder::after { content: ""; bottom: -1px; right: -1px; }
+.mediaSlot { width: 100%; min-width: 0; }
 .categoryCard .categoryCover { aspect-ratio: 1; background: var(--sky); color: var(--brown); border: 0; }
 .categoryReveal:nth-child(even) .categoryCover { background: var(--wine); color: var(--cream); }
 .categoryCard:hover .coverFrame, .categoryCard:focus-visible .coverFrame { outline: 1px solid var(--cream); outline-offset: 5px; }
@@ -172,12 +173,16 @@
   .displayHeading { margin-bottom: 28px; }
   .displayHeading h2, .process h2 { font-size: 30px; }
   .socialDisplay { flex-direction: column; gap: 36px; align-items: center; }
-  .feedViewport { width: 100%; }
+  .feedViewport { width: 100%; aspect-ratio: auto; overflow: visible; }
+  .feedTrack { animation: none; transform: none; }
+  .feedSequence + .feedSequence, .pauseFeed { display: none; }
   .feedTrack, .feedSequence { gap: 6px; }
-  @keyframes feedScroll { to { transform: translateY(calc(-50% - 3px)); } }
   .feedPost { padding: 8px 3px; }
   .feedPost > span { font-size: 8px; }
-  .storyColumn { width: min(80%, 308px); }
+  .storyColumn { width: min(64%, 224px); }
+  .presentation[data-project-category="social-media"] .phoneRow { grid-template-columns: repeat(4, minmax(160px, 1fr)); }
+  .controls button { min-width: 44px; min-height: 44px; }
+  .controls .arrowIcon { width: 26px; height: 26px; }
   .phoneRow { grid-template-columns: repeat(4, minmax(180px, 1fr)); gap: 16px; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: none; }
   .phone { border-radius: 24px; }
   .phoneMedia > span, .uxPhoneRow .phoneMedia > span { font-size: 10px; }
