@@ -1,7 +1,7 @@
 .reveal { min-width: 0; }
 .reveal[data-reveal-pending="true"][data-reveal-visible="false"] { opacity: 0; }
 .reveal[data-reveal-visible="true"] { animation: reveal 560ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms) both; }
-.textMask { display: inline-block; overflow: clip; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+.textMask { display: inline-block; overflow: clip; vertical-align: bottom; padding: .12em; margin: -.12em; }
 .text { display: block; }
 .text[data-reveal-visible="true"] { animation-name: revealText; animation-duration: 650ms; }
 .reveal:focus-within { opacity: 1 !important; animation: none; }
