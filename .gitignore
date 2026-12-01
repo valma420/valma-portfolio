@@ -17,3 +17,5 @@
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+/.codex-attachments/
+/.codex-remote-attachments/
