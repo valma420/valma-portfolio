@@ -188,7 +188,7 @@ function validateUniqueOrder(projects: PortfolioProject[]) {
 
 const categoryOrder: ProjectCategory[] = ["social-media", "ux-ui", "branding", "graphic-systems"];
 
-export async function readPortfolioProjects({ includeDrafts = process.env.NODE_ENV !== "production" } = {}) {
+export async function readPortfolioProjects({ includeDrafts = false } = {}) {
   const slugs = await listProjectSlugs();
   const projects = await Promise.all(slugs.map(readProject));
   validateUniqueOrder(projects);

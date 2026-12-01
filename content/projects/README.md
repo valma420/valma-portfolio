@@ -22,12 +22,10 @@ igual al nombre de la carpeta y al campo `slug` de `project.json`.
 2. Completar `project.json`, `es.mdx` y `en.mdx`.
 3. Crear `public/projects/<slug>/` y colocar allí los recursos.
 4. Ejecutar `npm run projects:check`.
-5. Revisar el proyecto en local con `draft: true`.
-6. Cambiar a `draft: false`, validar y publicar.
+5. Cambiar a `draft: false` para revisar la ficha en local antes de publicar.
 
-Los borradores se cargan en desarrollo, pero se excluyen del build de
-producción. El proyecto destacado con menor `order` aparece primero en su
-categoría. Los demás se muestran automáticamente en el carril “More in…”.
+La validación incluye los borradores. El catálogo y la navegación entre fichas muestran los proyectos publicados de cada categoría en orden ascendente.
+La grilla conserva los espacios pendientes hasta completar seis tarjetas. Sólo las tarjetas de proyectos publicados abren una ficha.
 
 ## Campos compartidos de `project.json`
 
@@ -39,7 +37,7 @@ categoría. Los demás se muestran automáticamente en el carril “More in…�
 - `presentation`: variante de la maqueta de Figma, opcional (ver abajo).
 - `featured`: prioriza el proyecto dentro de su categoría.
 - `order`: orden ascendente, sin repetir dentro de la categoría.
-- `draft`: oculta el proyecto en producción.
+- `draft`: con `true`, la ficha queda fuera del catálogo y de las rutas del sitio.
 - `externalUrl`: Behance, prototipo o sitio publicado, opcional.
 - `rail`: tamaño y portada o tratamiento gráfico de la card.
 - `media`: recursos requeridos por el layout.
@@ -79,15 +77,6 @@ una variante gráfica existente (`variant`). Los textos localizados van en
 
 `presentation: "single"` muestra una pieza central (por defecto); `"system"`
 usa el conjunto de seis piezas con sus diferentes proporciones.
-
-## Maquetas para revisar las variantes
-
-Los espacios `por-sumar-*` son maquetas, no proyectos publicados de clientes.
-En Social Media: 02 = feed; 03 = historias; 04 = feed + historias + reels;
-05 = reels; 06 = feed + historias. En UX/UI, los espacios pares usan mobile y
-los impares monitor + mobile. En Gráfica, los pares muestran un sistema y los
-impares una pieza. Branding conserva el mosaico horizontal de aplicaciones.
-Cuando se incorpora un proyecto real, su `presentation` define la composición.
 
 ## Comprobaciones
 
