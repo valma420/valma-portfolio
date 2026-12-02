@@ -11,7 +11,7 @@
     "size": "wide",
     "cover": "/projects/cobra/cobra-p-07.webp"
   },
-  "presentation": "posts-reels",
+  "presentation": "posts-stories-reels",
   "media": {
     "feed": [
       "/projects/cobra/cobra-p-07.webp",
@@ -42,7 +42,33 @@
       "/projects/cobra/cobra-p-02.webp",
       "/projects/cobra/cobra-p-03.webp"
     ],
-    "stories": [],
+    "stories": [
+      "/projects/cobra/cobra-h-29.webp",
+      "/projects/cobra/cobra-h-24.webp",
+      "/projects/cobra/cobra-h-28.webp",
+      "/projects/cobra/cobra-h-26.webp",
+      "/projects/cobra/cobra-h-16.webp",
+      "/projects/cobra/cobra-h-22.webp",
+      "/projects/cobra/cobra-h-03.webp",
+      "/projects/cobra/cobra-h-12.mp4",
+      "/projects/cobra/cobra-h-32.webp",
+      "/projects/cobra/cobra-h-30.webp",
+      "/projects/cobra/cobra-h-31.webp",
+      "/projects/cobra/cobra-h-10.webp",
+      "/projects/cobra/cobra-h-25.webp",
+      "/projects/cobra/cobra-h-20.webp",
+      "/projects/cobra/cobra-h-23.webp",
+      "/projects/cobra/cobra-h-33.webp",
+      "/projects/cobra/cobra-h-14.mp4",
+      "/projects/cobra/cobra-h-13.mp4",
+      "/projects/cobra/cobra-h-02.webp",
+      "/projects/cobra/cobra-h-08.webp",
+      "/projects/cobra/cobra-h-17.webp",
+      "/projects/cobra/cobra-h-11.mp4",
+      "/projects/cobra/cobra-h-05.webp",
+      "/projects/cobra/cobra-h-19.webp",
+      "/projects/cobra/cobra-h-27.webp"
+    ],
     "reels": [
       "/projects/cobra/cobra-v-01.mp4",
       "/projects/cobra/cobra-v-02.mp4",
@@ -53,7 +79,11 @@
       "/projects/cobra/cobra-v-01.mp4": "/projects/cobra/cobra-v-01.poster.webp",
       "/projects/cobra/cobra-v-02.mp4": "/projects/cobra/cobra-v-02.poster.webp",
       "/projects/cobra/cobra-v-03.mp4": "/projects/cobra/cobra-v-03.poster.webp",
-      "/projects/cobra/cobra-v-04.mp4": "/projects/cobra/cobra-v-04.poster.webp"
+      "/projects/cobra/cobra-v-04.mp4": "/projects/cobra/cobra-v-04.poster.webp",
+      "/projects/cobra/cobra-h-12.mp4": "/projects/cobra/cobra-h-12.poster.webp",
+      "/projects/cobra/cobra-h-14.mp4": "/projects/cobra/cobra-h-14.poster.webp",
+      "/projects/cobra/cobra-h-13.mp4": "/projects/cobra/cobra-h-13.poster.webp",
+      "/projects/cobra/cobra-h-11.mp4": "/projects/cobra/cobra-h-11.poster.webp"
     }
   }
 }
