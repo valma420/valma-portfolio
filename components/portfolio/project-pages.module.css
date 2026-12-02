@@ -37,6 +37,7 @@
 .presentation { min-width: 0; container-type: inline-size; }
 .discipline { margin: 0 0 30px; text-align: right; font: 14px/1.5 var(--font-code), monospace; text-transform: uppercase; color: var(--sky); text-box-trim: trim-both; text-box-edge: cap alphabetic; }
 .projectIntro { display: grid; grid-template-columns: minmax(0, 616fr) minmax(0, 540fr); width: 94.444%; gap: 5.556%; padding-bottom: 36px; margin-bottom: 30px; }
+.summaryOnly { display: block; width: 100%; max-width: 72ch; }
 .projectPage:has(.presentation[data-project-category="social-media"]:not([data-presentation="posts-stories"])) > .backLink { margin-bottom: 0; }
 .presentation[data-project-category="social-media"]:not([data-presentation="posts-stories"]) .discipline { margin-bottom: 48px; }
 .presentation[data-project-category="social-media"]:not([data-presentation="posts-stories"]) .projectIntro { margin-bottom: 0; }

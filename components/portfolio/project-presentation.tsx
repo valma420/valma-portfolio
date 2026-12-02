@@ -125,16 +125,17 @@ function GraphicDisplay({ entry, language }: { entry: ProjectEntry; language: La
 export function ProjectPresentation({ entry, language, overlay = false }: { entry: ProjectEntry; language: Language; overlay?: boolean }) {
   const es = language === "es";
   const copy = entry.project?.translations[language];
+  const compact = entry.category === "social-media";
   return <ProjectMediaGallery items={projectMedia(entry, language)} language={language}><article className={`${s.presentation} ${overlay ? s.overlayPresentation : ""}`} data-project-category={entry.category} data-presentation={entryPresentation(entry)}>
     <p className={s.discipline}>{disciplineNames[entry.category][language]}{entry.project ? ` / ${projectPeriod(entry.project)}` : ""}</p>
-    <header className={s.projectIntro}><div className={s.projectDetails}>
+    <header className={`${s.projectIntro} ${compact && overlay ? s.summaryOnly : ""}`}><div className={s.projectDetails}>
       {!overlay && <h1><FittedText>{entryTitle(entry, language)}</FittedText></h1>}
-      <dl>{(copy?.details ?? [{ label: es ? "ROL" : "ROLE", value: es ? "Por completar" : "To complete" }, { label: es ? "ENTREGABLES" : "DELIVERABLES", value: es ? "Por completar" : "To complete" }]).map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{detail.value}</dd></div>)}</dl>
+      {!compact && <dl>{(copy?.details ?? [{ label: es ? "ROL" : "ROLE", value: es ? "Por completar" : "To complete" }, { label: es ? "ENTREGABLES" : "DELIVERABLES", value: es ? "Por completar" : "To complete" }]).map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{detail.value}</dd></div>)}</dl>}
     </div><div className={s.projectSummary}><p>{copy?.summary ?? (es ? "Espacio para presentar el proyecto, su contexto y el objetivo del trabajo." : "Space to introduce the project, its context, and its objective.")}</p></div></header>
     {entry.category === "social-media" && <SocialDisplay entry={entry} language={language} />}
     {entry.category === "branding" && <BrandDisplay language={language} />}
     {entry.category === "ux-ui" && <UxDisplay entry={entry} language={language} />}
     {entry.category === "graphic-systems" && <GraphicDisplay entry={entry} language={language} />}
-    <section className={s.process}><h2>{es ? "Detrás del proyecto" : "Behind the project"}</h2><div>{(es ? ["Punto de partida", "Decisiones de diseño", "Resultado"] : ["Starting point", "Design decisions", "Outcome"]).map(title => <div key={title}><h3>{title}</h3><p>{es ? "Texto del caso por completar." : "Case text to complete."}</p></div>)}</div></section>
+    {!compact && <section className={s.process}><h2>{es ? "Detrás del proyecto" : "Behind the project"}</h2><div>{(es ? ["Punto de partida", "Decisiones de diseño", "Resultado"] : ["Starting point", "Design decisions", "Outcome"]).map(title => <div key={title}><h3>{title}</h3><p>{es ? "Texto del caso por completar." : "Case text to complete."}</p></div>)}</div></section>}
   </article></ProjectMediaGallery>;
 }
