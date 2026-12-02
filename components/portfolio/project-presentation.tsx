@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { useReducedMotion } from "motion/react";
 import { disciplineNames, entryTitle, projectPeriod, type ProjectEntry } from "@/lib/projects/catalogue";
 import { entryPresentation } from "@/lib/projects/presentation";
@@ -14,41 +14,64 @@ export function ArrowIcon({ next = false }: { next?: boolean }) {
   return <span className={`${s.arrowIcon} ${next ? s.arrowNext : ""}`} aria-hidden="true" />;
 }
 
-export function MediaPlaceholder({ label, className = "", language = "en", video = false, mediaId, tabIndex }: { label: string; className?: string; language?: Language; video?: boolean; mediaId?: string; tabIndex?: number }) {
+export function MediaPlaceholder({ label, className = "", language = "en", video = false, mediaId, tabIndex, onAspectRatio, inlinePlayback }: { label: string; className?: string; language?: Language; video?: boolean; mediaId?: string; tabIndex?: number; onAspectRatio?: (ratio: number) => void; inlinePlayback?: boolean }) {
   const item = useProjectMedia(mediaId);
-  if (item) return <ProjectMedia item={item} className={`${s.mediaSlot} ${className}`} tabIndex={tabIndex} />;
+  if (item) return <ProjectMedia item={item} className={`${s.mediaSlot} ${className}`} tabIndex={tabIndex} onAspectRatio={onAspectRatio} inlinePlayback={inlinePlayback} />;
   const hint = video ? (language === "es" ? "Video por sumar" : "Video to add") : (language === "es" ? "Imagen por sumar" : "Image to add");
   return <div className={`${s.placeholder} ${className}`} data-placeholder="media"><span>{label}</span><small>{hint}</small><i aria-hidden="true" /></div>;
 }
 
-function Controls({ index, total, onMove, previous, next, spread = false }: { index?: number; total?: number; onMove: (direction: number) => void; previous: string; next: string; spread?: boolean }) {
+function Controls({ index, total, onMove, previous, next, spread = false, previousDisabled = false, nextDisabled = false }: { index?: number; total?: number; onMove: (direction: number) => void; previous: string; next: string; spread?: boolean; previousDisabled?: boolean; nextDisabled?: boolean }) {
   return <div className={`${s.controls} ${spread ? s.spreadControls : ""}`}>
-    <button type="button" onClick={() => onMove(-1)} aria-label={previous}><ArrowIcon /></button>
+    <button type="button" onClick={() => onMove(-1)} disabled={previousDisabled} aria-label={previous}><ArrowIcon /></button>
     {index !== undefined && total !== undefined && <span aria-live="polite">{index + 1} / {total}</span>}
-    <button type="button" onClick={() => onMove(1)} aria-label={next}><ArrowIcon next /></button>
+    <button type="button" onClick={() => onMove(1)} disabled={nextDisabled} aria-label={next}><ArrowIcon next /></button>
   </div>;
 }
 
 function PhoneFrame({ label, language, video = false, ux = false, mediaId }: { label: string; language: Language; video?: boolean; ux?: boolean; mediaId?: string }) {
-  return <div className={`${s.phone} ${ux ? s.uxPhone : ""}`}><div className={s.phoneNotch} /><MediaPlaceholder label={label} language={language} video={video} mediaId={mediaId} className={s.phoneMedia} /></div>;
+  const item = useProjectMedia(mediaId);
+  const [size, setSize] = useState<{ src?: string; ratio: number }>({ ratio: 9 / 16 });
+  const ratio = size.src === item?.src ? size.ratio : 9 / 16;
+  return <div className={`${s.phone} ${ux ? s.uxPhone : s.socialPhone}`} style={!ux ? { "--phone-screen-ratio": ratio } as CSSProperties : undefined}><div className={s.phoneNotch} aria-hidden="true" /><MediaPlaceholder label={label} language={language} video={video} mediaId={mediaId} className={s.phoneMedia} inlinePlayback={!ux} onAspectRatio={!ux ? value => setSize({ src: item?.src, ratio: value }) : undefined} /></div>;
 }
 
 function PhoneGallery({ labels, language, video = false, ux = false, mediaPrefix }: { labels: string[]; language: Language; video?: boolean; ux?: boolean; mediaPrefix?: string }) {
   const [index, setIndex] = useState(0);
   const es = language === "es";
-  const move = (by: number) => setIndex(value => (value + by + labels.length) % labels.length);
+  const visible = Math.min(4, labels.length);
+  const lastIndex = labels.length - visible;
+  const move = (by: number) => setIndex(value => Math.min(lastIndex, Math.max(0, value + by)));
   return <div className={s.phoneGallery}>
-    <div className={`${s.phoneRow} ${ux ? s.uxPhoneRow : ""}`} aria-live="polite">{Array.from({ length: Math.min(4, labels.length) }, (_, i) => <PhoneFrame key={i} label={labels[(index + i) % labels.length]} language={language} video={video} ux={ux} mediaId={mediaPrefix ? `${mediaPrefix}-${(index + i) % labels.length}` : undefined} />)}</div>
-    <Controls onMove={move} spread previous={es ? "Pantallas anteriores" : "Previous screens"} next={es ? "Pantallas siguientes" : "Next screens"} />
+    <div className={`${s.phoneRow} ${ux ? s.uxPhoneRow : ""}`} aria-live="polite">{Array.from({ length: visible }, (_, i) => <PhoneFrame key={mediaPrefix ? `${mediaPrefix}-${index + i}` : labels[index + i]} label={labels[index + i]} language={language} video={video} ux={ux} mediaId={mediaPrefix ? `${mediaPrefix}-${index + i}` : undefined} />)}</div>
+    {lastIndex > 0 && <Controls onMove={move} spread previous={es ? "Pantallas anteriores" : "Previous screens"} next={es ? "Pantallas siguientes" : "Next screens"} previousDisabled={index === 0} nextDisabled={index === lastIndex} />}
   </div>;
 }
 
 function Feed({ count, language }: { count: number; language: Language }) {
-  const [paused, setPaused] = useState(false);
+  const viewport = useRef<HTMLDivElement>(null);
+  const [firstRow, setFirstRow] = useState(0);
+  const reduce = useReducedMotion();
   const es = language === "es";
-  return <div className={s.feedViewport} data-paused={paused} tabIndex={0} role="region" aria-label={es ? "Vista previa de las publicaciones" : "Feed preview"}>
-    <div className={s.feedTrack}>{[0, 1].map(sequence => <div className={s.feedSequence} key={sequence} aria-hidden={sequence === 1}>{Array.from({ length: count }, (_, i) => <MediaPlaceholder label={`${es ? "Publicación" : "Post"} ${String(i + 1).padStart(2, "0")}`} className={s.feedPost} mediaId={`feed-${i}`} tabIndex={sequence === 1 ? -1 : undefined} language={language} key={i} />)}</div>)}</div>
-    <button type="button" className={s.pauseFeed} onClick={() => setPaused(value => !value)}>{paused ? (es ? "Reanudar publicaciones" : "Resume feed") : (es ? "Pausar publicaciones" : "Pause feed")}</button>
+  const lastRow = Math.max(0, Math.ceil(count / 3) - 3);
+  function rowHeight() {
+    const sequence = viewport.current?.firstElementChild;
+    const tile = sequence?.firstElementChild;
+    return sequence && tile ? tile.getBoundingClientRect().height + parseFloat(getComputedStyle(sequence).rowGap) : 1;
+  }
+  function move(by: number) {
+    const row = Math.min(lastRow, Math.max(0, firstRow + by));
+    viewport.current?.scrollTo({ top: row * rowHeight(), behavior: reduce ? "auto" : "smooth" });
+  }
+  return <div className={s.feed}>
+    <div ref={viewport} className={s.feedViewport} data-scrollable={count > 9} tabIndex={count > 9 ? 0 : undefined} role="region" aria-label={es ? "Vista previa de las publicaciones" : "Feed preview"} onScroll={() => setFirstRow(Math.min(lastRow, Math.max(0, Math.round((viewport.current?.scrollTop ?? 0) / rowHeight()))))}>
+      <div className={s.feedSequence}>{Array.from({ length: count }, (_, i) => <div className={s.feedTile} key={i}><MediaPlaceholder label={`${es ? "Publicación" : "Post"} ${String(i + 1).padStart(2, "0")}`} className={s.feedPost} mediaId={`feed-${i}`} language={language} /></div>)}</div>
+    </div>
+    {count > 9 && <div className={s.controls}>
+      <button type="button" onClick={() => move(-1)} disabled={firstRow === 0} aria-label={es ? "Fila anterior de publicaciones" : "Previous row of posts"}><ArrowIcon /></button>
+      <span aria-live="polite">{firstRow * 3 + 1}–{Math.min((firstRow + 3) * 3, count)} / {count}</span>
+      <button type="button" onClick={() => move(1)} disabled={firstRow === lastRow} aria-label={es ? "Fila siguiente de publicaciones" : "Next row of posts"}><ArrowIcon next /></button>
+    </div>}
   </div>;
 }
 

@@ -13,11 +13,15 @@ export function useProjectMedia(id?: string) {
   return useContext(GalleryContext)?.items.find(item => item.id === id);
 }
 
-export function ProjectMedia({ item, className = "", tabIndex }: { item: ProjectMediaItem; className?: string; tabIndex?: number }) {
+export function ProjectMedia({ item, className = "", tabIndex, onAspectRatio, inlinePlayback = false }: { item: ProjectMediaItem; className?: string; tabIndex?: number; onAspectRatio?: (ratio: number) => void; inlinePlayback?: boolean }) {
   const gallery = useContext(GalleryContext);
   const es = gallery?.language === "es";
+  if (item.video && inlinePlayback) return <div className={`${s.thumbnail} ${s.inlineVideo} ${className}`}>
+    <video key={item.src} src={item.src} poster={item.poster} controls playsInline preload="metadata" aria-label={item.alt} onLoadedMetadata={event => { const video = event.currentTarget; if (video.videoWidth && video.videoHeight) onAspectRatio?.(video.videoWidth / video.videoHeight); }} />
+    <button type="button" className={s.videoExpand} onClick={() => gallery?.open(item.id)} aria-label={`${es ? "Ampliar" : "Enlarge"}: ${item.alt}`}><span aria-hidden="true">↗</span></button>
+  </div>;
   return <button type="button" tabIndex={tabIndex} className={`${s.thumbnail} ${className}`} onClick={() => gallery?.open(item.id)} aria-label={`${es ? "Ampliar" : "Enlarge"}: ${item.alt}`}>
-    {item.video ? <video src={item.src} poster={item.poster} preload="none" muted playsInline aria-label={item.alt} /> : <Image src={item.src} alt={item.alt} fill sizes="(max-width: 600px) 100vw, 800px" style={{ objectFit: item.fit ?? "contain" }} />}
+    {item.video && !item.poster ? <video src={item.src} preload="metadata" muted playsInline aria-label={item.alt} onLoadedMetadata={event => { const video = event.currentTarget; if (video.videoWidth && video.videoHeight) onAspectRatio?.(video.videoWidth / video.videoHeight); }} /> : <Image src={item.video ? item.poster! : item.src} alt={item.alt} fill sizes="(max-width: 600px) 100vw, 800px" style={{ objectFit: item.fit ?? "contain" }} onLoad={event => { const image = event.currentTarget; if (image.naturalWidth && image.naturalHeight) onAspectRatio?.(image.naturalWidth / image.naturalHeight); }} />}
     <span className={s.expand} aria-hidden="true">{item.video ? (es ? "VER VIDEO" : "PLAY VIDEO") : (es ? "AMPLIAR" : "ENLARGE")}</span>
     {item.slides && <span className={s.carouselBadge}> {es ? "CARRUSEL" : "CAROUSEL"} · {item.slides.length}</span>}
   </button>;
