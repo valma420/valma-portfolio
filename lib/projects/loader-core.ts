@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
+import { socialPostSlides } from "./media";
 import { type Language, type LocalizedProjectCopy, type PortfolioProject, type ProjectCategory } from "./types";
 import { localizedProjectCopySchema, projectManifestSchema, type ProjectManifestInput } from "./schema";
 
@@ -75,7 +76,7 @@ function collectAssetPaths(manifest: ProjectManifestInput) {
   if (manifest.rail.cover) paths.add(manifest.rail.cover);
 
   if (manifest.layout === "feed-and-stories") {
-    manifest.media.feed.forEach((asset) => paths.add(asset));
+    manifest.media.feed.forEach(post => socialPostSlides(post).forEach(asset => paths.add(asset)));
     manifest.media.stories.forEach((asset) => paths.add(asset));
     manifest.media.reels?.forEach((asset) => paths.add(asset));
   }
@@ -129,6 +130,12 @@ function validateLocalizedMedia(manifest: ProjectManifestInput, copy: LocalizedP
     }
     if ((copy.feedAlts?.length ?? 0) !== manifest.media.feed.length) {
       throw new Error(`${label}: feedAlts debe tener ${manifest.media.feed.length} elementos`);
+    }
+    for (const [index, alts] of Object.entries(copy.feedSlideAlts ?? {})) {
+      const post = manifest.media.feed[Number(index)];
+      if (!post || alts.length !== socialPostSlides(post).length) {
+        throw new Error(`${label}: feedSlideAlts[${index}] debe corresponder a todas las slides de ese posteo`);
+      }
     }
     if ((copy.storyAlts?.length ?? 0) !== manifest.media.stories.length) {
       throw new Error(`${label}: storyAlts debe tener ${manifest.media.stories.length} elementos`);

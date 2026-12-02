@@ -56,6 +56,13 @@ La validación exige los recursos correspondientes a la variante elegida.
 Las piezas con archivos vinculados se muestran y pueden abrirse en el visor con
 flechas; los espacios sin archivos conservan sus placeholders.
 
+Un carrusel ocupa una sola entrada de `media.feed`: `{ "slides": ["/projects/marca/post-01-01.jpg", "/projects/marca/post-01-02.jpg"] }`.
+La primera slide es la portada del posteo. Las flechas y el gesto lateral del
+visor recorren sus slides en ese orden antes de pasar a la siguiente pieza.
+`feedAlts` sigue teniendo un texto por posteo; opcionalmente, `feedSlideAlts`
+permite textos por slide usando el índice del posteo como clave, por ejemplo
+`"0": ["Descripción de slide 1", "Descripción de slide 2"]` en cada idioma.
+
 ### `responsive-prototype`
 
 Categoría `ux-ui`. Define el nombre y dominio del producto. Cada idioma debe

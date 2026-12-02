@@ -1,6 +1,6 @@
 import type { ProjectEntry } from "./catalogue";
 import { entryPresentation } from "./presentation";
-import type { Language } from "./types";
+import type { Language, SocialPostMedia } from "./types";
 
 export type ProjectMediaItem = {
   id: string;
@@ -8,7 +8,24 @@ export type ProjectMediaItem = {
   alt: string;
   video?: boolean;
   fit?: "cover" | "contain";
+  slides?: Array<{ src: string; alt: string; video?: boolean }>;
 };
+
+export type GallerySlide = ProjectMediaItem & { sourceId: string; pieceIndex: number; pieceCount: number; slideIndex: number; slideCount: number };
+
+export function socialPostSlides(post: SocialPostMedia): string[] {
+  return typeof post === "string" ? [post] : post.slides;
+}
+
+export function isVideoMedia(src: string) {
+  return /\.(mp4|webm|mov)(?:$|[?#])/i.test(src);
+}
+
+export function gallerySlides(items: ProjectMediaItem[]): GallerySlide[] {
+  return items.flatMap((item, pieceIndex) => (item.slides ?? [{ src: item.src, alt: item.alt }]).map((slide, slideIndex, slides) => ({
+    ...item, ...slide, video: slide.video ?? isVideoMedia(slide.src), id: `${item.id}:slide-${slideIndex}`, sourceId: item.id, pieceIndex, pieceCount: items.length, slideIndex, slideCount: slides.length,
+  })));
+}
 
 export function projectMedia(entry: ProjectEntry, language: Language): ProjectMediaItem[] {
   const project = entry.project;
@@ -19,8 +36,12 @@ export function projectMedia(entry: ProjectEntry, language: Language): ProjectMe
   switch (project.category) {
     case "social-media":
       return [
-        ...(mode.startsWith("posts") ? project.media.feed.map((src, index) => ({ id: `feed-${index}`, src, alt: copy.feedAlts?.[index] ?? `${project.client} / ${es ? "Publicación" : "Post"} ${index + 1}` })) : []),
-        ...(mode.includes("stories") ? project.media.stories.map((src, index) => ({ id: `story-${index}`, src, alt: copy.storyAlts?.[index] ?? `${project.client} / ${es ? "Historia" : "Story"} ${index + 1}` })) : []),
+        ...(mode.startsWith("posts") ? project.media.feed.map((post, index) => {
+          const sources = socialPostSlides(post);
+          const alt = copy.feedAlts?.[index] ?? `${project.client} / ${es ? "Publicación" : "Post"} ${index + 1}`;
+          return { id: `feed-${index}`, src: sources[0], alt, video: isVideoMedia(sources[0]), ...(sources.length > 1 ? { slides: sources.map((src, slide) => ({ src, video: isVideoMedia(src), alt: copy.feedSlideAlts?.[index]?.[slide] ?? `${alt} / Slide ${slide + 1} / ${sources.length}` })) } : {}) };
+        }) : []),
+        ...(mode.includes("stories") ? project.media.stories.map((src, index) => ({ id: `story-${index}`, src, video: isVideoMedia(src), alt: copy.storyAlts?.[index] ?? `${project.client} / ${es ? "Historia" : "Story"} ${index + 1}` })) : []),
         ...(mode.includes("reels") ? (project.media.reels ?? []).map((src, index) => ({ id: `reel-${index}`, src, alt: copy.reelAlts?.[index] ?? `${project.client} / Reel ${index + 1}`, video: true })) : []),
       ];
     case "branding":

@@ -29,7 +29,7 @@ const socialManifestSchema = baseManifestSchema.extend({
   layout: z.literal("feed-and-stories"),
   presentation: z.enum(["posts-stories", "posts-stories-reels", "stories", "posts", "reels"]).optional(),
   media: z.object({
-    feed: z.array(projectAssetSchema).default([]),
+    feed: z.array(z.union([projectAssetSchema, z.object({ slides: z.array(projectAssetSchema).min(2) })])).default([]),
     stories: z.array(projectAssetSchema).default([]),
     reels: z.array(projectAssetSchema).optional(),
   }),
@@ -115,6 +115,7 @@ export const localizedProjectCopySchema = z.object({
   details: z.array(detailSchema).default([]),
   coverAlt: z.string().min(1).optional(),
   feedAlts: z.array(z.string().min(1)).optional(),
+  feedSlideAlts: z.record(z.string().regex(/^\d+$/), z.array(z.string().min(1))).optional(),
   storyAlts: z.array(z.string().min(1)).optional(),
   reelAlts: z.array(z.string().min(1)).optional(),
   galleryAlts: z.array(z.string().min(1)).optional(),

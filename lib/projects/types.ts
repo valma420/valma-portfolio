@@ -34,6 +34,7 @@ export type LocalizedProjectCopy = {
   details: ProjectDetail[];
   coverAlt?: string;
   feedAlts?: string[];
+  feedSlideAlts?: Record<string, string[]>;
   storyAlts?: string[];
   reelAlts?: string[];
   galleryAlts?: string[];
@@ -59,12 +60,14 @@ type ProjectBase = {
   translations: Record<Language, LocalizedProjectCopy>;
 };
 
+export type SocialPostMedia = string | { slides: string[] };
+
 export type SocialMediaProject = ProjectBase & {
   category: "social-media";
   layout: "feed-and-stories";
   presentation?: SocialPresentation;
   media: {
-    feed: string[];
+    feed: SocialPostMedia[];
     stories: string[];
     reels?: string[];
   };

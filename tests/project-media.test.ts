@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { collectAssetPaths, readPortfolioProjects } from "../lib/projects/loader-core";
-import { projectMedia } from "../lib/projects/media";
+import { gallerySlides, projectMedia, socialPostSlides } from "../lib/projects/media";
 import { projectManifestSchema } from "../lib/projects/schema";
 
 const projects = readPortfolioProjects();
@@ -39,4 +39,34 @@ test("UX screenshots are validated and included in the same gallery while existi
 
 test("an empty project slot does not create fake gallery images", () => {
   assert.deepEqual(projectMedia({ project: null, category: "social-media", position: 1 }, "en"), []);
+});
+
+test("a carousel occupies one feed tile and opens all its slides in order before the next post", async () => {
+  const base = (await projects).find(project => project.slug === "vicio");
+  assert.ok(base?.category === "social-media");
+  const sources = base.media.feed.slice(0, 3).flatMap(socialPostSlides);
+  const project = { ...base, media: { ...base.media, feed: [{ slides: sources }, base.media.feed[3]] } };
+  const manifest = projectManifestSchema.parse(project);
+  assert.ok(sources.every(src => collectAssetPaths(manifest).includes(src)));
+  const items = projectMedia({ project, slug: project.slug, category: project.category, position: 1 }, "en");
+  assert.equal(items.length, 2 + base.media.stories.length);
+  assert.deepEqual(items[0].slides?.map(slide => slide.src), sources);
+  const slides = gallerySlides(items);
+  assert.deepEqual(slides.slice(0, 3).map(slide => slide.src), sources);
+  assert.deepEqual(slides.slice(0, 3).map(slide => slide.sourceId), ["feed-0", "feed-0", "feed-0"]);
+  assert.equal(slides[2].slideCount, 3);
+  assert.equal(slides[2].pieceIndex, 0);
+  assert.equal(slides[3].sourceId, "feed-1");
+  assert.equal(slides.findIndex(slide => slide.sourceId === "feed-0"), 0);
+  assert.equal(projectManifestSchema.safeParse({ ...project, media: { ...project.media, feed: [{ slides: [] }] } }).success, false);
+});
+
+test("a mixed carousel plays video slides without treating the other slides as videos", () => {
+  const slides = gallerySlides([{ id: "feed-0", src: "/projects/test/cover.jpg", alt: "Post", slides: [
+    { src: "/projects/test/cover.jpg", alt: "Cover" },
+    { src: "/projects/test/video.mp4", alt: "Animation" },
+    { src: "/projects/test/end.jpg", alt: "Final slide" },
+  ] }]);
+  assert.deepEqual(slides.map(slide => slide.video), [false, true, false]);
+  assert.ok(slides.every(slide => slide.sourceId === "feed-0"));
 });

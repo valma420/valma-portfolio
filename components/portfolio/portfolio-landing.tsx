@@ -264,11 +264,11 @@ function StoryPhone({ project }: { project: SocialMediaProject }) {
 function SocialFeed({ project, onOpen }: { project: SocialMediaProject; onOpen: (images: string[], index: number, label: string) => void }) {
   const { language } = useLanguage();
   const isSpanish = language === "es";
-  const feed = project.media.feed;
+  const feed = project.media.feed.map(post => typeof post === "string" ? post : post.slides[0]);
   const copy = project.translations[language];
   const openPost = (index: number) => {
-    if (index <= 2 && feed.length >= 3) onOpen(feed.slice(0, 3), index, `${project.client} — ${copy.title}`);
-    else onOpen([feed[index]], 0, `${project.client} — ${isSpanish ? "PIEZA" : "PIECE"} ${String(index + 1).padStart(2, "0")}`);
+    const post = project.media.feed[index];
+    onOpen(typeof post === "string" ? [post] : post.slides, 0, `${project.client} — ${isSpanish ? "PIEZA" : "PIECE"} ${String(index + 1).padStart(2, "0")}`);
   };
 
   return (
