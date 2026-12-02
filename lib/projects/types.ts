@@ -5,7 +5,7 @@ export type ProjectCategory = "social-media" | "ux-ui" | "branding" | "graphic-s
 export type ProjectLayout = "feed-and-stories" | "responsive-prototype" | "brand-mosaic" | "graphic-carousel";
 export type RailSize = "narrow" | "medium" | "wide";
 export type RailArtwork = "wine" | "sky" | "cream";
-export type SocialPresentation = "posts-stories" | "posts-stories-reels" | "posts-reels" | "stories" | "posts" | "reels";
+export type SocialPresentation = "posts-stories" | "posts-stories-reels" | "posts-reels" | "stories-reels" | "stories" | "posts" | "reels";
 export type UxPresentation = "mobile" | "responsive";
 export type GraphicPresentation = "single" | "system";
 
@@ -71,6 +71,7 @@ export type SocialMediaProject = ProjectBase & {
     feed: SocialPostMedia[];
     stories: string[];
     reels?: string[];
+    reelGroups?: string[][];
     videoPosters?: Record<string, string>;
   };
 };

@@ -36,14 +36,23 @@ function PhoneFrame({ label, language, video = false, ux = false, mediaId }: { l
   return <div className={`${s.phone} ${ux ? s.uxPhone : s.socialPhone}`} style={!ux ? { "--phone-screen-ratio": ratio } as CSSProperties : undefined}><div className={s.phoneNotch} aria-hidden="true" /><MediaPlaceholder label={label} language={language} video={video} mediaId={mediaId} className={s.phoneMedia} inlinePlayback={!ux} onAspectRatio={!ux ? value => setSize({ src: item?.src, ratio: value }) : undefined} /></div>;
 }
 
-function PhoneGallery({ labels, language, video = false, ux = false, mediaPrefix }: { labels: string[]; language: Language; video?: boolean; ux?: boolean; mediaPrefix?: string }) {
+function PhoneGallery({ labels, language, video = false, ux = false, mediaPrefix, groups }: { labels: string[]; language: Language; video?: boolean; ux?: boolean; mediaPrefix?: string; groups?: number[][] }) {
   const [index, setIndex] = useState(0);
   const es = language === "es";
-  const visible = Math.min(4, labels.length);
-  const lastIndex = labels.length - visible;
+  const columns = groups ?? labels.map((_, i) => [i]);
+  const visible = Math.min(4, columns.length);
+  const lastIndex = columns.length - visible;
+  const shown = columns.slice(index, index + visible);
+  const stacked = columns.some(group => group.length > 1);
+  const rowStyle = stacked ? {
+    "--reel-columns": shown.map(group => group.length > 1 ? "minmax(0, 1.65fr)" : "minmax(0, 1fr)").join(" "),
+    "--reel-mobile-columns": shown.map(group => group.length > 1 ? "minmax(264px, 1.65fr)" : "minmax(160px, 1fr)").join(" "),
+  } as CSSProperties : undefined;
   const move = (by: number) => setIndex(value => Math.min(lastIndex, Math.max(0, value + by)));
   return <div className={s.phoneGallery}>
-    <div className={`${s.phoneRow} ${ux ? s.uxPhoneRow : ""}`} aria-live="polite">{Array.from({ length: visible }, (_, i) => <PhoneFrame key={mediaPrefix ? `${mediaPrefix}-${index + i}` : labels[index + i]} label={labels[index + i]} language={language} video={video} ux={ux} mediaId={mediaPrefix ? `${mediaPrefix}-${index + i}` : undefined} />)}</div>
+    <div className={`${s.phoneRow} ${ux ? s.uxPhoneRow : ""} ${stacked ? s.mixedReelRow : ""}`} style={rowStyle} aria-live="polite">{shown.map(group => group.length > 1
+      ? <div key={group.join("-")} className={s.reelStack} data-reel-stack>{group.map(i => <MediaPlaceholder key={i} label={labels[i]} language={language} video mediaId={`${mediaPrefix}-${i}`} inlinePlayback className={s.stackedReel} />)}</div>
+      : <PhoneFrame key={mediaPrefix ? `${mediaPrefix}-${group[0]}` : labels[group[0]]} label={labels[group[0]]} language={language} video={video} ux={ux} mediaId={mediaPrefix ? `${mediaPrefix}-${group[0]}` : undefined} />)}</div>
     {lastIndex > 0 && <Controls onMove={move} spread previous={es ? "Pantallas anteriores" : "Previous screens"} next={es ? "Pantallas siguientes" : "Next screens"} previousDisabled={index === 0} nextDisabled={index === lastIndex} />}
   </div>;
 }
@@ -92,9 +101,9 @@ function SocialDisplay({ entry, language }: { entry: ProjectEntry; language: Lan
       {posts ? <div className={s.socialDisplay} data-paired={stories}>
         <Feed count={project?.media.feed.length || 12} language={language} />
         {stories && <div className={s.storyColumn}><PhoneFrame label={`${es ? "Historia" : "Story"} ${story + 1}`} language={language} mediaId={`story-${story}`} /><Controls index={story} total={storyCount} onMove={move} previous={es ? "Historia anterior" : "Previous story"} next={es ? "Historia siguiente" : "Next story"} /></div>}
-      </div> : <PhoneGallery labels={Array.from({ length: stories ? storyCount : project?.media.reels?.length || 4 }, (_, i) => stories ? `${es ? "Historia" : "Story"} ${i + 1}` : `${es ? "VIDEO" : "REEL"} ${i + 1}`)} language={language} video={reels} mediaPrefix={stories ? "story" : "reel"} />}
+      </div> : <PhoneGallery labels={Array.from({ length: stories ? storyCount : project?.media.reels?.length || 4 }, (_, i) => stories ? `${es ? "Historia" : "Story"} ${i + 1}` : `${es ? "VIDEO" : "REEL"} ${i + 1}`)} language={language} video={!stories && reels} mediaPrefix={stories ? "story" : "reel"} groups={!stories ? project?.media.reelGroups?.map(group => group.map(src => project.media.reels!.indexOf(src))) : undefined} />}
     </section>
-    {posts && reels && <section className={s.displaySection} aria-label={es ? "Videos cortos" : "Reels"}><div className={s.displayHeading}><h2>{es ? "Videos cortos" : "Reels"}</h2></div><PhoneGallery labels={Array.from({ length: project?.media.reels?.length || 4 }, (_, i) => `${es ? "VIDEO" : "REEL"} ${i + 1}`)} language={language} video mediaPrefix="reel" /></section>}
+    {(posts || stories) && reels && <section className={s.displaySection} aria-label={es ? "Videos cortos" : "Reels"}><div className={s.displayHeading}><h2>{es ? "Videos cortos" : "Reels"}</h2></div><PhoneGallery labels={Array.from({ length: project?.media.reels?.length || 4 }, (_, i) => `${es ? "VIDEO" : "REEL"} ${i + 1}`)} language={language} video mediaPrefix="reel" groups={project?.media.reelGroups?.map(group => group.map(src => project.media.reels!.indexOf(src)))} /></section>}
   </div>;
 }
 

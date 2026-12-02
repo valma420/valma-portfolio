@@ -28,13 +28,18 @@ const baseManifestSchema = z.object({
 const socialManifestSchema = baseManifestSchema.extend({
   category: z.literal("social-media"),
   layout: z.literal("feed-and-stories"),
-  presentation: z.enum(["posts-stories", "posts-stories-reels", "posts-reels", "stories", "posts", "reels"]).optional(),
+  presentation: z.enum(["posts-stories", "posts-stories-reels", "posts-reels", "stories-reels", "stories", "posts", "reels"]).optional(),
   media: z.object({
     feed: z.array(z.union([projectAssetSchema, z.object({ slides: z.array(projectAssetSchema).min(2) })])).default([]),
     stories: z.array(projectAssetSchema).default([]),
     reels: z.array(projectAssetSchema).optional(),
+    reelGroups: z.array(z.array(projectAssetSchema).min(1).max(2)).min(1).optional(),
     videoPosters: z.record(projectAssetSchema, projectAssetSchema).optional(),
-  }),
+  }).refine(({ reels, reelGroups }) => {
+    if (!reelGroups) return true;
+    const grouped = reelGroups.flat();
+    return grouped.length === reels?.length && new Set(grouped).size === grouped.length && grouped.every(src => reels.includes(src));
+  }, { message: "reelGroups debe incluir cada video exactamente una vez" }),
 });
 
 const uxManifestSchema = baseManifestSchema.extend({

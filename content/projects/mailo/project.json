@@ -9,21 +9,11 @@
   "draft": false,
   "rail": {
     "size": "wide",
-    "cover": "/projects/mailo/mailo-p-02.webp"
+    "cover": "/projects/mailo/mailo-v-02.poster.webp"
   },
-  "presentation": "posts-stories-reels",
+  "presentation": "stories-reels",
   "media": {
-    "feed": [
-      {
-        "slides": [
-          "/projects/mailo/mailo-p-02.webp",
-          "/projects/mailo/mailo-p-03.webp",
-          "/projects/mailo/mailo-p-04.webp"
-        ]
-      },
-      "/projects/mailo/mailo-p-06.webp",
-      "/projects/mailo/mailo-p-05.webp"
-    ],
+    "feed": [],
     "stories": [
       "/projects/mailo/mailo-h-01.webp",
       "/projects/mailo/mailo-h-02.webp",
@@ -63,6 +53,7 @@
       "/projects/mailo/mailo-v-01.mp4",
       "/projects/mailo/mailo-v-02.mp4",
       "/projects/mailo/mailo-v-03.mp4",
+      "/projects/mailo/mailo-v-08.mp4",
       "/projects/mailo/mailo-v-04.mp4",
       "/projects/mailo/mailo-v-05.mp4",
       "/projects/mailo/mailo-v-07.mp4"
@@ -74,7 +65,32 @@
       "/projects/mailo/mailo-v-03.mp4": "/projects/mailo/mailo-v-03.poster.webp",
       "/projects/mailo/mailo-v-04.mp4": "/projects/mailo/mailo-v-04.poster.webp",
       "/projects/mailo/mailo-v-05.mp4": "/projects/mailo/mailo-v-05.poster.webp",
-      "/projects/mailo/mailo-v-07.mp4": "/projects/mailo/mailo-v-07.poster.webp"
-    }
+      "/projects/mailo/mailo-v-07.mp4": "/projects/mailo/mailo-v-07.poster.webp",
+      "/projects/mailo/mailo-v-08.mp4": "/projects/mailo/mailo-v-08.poster.webp"
+    },
+    "reelGroups": [
+      [
+        "/projects/mailo/mailo-v-06.mp4"
+      ],
+      [
+        "/projects/mailo/mailo-v-01.mp4"
+      ],
+      [
+        "/projects/mailo/mailo-v-02.mp4"
+      ],
+      [
+        "/projects/mailo/mailo-v-03.mp4",
+        "/projects/mailo/mailo-v-08.mp4"
+      ],
+      [
+        "/projects/mailo/mailo-v-04.mp4"
+      ],
+      [
+        "/projects/mailo/mailo-v-05.mp4"
+      ],
+      [
+        "/projects/mailo/mailo-v-07.mp4"
+      ]
+    ]
   }
 }

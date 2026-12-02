@@ -85,3 +85,22 @@ test("posts and reels can be published without stories, with every reel and its 
   assert.equal(items.at(-1)?.poster, videoPosters[reels.at(-1)!]);
   assert.ok(Object.values(videoPosters).every(src => collectAssetPaths(manifest).includes(src)));
 });
+
+test("MAILO publishes stories and every video without posts, while grouped videos remain separate gallery items", async () => {
+  const project = (await projects).find(project => project.slug === "mailo");
+  assert.ok(project?.category === "social-media");
+  assert.equal(project.presentation, "stories-reels");
+  assert.equal(project.media.feed.length, 0);
+  const groups = project.media.reelGroups!;
+  const reels = project.media.reels!;
+  assert.deepEqual(groups.flat(), reels);
+  assert.equal(groups.filter(group => group.length === 2).length, 1);
+  assert.ok(groups.some(group => group.includes("/projects/mailo/mailo-v-08.mp4")));
+  const items = projectMedia({ project, slug: project.slug, category: project.category, position: 1 }, "en");
+  assert.ok(items.every(item => !item.id.startsWith("feed-")));
+  assert.equal(items.length, project.media.stories.length + reels.length);
+  assert.deepEqual(gallerySlides(items).filter(item => item.video).map(item => item.src), reels);
+  for (const reelGroups of [[...groups, groups[0]], groups.slice(1), [["/projects/other/video.mp4"], ...groups.slice(1)]]) {
+    assert.equal(projectManifestSchema.safeParse({ ...project, media: { ...project.media, reelGroups } }).success, false);
+  }
+});
