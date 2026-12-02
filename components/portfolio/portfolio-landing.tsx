@@ -13,6 +13,7 @@ import type {
   SocialMediaProject,
   UxUiProject,
 } from "@/lib/projects/types";
+import { projectPeriod } from "@/lib/projects/catalogue";
 import styles from "../../app/page.module.css";
 
 const categories = [
@@ -187,7 +188,7 @@ function MoreRail({ category, projects, dark = false, onSelect }: { category: st
                 {project.rail.cover ? <Image src={project.rail.cover} fill sizes="(max-width: 700px) 80vw, 520px" alt={copy.coverAlt ?? ""} /> : <strong>{itemTitle}</strong>}
               </span>
               <h3>{itemTitle}</h3>
-              <p>{category} / {project.year}</p>
+              <p>{category} / {projectPeriod(project)}</p>
             </button>
           );
         })}
@@ -296,7 +297,7 @@ function SocialMediaSection({ project, projects, onSelect }: { project: SocialMe
       <ProjectHeader first={isSpanish ? "REDES" : "SOCIAL"} second={isSpanish ? "SOCIALES" : "MEDIA"} id="social-title" contents={isSpanish ? "PUBLICACIONES · HISTORIAS · CARRUSELES · REELS" : "FEEDS · STORIES · CAROUSELS · REELS"} />
       <div className={styles.socialProject} id="social-title-project" data-project={project.slug}>
         <div className={styles.caseCopy}>
-          <span className={styles.projectNumber}>{project.client} / {project.year}</span>
+          <span className={styles.projectNumber}>{project.client} / {projectPeriod(project)}</span>
           <h3><ProjectHeadline lines={copy.headline} /></h3>
           <p>{copy.summary}</p>
           <ProjectDetails details={copy.details} />
@@ -368,7 +369,7 @@ function UxUiSection({ project, projects, onSelect }: { project: UxUiProject; pr
       <ProjectHeader first="UX / UI" second={isSpanish ? "DISEÑO" : "DESIGN"} id="ux-title" contents={isSpanish ? "APPS MÓVILES · WEBS RESPONSIVAS · FLUJOS DE PRODUCTO" : "MOBILE APPS · RESPONSIVE WEBS · PRODUCT FLOWS"} />
       <article className={styles.uxProject} id="ux-title-project" data-project={project.slug}>
         <div className={styles.uxIntro}>
-          <div><span>{project.client} / {project.year}</span><h3><ProjectHeadline lines={copy.headline} /></h3></div>
+          <div><span>{project.client} / {projectPeriod(project)}</span><h3><ProjectHeadline lines={copy.headline} /></h3></div>
           <div><p>{copy.summary}</p><ProjectDetails details={copy.details} /></div>
         </div>
         <ProductPrototype project={project} />
@@ -391,7 +392,7 @@ function BrandingSection({ project, projects, onSelect }: { project: BrandingPro
       <ProjectHeader first={isSpanish ? "IDENTIDAD" : "BRAND"} second={isSpanish ? "DE MARCA" : "IDENTITY"} id="brand-title" contents={isSpanish ? "IDENTIDADES · MANUALES · APLICACIONES · PACKAGING" : "IDENTITIES · GUIDELINES · APPLICATIONS · PACKAGING"} />
       <article className={styles.brandProject} id="brand-title-project" data-project={project.slug}>
         <div className={styles.brandCopy}>
-          <span>{project.client} / {project.year}</span>
+          <span>{project.client} / {projectPeriod(project)}</span>
           <h3><ProjectHeadline lines={copy.headline} /></h3>
           <p>{copy.summary}</p>
           <ProjectDetails details={copy.details} />
@@ -441,7 +442,7 @@ function GraphicSystemsSection({ project, projects, onSelect }: { project: Graph
       <ProjectHeader first={isSpanish ? "SISTEMAS" : "GRAPHIC"} second={isSpanish ? "GRÁFICOS" : "SYSTEMS"} id="graphic-title" contents={isSpanish ? "AFICHES · EDITORIAL · SISTEMAS VISUALES" : "POSTERS · EDITORIAL · VISUAL SYSTEMS"} />
       <article className={styles.graphicProject} id="graphic-title-project" data-project={project.slug}>
         <div className={styles.graphicCopy}>
-          <span>{project.client} / {project.year}</span>
+          <span>{project.client} / {projectPeriod(project)}</span>
           <h3><ProjectHeadline lines={copy.headline} /></h3>
           <p>{copy.summary}</p>
           <ProjectDetails details={copy.details} />

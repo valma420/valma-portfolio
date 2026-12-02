@@ -1,0 +1,123 @@
+{
+  "slug": "the-slow-kale",
+  "client": "The Slow Kale",
+  "year": 2025,
+  "category": "social-media",
+  "layout": "feed-and-stories",
+  "featured": false,
+  "order": 7,
+  "draft": false,
+  "rail": {
+    "size": "wide",
+    "cover": "/projects/the-slow-kale/tsk-p-24.webp"
+  },
+  "presentation": "posts-stories-reels",
+  "media": {
+    "feed": [
+      {
+        "slides": [
+          "/projects/the-slow-kale/tsk-p-24.webp",
+          "/projects/the-slow-kale/tsk-p-25.webp",
+          "/projects/the-slow-kale/tsk-p-26.webp",
+          "/projects/the-slow-kale/tsk-p-27.webp",
+          "/projects/the-slow-kale/tsk-p-28.webp",
+          "/projects/the-slow-kale/tsk-p-29.webp",
+          "/projects/the-slow-kale/tsk-p-30.webp",
+          "/projects/the-slow-kale/tsk-p-31.webp",
+          "/projects/the-slow-kale/tsk-p-32.webp"
+        ]
+      },
+      {
+        "slides": [
+          "/projects/the-slow-kale/tsk-p-36.webp",
+          "/projects/the-slow-kale/tsk-p-37.webp",
+          "/projects/the-slow-kale/tsk-p-38.webp"
+        ]
+      },
+      {
+        "slides": [
+          "/projects/the-slow-kale/tsk-p-33.webp",
+          "/projects/the-slow-kale/tsk-p-34.webp",
+          "/projects/the-slow-kale/tsk-p-35.webp"
+        ]
+      },
+      {
+        "slides": [
+          "/projects/the-slow-kale/tsk-p-19.webp",
+          "/projects/the-slow-kale/tsk-p-20.webp",
+          "/projects/the-slow-kale/tsk-p-21.webp",
+          "/projects/the-slow-kale/tsk-p-22.webp"
+        ]
+      },
+      {
+        "slides": [
+          "/projects/the-slow-kale/tsk-p-09.webp",
+          "/projects/the-slow-kale/tsk-p-10.webp",
+          "/projects/the-slow-kale/tsk-p-11.webp"
+        ]
+      },
+      {
+        "slides": [
+          "/projects/the-slow-kale/tsk-p-16.webp",
+          "/projects/the-slow-kale/tsk-p-17.webp",
+          "/projects/the-slow-kale/tsk-p-18.webp"
+        ]
+      },
+      {
+        "slides": [
+          "/projects/the-slow-kale/tsk-p-12.webp",
+          "/projects/the-slow-kale/tsk-p-13.webp",
+          "/projects/the-slow-kale/tsk-p-14.webp",
+          "/projects/the-slow-kale/tsk-p-15.webp"
+        ]
+      },
+      {
+        "slides": [
+          "/projects/the-slow-kale/tsk-p-01.webp",
+          "/projects/the-slow-kale/tsk-p-02.webp",
+          "/projects/the-slow-kale/tsk-p-03.webp",
+          "/projects/the-slow-kale/tsk-p-04.webp",
+          "/projects/the-slow-kale/tsk-p-05.webp"
+        ]
+      }
+    ],
+    "stories": [
+      "/projects/the-slow-kale/tsk-h-01.webp",
+      "/projects/the-slow-kale/tsk-h-02.webp",
+      "/projects/the-slow-kale/tsk-h-03.webp",
+      "/projects/the-slow-kale/tsk-h-04.webp",
+      "/projects/the-slow-kale/tsk-h-05.webp",
+      "/projects/the-slow-kale/tsk-h-06.webp",
+      "/projects/the-slow-kale/tsk-h-09.webp",
+      "/projects/the-slow-kale/tsk-h-08.webp",
+      "/projects/the-slow-kale/tsk-h-07.webp",
+      "/projects/the-slow-kale/tsk-h-10.webp",
+      "/projects/the-slow-kale/tsk-h-11.webp",
+      "/projects/the-slow-kale/tsk-h-12.webp",
+      "/projects/the-slow-kale/tsk-h-13.webp",
+      "/projects/the-slow-kale/tsk-h-14.webp",
+      "/projects/the-slow-kale/tsk-h-15.webp",
+      "/projects/the-slow-kale/tsk-h-18.webp",
+      "/projects/the-slow-kale/tsk-h-17.webp",
+      "/projects/the-slow-kale/tsk-h-16.webp",
+      "/projects/the-slow-kale/tsk-h-19.webp",
+      "/projects/the-slow-kale/tsk-h-20.webp",
+      "/projects/the-slow-kale/tsk-h-21.webp",
+      "/projects/the-slow-kale/tsk-h-23.webp",
+      "/projects/the-slow-kale/tsk-h-22.webp"
+    ],
+    "reels": [
+      "/projects/the-slow-kale/tsk-v-01.mp4",
+      "/projects/the-slow-kale/tsk-v-02.mp4",
+      "/projects/the-slow-kale/tsk-v-03.mp4",
+      "/projects/the-slow-kale/tsk-v-04.mp4"
+    ],
+    "videoPosters": {
+      "/projects/the-slow-kale/tsk-v-01.mp4": "/projects/the-slow-kale/tsk-v-01.poster.webp",
+      "/projects/the-slow-kale/tsk-v-02.mp4": "/projects/the-slow-kale/tsk-v-02.poster.webp",
+      "/projects/the-slow-kale/tsk-v-03.mp4": "/projects/the-slow-kale/tsk-v-03.poster.webp",
+      "/projects/the-slow-kale/tsk-v-04.mp4": "/projects/the-slow-kale/tsk-v-04.poster.webp"
+    }
+  },
+  "yearEnd": 2026
+}

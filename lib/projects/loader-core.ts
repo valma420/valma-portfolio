@@ -79,6 +79,7 @@ function collectAssetPaths(manifest: ProjectManifestInput) {
     manifest.media.feed.forEach(post => socialPostSlides(post).forEach(asset => paths.add(asset)));
     manifest.media.stories.forEach((asset) => paths.add(asset));
     manifest.media.reels?.forEach((asset) => paths.add(asset));
+    Object.values(manifest.media.videoPosters ?? {}).forEach((asset) => paths.add(asset));
   }
   if (manifest.layout === "brand-mosaic") {
     manifest.media.gallery.forEach((asset) => paths.add(asset.src));

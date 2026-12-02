@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { disciplineNames, entryTitle, type ProjectEntry } from "@/lib/projects/catalogue";
+import { disciplineNames, entryTitle, projectPeriod, type ProjectEntry } from "@/lib/projects/catalogue";
 import { entryPresentation } from "@/lib/projects/presentation";
 import { projectMedia } from "@/lib/projects/media";
 import { ProjectMedia, ProjectMediaGallery, useProjectMedia } from "./project-media";
@@ -71,7 +71,7 @@ function SocialDisplay({ entry, language }: { entry: ProjectEntry; language: Lan
         {stories && <div className={s.storyColumn}><PhoneFrame label={`${es ? "Historia" : "Story"} ${story + 1}`} language={language} mediaId={`story-${story}`} /><Controls index={story} total={storyCount} onMove={move} previous={es ? "Historia anterior" : "Previous story"} next={es ? "Historia siguiente" : "Next story"} /></div>}
       </div> : <PhoneGallery labels={Array.from({ length: stories ? storyCount : project?.media.reels?.length || 4 }, (_, i) => stories ? `${es ? "Historia" : "Story"} ${i + 1}` : `${es ? "VIDEO" : "REEL"} ${i + 1}`)} language={language} video={reels} mediaPrefix={stories ? "story" : "reel"} />}
     </section>
-    {posts && reels && <section className={s.displaySection} aria-label={es ? "Videos cortos" : "Reels"}><div className={s.displayHeading}><h2>{es ? "Videos cortos" : "Reels"}</h2></div><div className={s.phoneRow}>{Array.from({ length: 4 }, (_, i) => <PhoneFrame key={i} label={es ? "VIDEO" : "REEL"} language={language} video mediaId={`reel-${i}`} />)}</div></section>}
+    {posts && reels && <section className={s.displaySection} aria-label={es ? "Videos cortos" : "Reels"}><div className={s.displayHeading}><h2>{es ? "Videos cortos" : "Reels"}</h2></div><PhoneGallery labels={Array.from({ length: project?.media.reels?.length || 4 }, (_, i) => `${es ? "VIDEO" : "REEL"} ${i + 1}`)} language={language} video mediaPrefix="reel" /></section>}
   </div>;
 }
 
@@ -126,7 +126,7 @@ export function ProjectPresentation({ entry, language, overlay = false }: { entr
   const es = language === "es";
   const copy = entry.project?.translations[language];
   return <ProjectMediaGallery items={projectMedia(entry, language)} language={language}><article className={`${s.presentation} ${overlay ? s.overlayPresentation : ""}`} data-project-category={entry.category} data-presentation={entryPresentation(entry)}>
-    <p className={s.discipline}>{disciplineNames[entry.category][language]}{entry.project ? ` / ${entry.project.year}` : ""}</p>
+    <p className={s.discipline}>{disciplineNames[entry.category][language]}{entry.project ? ` / ${projectPeriod(entry.project)}` : ""}</p>
     <header className={s.projectIntro}><div className={s.projectDetails}>
       {!overlay && <h1><FittedText>{entryTitle(entry, language)}</FittedText></h1>}
       <dl>{(copy?.details ?? [{ label: es ? "ROL" : "ROLE", value: es ? "Por completar" : "To complete" }, { label: es ? "ENTREGABLES" : "DELIVERABLES", value: es ? "Por completar" : "To complete" }]).map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{detail.value}</dd></div>)}</dl>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { PortfolioProject, ProjectCategory } from "@/lib/projects/types";
-import { categoryEntries, disciplineNames, entryTitle, projectHref } from "@/lib/projects/catalogue";
+import { categoryEntries, disciplineNames, entryTitle, projectHref, projectPeriod } from "@/lib/projects/catalogue";
 import { ArrowIcon, MediaPlaceholder } from "./project-presentation";
 import { SiteNavigation } from "./site-navigation";
 import { useLanguage, usePageMetadata } from "./language-provider";
@@ -22,7 +22,7 @@ export function CategoryGallery({ category, projects }: { category: ProjectCateg
       <div className={s.categoryGrid}>{entries.map(entry => {
         const card = <>
           <span className={s.coverFrame}><MediaPlaceholder label={es ? "Portada por sumar" : "Cover to add"} className={s.categoryCover} language={language} /></span>
-          <div className={s.cardCaption}><h2><FittedText>{entryTitle(entry, language)}</FittedText></h2><p>{entry.project?.year ?? "—"}</p><span className={s.cardArrow}><ArrowIcon next /></span></div>
+          <div className={s.cardCaption}><h2><FittedText>{entryTitle(entry, language)}</FittedText></h2><p>{entry.project ? projectPeriod(entry.project) : "—"}</p><span className={s.cardArrow}><ArrowIcon next /></span></div>
         </>;
         return <ScrollReveal className={s.categoryReveal} key={entry.project?.slug ?? `slot:${entry.position}`}>
           {entry.project

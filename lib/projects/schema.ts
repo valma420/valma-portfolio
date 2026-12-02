@@ -17,6 +17,7 @@ const baseManifestSchema = z.object({
   slug: slugSchema,
   client: z.string().min(1),
   year: z.number().int().min(2000).max(2100),
+  yearEnd: z.number().int().min(2000).max(2100).optional(),
   featured: z.boolean().default(false),
   order: z.number().int().nonnegative().default(999),
   draft: z.boolean().default(false),
@@ -27,11 +28,12 @@ const baseManifestSchema = z.object({
 const socialManifestSchema = baseManifestSchema.extend({
   category: z.literal("social-media"),
   layout: z.literal("feed-and-stories"),
-  presentation: z.enum(["posts-stories", "posts-stories-reels", "stories", "posts", "reels"]).optional(),
+  presentation: z.enum(["posts-stories", "posts-stories-reels", "posts-reels", "stories", "posts", "reels"]).optional(),
   media: z.object({
     feed: z.array(z.union([projectAssetSchema, z.object({ slides: z.array(projectAssetSchema).min(2) })])).default([]),
     stories: z.array(projectAssetSchema).default([]),
     reels: z.array(projectAssetSchema).optional(),
+    videoPosters: z.record(projectAssetSchema, projectAssetSchema).optional(),
   }),
 });
 
@@ -88,7 +90,10 @@ export const projectManifestSchema = z.discriminatedUnion("layout", [
   uxManifestSchema,
   brandingManifestSchema,
   graphicManifestSchema,
-]);
+]).refine(({ year, yearEnd }) => yearEnd === undefined || yearEnd >= year, {
+  path: ["yearEnd"],
+  message: "el año final no puede ser anterior al inicial",
+});
 
 const detailSchema = z.object({
   label: z.string().min(1),

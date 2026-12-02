@@ -1,0 +1,80 @@
+{
+  "slug": "mailo",
+  "client": "MAILO",
+  "year": 2026,
+  "category": "social-media",
+  "layout": "feed-and-stories",
+  "featured": false,
+  "order": 5,
+  "draft": false,
+  "rail": {
+    "size": "wide",
+    "cover": "/projects/mailo/mailo-p-02.webp"
+  },
+  "presentation": "posts-stories-reels",
+  "media": {
+    "feed": [
+      {
+        "slides": [
+          "/projects/mailo/mailo-p-02.webp",
+          "/projects/mailo/mailo-p-03.webp",
+          "/projects/mailo/mailo-p-04.webp"
+        ]
+      },
+      "/projects/mailo/mailo-p-06.webp",
+      "/projects/mailo/mailo-p-05.webp"
+    ],
+    "stories": [
+      "/projects/mailo/mailo-h-01.webp",
+      "/projects/mailo/mailo-h-02.webp",
+      "/projects/mailo/mailo-h-04.webp",
+      "/projects/mailo/mailo-h-05.webp",
+      "/projects/mailo/mailo-h-06.webp",
+      "/projects/mailo/mailo-h-07.webp",
+      "/projects/mailo/mailo-h-08.webp",
+      "/projects/mailo/mailo-h-09.webp",
+      "/projects/mailo/mailo-h-11.webp",
+      "/projects/mailo/mailo-h-12.webp",
+      "/projects/mailo/mailo-h-15.webp",
+      "/projects/mailo/mailo-h-16.webp",
+      "/projects/mailo/mailo-h-17.webp",
+      "/projects/mailo/mailo-h-18.webp",
+      "/projects/mailo/mailo-h-21.webp",
+      "/projects/mailo/mailo-h-22.webp",
+      "/projects/mailo/mailo-h-23.webp",
+      "/projects/mailo/mailo-h-24.webp",
+      "/projects/mailo/mailo-h-25.webp",
+      "/projects/mailo/mailo-h-27.webp",
+      "/projects/mailo/mailo-h-26.webp",
+      "/projects/mailo/mailo-h-28.webp",
+      "/projects/mailo/mailo-h-29.webp",
+      "/projects/mailo/mailo-h-30.webp",
+      "/projects/mailo/mailo-h-33.webp",
+      "/projects/mailo/mailo-h-32.webp",
+      "/projects/mailo/mailo-h-31.webp",
+      "/projects/mailo/mailo-h-34.webp",
+      "/projects/mailo/mailo-h-35.webp",
+      "/projects/mailo/mailo-h-36.webp",
+      "/projects/mailo/mailo-h-38.webp",
+      "/projects/mailo/mailo-h-37.webp"
+    ],
+    "reels": [
+      "/projects/mailo/mailo-v-06.mp4",
+      "/projects/mailo/mailo-v-01.mp4",
+      "/projects/mailo/mailo-v-02.mp4",
+      "/projects/mailo/mailo-v-03.mp4",
+      "/projects/mailo/mailo-v-04.mp4",
+      "/projects/mailo/mailo-v-05.mp4",
+      "/projects/mailo/mailo-v-07.mp4"
+    ],
+    "videoPosters": {
+      "/projects/mailo/mailo-v-06.mp4": "/projects/mailo/mailo-v-06.poster.webp",
+      "/projects/mailo/mailo-v-01.mp4": "/projects/mailo/mailo-v-01.poster.webp",
+      "/projects/mailo/mailo-v-02.mp4": "/projects/mailo/mailo-v-02.poster.webp",
+      "/projects/mailo/mailo-v-03.mp4": "/projects/mailo/mailo-v-03.poster.webp",
+      "/projects/mailo/mailo-v-04.mp4": "/projects/mailo/mailo-v-04.poster.webp",
+      "/projects/mailo/mailo-v-05.mp4": "/projects/mailo/mailo-v-05.poster.webp",
+      "/projects/mailo/mailo-v-07.mp4": "/projects/mailo/mailo-v-07.poster.webp"
+    }
+  }
+}

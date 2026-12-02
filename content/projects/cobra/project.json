@@ -1,0 +1,59 @@
+{
+  "slug": "cobra",
+  "client": "COBRA",
+  "year": 2026,
+  "category": "social-media",
+  "layout": "feed-and-stories",
+  "featured": false,
+  "order": 4,
+  "draft": false,
+  "rail": {
+    "size": "wide",
+    "cover": "/projects/cobra/cobra-p-07.webp"
+  },
+  "presentation": "posts-reels",
+  "media": {
+    "feed": [
+      "/projects/cobra/cobra-p-07.webp",
+      "/projects/cobra/cobra-p-08.webp",
+      "/projects/cobra/cobra-p-10.webp",
+      "/projects/cobra/cobra-p-09.webp",
+      {
+        "slides": [
+          "/projects/cobra/cobra-p-21.webp",
+          "/projects/cobra/cobra-p-22.webp"
+        ]
+      },
+      "/projects/cobra/cobra-p-18.webp",
+      "/projects/cobra/cobra-p-20.webp",
+      "/projects/cobra/cobra-p-04.webp",
+      "/projects/cobra/cobra-p-06.webp",
+      {
+        "slides": [
+          "/projects/cobra/cobra-p-11.webp",
+          "/projects/cobra/cobra-p-12.webp",
+          "/projects/cobra/cobra-p-13.webp",
+          "/projects/cobra/cobra-p-14.webp",
+          "/projects/cobra/cobra-p-15.webp",
+          "/projects/cobra/cobra-p-16.webp",
+          "/projects/cobra/cobra-p-17.webp"
+        ]
+      },
+      "/projects/cobra/cobra-p-02.webp",
+      "/projects/cobra/cobra-p-03.webp"
+    ],
+    "stories": [],
+    "reels": [
+      "/projects/cobra/cobra-v-01.mp4",
+      "/projects/cobra/cobra-v-02.mp4",
+      "/projects/cobra/cobra-v-03.mp4",
+      "/projects/cobra/cobra-v-04.mp4"
+    ],
+    "videoPosters": {
+      "/projects/cobra/cobra-v-01.mp4": "/projects/cobra/cobra-v-01.poster.webp",
+      "/projects/cobra/cobra-v-02.mp4": "/projects/cobra/cobra-v-02.poster.webp",
+      "/projects/cobra/cobra-v-03.mp4": "/projects/cobra/cobra-v-03.poster.webp",
+      "/projects/cobra/cobra-v-04.mp4": "/projects/cobra/cobra-v-04.poster.webp"
+    }
+  }
+}

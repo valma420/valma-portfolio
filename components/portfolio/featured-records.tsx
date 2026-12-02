@@ -4,7 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { Language, PortfolioProject } from "@/lib/projects/types";
-import { disciplineNames } from "@/lib/projects/catalogue";
+import { disciplineNames, projectPeriod } from "@/lib/projects/catalogue";
 import { ProjectCover } from "./project-case";
 import { RevealText } from "./scroll-reveal";
 import styles from "./records.module.css";
@@ -139,7 +139,7 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
       </div>
       <button ref={trigger} className={styles.albumHitArea} type="button" aria-label={es ? `Ver el caso completo de ${project.client}` : `View the full ${project.client} case`} onPointerEnter={event => { if (event.pointerType === "mouse" && phase === "ready" && !moving) setHover(true); }} onPointerLeave={() => setHover(false)} onFocus={event => { if (phase === "ready" && !moving && event.currentTarget.matches(":focus-visible")) setHover(true); }} onBlur={() => setHover(false)} onClick={() => void play()} disabled={phase !== "ready" || moving} />
       {records.length > 1 && <div className={styles.recordControls}><button type="button" onClick={() => move(-1)} disabled={phase !== "ready" || moving} aria-label={es ? "Proyecto destacado anterior" : "Previous highlighted project"}><Arrow up /></button><button type="button" onClick={() => move(1)} disabled={phase !== "ready" || moving} aria-label={es ? "Proyecto destacado siguiente" : "Next highlighted project"}><Arrow /></button></div>}
-      <p className={styles.selectedInfo} aria-live="polite" aria-atomic="true"><span>{project.client}</span><span aria-hidden="true">/</span><span>{disciplineNames[project.category][language]} {project.year}</span></p>
+      <p className={styles.selectedInfo} aria-live="polite" aria-atomic="true"><span>{project.client}</span><span aria-hidden="true">/</span><span>{disciplineNames[project.category][language]} {projectPeriod(project)}</span></p>
     </div></div>
   </section>;
 }

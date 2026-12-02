@@ -1,0 +1,31 @@
+{
+  "slug": "swag",
+  "client": "SWAG",
+  "year": 2026,
+  "category": "social-media",
+  "layout": "feed-and-stories",
+  "featured": false,
+  "order": 6,
+  "draft": false,
+  "rail": {
+    "size": "wide",
+    "cover": "/projects/swag/swag-v-01.poster.webp"
+  },
+  "presentation": "reels",
+  "media": {
+    "feed": [],
+    "stories": [],
+    "reels": [
+      "/projects/swag/swag-v-01.mp4",
+      "/projects/swag/swag-v-02.mp4",
+      "/projects/swag/swag-v-03.mp4",
+      "/projects/swag/swag-v-04.mp4"
+    ],
+    "videoPosters": {
+      "/projects/swag/swag-v-01.mp4": "/projects/swag/swag-v-01.poster.webp",
+      "/projects/swag/swag-v-02.mp4": "/projects/swag/swag-v-02.poster.webp",
+      "/projects/swag/swag-v-03.mp4": "/projects/swag/swag-v-03.poster.webp",
+      "/projects/swag/swag-v-04.mp4": "/projects/swag/swag-v-04.poster.webp"
+    }
+  }
+}

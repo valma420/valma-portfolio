@@ -32,6 +32,7 @@ La grilla conserva los espacios pendientes hasta completar seis tarjetas. Sólo 
 - `slug`: identificador y nombre de carpeta.
 - `client`: nombre del cliente o marca.
 - `year`: año numérico.
+- `yearEnd`: año final opcional para mostrar un período, por ejemplo 2025–2026.
 - `category`: `social-media`, `ux-ui`, `branding` o `graphic-systems`.
 - `layout`: presentación visual compatible con la categoría.
 - `presentation`: variante de la maqueta de Figma, opcional (ver abajo).
@@ -50,9 +51,11 @@ Categoría `social-media`. Requiere arrays `feed` y `stories`. Cada idioma debe
 proporcionar un alt por cada pieza mediante `feedAlts` y `storyAlts`.
 
 Variantes de `presentation`: `posts-stories` (por defecto), `posts`, `stories`,
-`posts-stories-reels` y `reels`. Se pueden dejar vacíos los arrays que no se
+`posts-stories-reels`, `posts-reels` y `reels`. Se pueden dejar vacíos los arrays que no se
 utilicen. Los reels se declaran en `media.reels`, con sus `reelAlts` por idioma.
 La validación exige los recursos correspondientes a la variante elegida.
+`media.videoPosters` vincula cada ruta de video con una imagen de portada. Las
+miniaturas usan esa portada y cargan el video cuando se abre el visor.
 Las piezas con archivos vinculados se muestran y pueden abrirse en el visor con
 flechas; los espacios sin archivos conservan sus placeholders.
 

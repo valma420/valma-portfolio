@@ -1,5 +1,9 @@
 import type { Language, PortfolioProject, ProjectCategory } from "./types";
 
+export function projectPeriod(project: Pick<PortfolioProject, "year" | "yearEnd">) {
+  return project.yearEnd && project.yearEnd !== project.year ? `${project.year}–${project.yearEnd}` : String(project.year);
+}
+
 export const disciplineNames: Record<ProjectCategory, Record<Language, string>> = {
   "social-media": { es: "Social Media", en: "Social Media" },
   branding: { es: "Branding", en: "Branding" },

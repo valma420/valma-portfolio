@@ -1,0 +1,106 @@
+{
+  "slug": "akdemia",
+  "client": "AKDemia",
+  "year": 2026,
+  "category": "social-media",
+  "layout": "feed-and-stories",
+  "featured": false,
+  "order": 2,
+  "draft": false,
+  "rail": {
+    "size": "wide",
+    "cover": "/projects/akdemia/akd-p-01.webp"
+  },
+  "presentation": "posts-stories",
+  "media": {
+    "feed": [
+      {
+        "slides": [
+          "/projects/akdemia/akd-p-01.webp",
+          "/projects/akdemia/akd-p-02.webp",
+          "/projects/akdemia/akd-p-03.webp"
+        ]
+      },
+      "/projects/akdemia/akd-p-23.webp",
+      {
+        "slides": [
+          "/projects/akdemia/akd-p-24.webp",
+          "/projects/akdemia/akd-p-25.webp"
+        ]
+      },
+      "/projects/akdemia/akd-p-26.webp",
+      {
+        "slides": [
+          "/projects/akdemia/akd-p-16.webp",
+          "/projects/akdemia/akd-p-17.webp",
+          "/projects/akdemia/akd-p-18.webp",
+          "/projects/akdemia/akd-p-19.webp",
+          "/projects/akdemia/akd-p-20.webp",
+          "/projects/akdemia/akd-p-21.webp",
+          "/projects/akdemia/akd-p-22.webp"
+        ]
+      },
+      {
+        "slides": [
+          "/projects/akdemia/akd-p-27.webp",
+          "/projects/akdemia/akd-p-28.webp",
+          "/projects/akdemia/akd-p-29.webp",
+          "/projects/akdemia/akd-p-30.webp"
+        ]
+      },
+      {
+        "slides": [
+          "/projects/akdemia/akd-p-08.webp",
+          "/projects/akdemia/akd-p-10.webp",
+          "/projects/akdemia/akd-p-11.webp"
+        ]
+      },
+      {
+        "slides": [
+          "/projects/akdemia/akd-p-09.webp",
+          "/projects/akdemia/akd-p-12.webp",
+          "/projects/akdemia/akd-p-13.webp",
+          "/projects/akdemia/akd-p-14.webp",
+          "/projects/akdemia/akd-p-15.webp"
+        ]
+      },
+      {
+        "slides": [
+          "/projects/akdemia/akd-p-04.webp",
+          "/projects/akdemia/akd-p-05.webp",
+          "/projects/akdemia/akd-p-06.webp",
+          "/projects/akdemia/akd-p-07.webp"
+        ]
+      }
+    ],
+    "stories": [
+      "/projects/akdemia/akd-h-01.webp",
+      "/projects/akdemia/akd-h-02.webp",
+      "/projects/akdemia/akd-h-03.webp",
+      "/projects/akdemia/akd-h-04.webp",
+      "/projects/akdemia/akd-h-05.webp",
+      "/projects/akdemia/akd-h-06.webp",
+      "/projects/akdemia/akd-h-07.webp",
+      "/projects/akdemia/akd-h-08.webp",
+      "/projects/akdemia/akd-h-09.webp",
+      "/projects/akdemia/akd-h-10.webp",
+      "/projects/akdemia/akd-h-11.webp",
+      "/projects/akdemia/akd-h-12.webp",
+      "/projects/akdemia/akd-h-13.webp",
+      "/projects/akdemia/akd-h-14.webp",
+      "/projects/akdemia/akd-h-15.webp",
+      "/projects/akdemia/akd-h-16.webp",
+      "/projects/akdemia/akd-h-17.webp",
+      "/projects/akdemia/akd-h-18.webp",
+      "/projects/akdemia/akd-h-19.webp",
+      "/projects/akdemia/akd-h-20.webp",
+      "/projects/akdemia/akd-h-21.webp",
+      "/projects/akdemia/akd-h-22.webp",
+      "/projects/akdemia/akd-h-23.webp",
+      "/projects/akdemia/akd-h-24.webp",
+      "/projects/akdemia/akd-h-25.webp",
+      "/projects/akdemia/akd-h-26.webp"
+    ],
+    "reels": []
+  }
+}

@@ -70,3 +70,18 @@ test("a mixed carousel plays video slides without treating the other slides as v
   assert.deepEqual(slides.map(slide => slide.video), [false, true, false]);
   assert.ok(slides.every(slide => slide.sourceId === "feed-0"));
 });
+
+test("posts and reels can be published without stories, with every reel and its poster available", async () => {
+  const base = (await projects).find(project => project.slug === "vicio");
+  assert.ok(base?.category === "social-media");
+  const reels = Array.from({ length: 7 }, (_, i) => `/projects/vicio/reel-${i}.mp4`);
+  const videoPosters = Object.fromEntries(reels.map(src => [src, src.replace(".mp4", ".webp")]));
+  const project = { ...base, presentation: "posts-reels" as const, media: { ...base.media, stories: [], reels, videoPosters } };
+  const manifest = projectManifestSchema.parse(project);
+  const items = projectMedia({ project, slug: project.slug, category: project.category, position: 1 }, "en");
+  assert.equal(items.length, project.media.feed.length + reels.length);
+  assert.ok(items.every(item => !item.id.startsWith("story-")));
+  assert.deepEqual(items.filter(item => item.video).map(item => item.src), reels);
+  assert.equal(items.at(-1)?.poster, videoPosters[reels.at(-1)!]);
+  assert.ok(Object.values(videoPosters).every(src => collectAssetPaths(manifest).includes(src)));
+});
