@@ -41,6 +41,7 @@
 .recordLabel::after { content: ""; position: absolute; width: 4%; aspect-ratio: 1; background: var(--cement); border-radius: 50%; bottom: 18%; }
 .albumSleeve { position: absolute; aspect-ratio: 1; padding: 0; border: 0; background: var(--wine); box-shadow: 5px 12px 20px #0005; }
 .albumSleeve img, .tileCover img, .introCover img { object-fit: cover; }
+.croppedCover { position: absolute; inset: 0; overflow: hidden; }
 .albumRack { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .albumHitArea { position: absolute; left: var(--sleeve-left); top: var(--sleeve-top); width: 45%; height: 62.8%; z-index: 6; padding: 0; border: 0; background: transparent; }
 .albumHitArea:disabled { pointer-events: none; }

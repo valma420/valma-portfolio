@@ -12,6 +12,18 @@
     "size": "wide",
     "artwork": "sky"
   },
+  "covers": {
+    "grid": {
+      "src": "/projects/green-and-go/cover-valma-graphic.png",
+      "crop": {
+        "left": 0,
+        "top": 0.13243243243243244,
+        "right": 0,
+        "bottom": 0.13243243243243244
+      },
+      "renderSrc": "/projects/green-and-go/cover-square-hd.webp"
+    }
+  },
   "media": {
     "appName": "G&G",
     "appDomain": "greenandgo.app"

@@ -12,6 +12,18 @@
     "size": "wide",
     "cover": "/projects/press-kit-milo-j/g-press-kit-milo-j-05.webp"
   },
+  "covers": {
+    "grid": {
+      "src": "/projects/press-kit-milo-j/g-press-kit-milo-j-05.webp",
+      "crop": {
+        "left": 0.15714285714285714,
+        "top": 0.1077928138124125,
+        "right": 0.15714285714285714,
+        "bottom": 0.4442370508632758
+      },
+      "renderSrc": "/projects/press-kit-milo-j/cover-square-title-hd.webp"
+    }
+  },
   "media": {
     "pieces": [
       {

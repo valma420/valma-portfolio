@@ -8,6 +8,7 @@ import { SiteNavigation } from "./site-navigation";
 import { useLanguage, usePageMetadata } from "./language-provider";
 import { RevealText, ScrollReveal } from "./scroll-reveal";
 import { FittedText } from "./fitted-text";
+import { ProjectCover } from "./project-case";
 import styles from "./records.module.css";
 import s from "./project-pages.module.css";
 
@@ -21,7 +22,10 @@ export function CategoryGallery({ category, projects }: { category: ProjectCateg
     <section className={s.category} aria-labelledby="category-title"><header className={s.categoryHeading}><Link className={s.backLink} href="/#categories" aria-label={es ? "Volver a las disciplinas" : "Back to disciplines"}><ArrowIcon /></Link><h1 id="category-title"><RevealText>{disciplineNames[category][language]}</RevealText></h1></header>
       <div className={s.categoryGrid}>{entries.map(entry => {
         const card = <>
-          <span className={s.coverFrame}><MediaPlaceholder label={es ? "Portada por sumar" : "Cover to add"} className={s.categoryCover} language={language} /></span>
+          <span className={s.coverFrame}>
+            {entry.project ? <span className={s.projectCover}><ProjectCover project={entry.project} language={language} surface="grid" /></span>
+              : <MediaPlaceholder label={es ? "Portada por sumar" : "Cover to add"} className={s.categoryCover} language={language} />}
+          </span>
           <div className={s.cardCaption}><h2><FittedText>{entryTitle(entry, language)}</FittedText></h2><p>{entry.project ? projectPeriod(entry.project) : "—"}</p><span className={s.cardArrow}><ArrowIcon next /></span></div>
         </>;
         return <ScrollReveal className={s.categoryReveal} key={entry.project?.slug ?? `slot:${entry.position}`}>

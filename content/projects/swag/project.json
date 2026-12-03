@@ -12,6 +12,11 @@
     "cover": "/projects/swag/swag-v-01.poster.webp"
   },
   "presentation": "reels",
+  "covers": {
+    "grid": {
+      "src": "/projects/swag/cover-swag-logo-roca.webp"
+    }
+  },
   "media": {
     "feed": [],
     "stories": [],

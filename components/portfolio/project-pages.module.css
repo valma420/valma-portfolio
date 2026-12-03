@@ -13,12 +13,13 @@
 .categoryReveal:nth-child(3n) { --reveal-delay: 140ms; }
 .categoryCard { display: block; min-width: 0; text-decoration: none; }
 .coverFrame { display: block; overflow: clip; }
-.categoryCover { transition: transform 350ms cubic-bezier(.22, 1, .36, 1); }
+.projectCover { display: block; position: relative; aspect-ratio: 1; overflow: hidden; background: var(--wine); }
+:is(.categoryCover, .projectCover) { transition: transform 350ms cubic-bezier(.22, 1, .36, 1); }
 .cardArrow { display: block; flex: 0 0 auto; opacity: .65; transition: transform 250ms ease, opacity 250ms ease; }
 .cardArrow .arrowIcon { width: 18px; height: 18px; }
 .categoryCard:focus-visible .cardArrow { opacity: 1; transform: translateX(4px); }
 @media (hover: hover) and (pointer: fine) {
-  .categoryCard:hover .categoryCover { transform: scale(1.025); }
+  .categoryCard:hover :is(.categoryCover, .projectCover) { transform: scale(1.025); }
   .categoryCard:hover .cardArrow { opacity: 1; transform: translateX(4px); }
 }
 .cardCaption { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; min-height: 28px; padding-top: 1px; }
@@ -251,5 +252,5 @@
   .projectNavigation .arrowIcon { width: 26px; height: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .categoryCard:hover .categoryCover, .categoryCard:hover .cardArrow, .categoryCard:focus-visible .cardArrow { transform: none; }
+  .categoryCard:hover :is(.categoryCover, .projectCover), .categoryCard:hover .cardArrow, .categoryCard:focus-visible .cardArrow { transform: none; }
 }

@@ -12,6 +12,18 @@
     "size": "narrow",
     "cover": "/projects/mulholland-dr/g-mulholland-drive-03.webp"
   },
+  "covers": {
+    "grid": {
+      "src": "/projects/mulholland-dr/g-mulholland-drive-01.webp",
+      "crop": {
+        "left": 0.04925053533190578,
+        "top": 0.29153605015673983,
+        "right": 0.04853675945753034,
+        "bottom": 0.04806687565308255
+      },
+      "renderSrc": "/projects/mulholland-dr/cover-square-hd.webp"
+    }
+  },
   "media": {
     "pieces": [
       {
@@ -20,7 +32,13 @@
         "fit": "contain",
         "width": 1400,
         "height": 883,
-        "row": 1
+        "row": 1,
+        "crop": {
+          "left": 0.12928571,
+          "top": 0.06002265,
+          "right": 0.12928571,
+          "bottom": 0.05889015
+        }
       },
       {
         "id": "g-mulholland-drive-01",
@@ -29,7 +47,13 @@
         "width": 1401,
         "height": 1914,
         "row": 2,
-        "rowWidth": 650
+        "rowWidth": 650,
+        "crop": {
+          "left": 0.04925054,
+          "top": 0.02821317,
+          "right": 0.04853676,
+          "bottom": 0.02821317
+        }
       }
     ]
   }

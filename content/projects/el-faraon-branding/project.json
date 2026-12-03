@@ -12,6 +12,18 @@
     "size": "wide",
     "cover": "/projects/el-faraon-branding/b-el-faraon-06.png"
   },
+  "covers": {
+    "grid": {
+      "src": "/projects/el-faraon-branding/b-el-faraon-05.png",
+      "crop": {
+        "left": 0.10155966630395358,
+        "top": 0.1018854242204496,
+        "right": 0.1004715270221255,
+        "bottom": 0.10043509789702683
+      },
+      "background": "#2a2622"
+    }
+  },
   "media": {
     "gallery": [
       {

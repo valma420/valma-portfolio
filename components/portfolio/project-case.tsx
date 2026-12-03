@@ -4,16 +4,31 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProjectPresentation } from "./project-presentation";
 import { FittedText } from "./fitted-text";
+import { CroppableImage } from "./project-media";
 import { useEffect, useRef } from "react";
 import type { Language, PortfolioProject } from "@/lib/projects/types";
 import { disciplineNames, projectPeriod } from "@/lib/projects/catalogue";
 import styles from "./records.module.css";
 
-export function ProjectCover({ project, priority = false, language = "en" }: { project: PortfolioProject; priority?: boolean; language?: Language }) {
-  const source = project.slug === "vicio" ? "/projects/vicio/feed-10.jpg" : project.rail.cover ?? (project.layout === "brand-mosaic" ? project.media.gallery[0]?.src : undefined);
-  const coverMedia = project.category === "branding" ? project.media.gallery.find(item => item.src === source) : project.category === "graphic-systems" ? project.media.pieces.find(item => item.src === source) : undefined;
-  const unoptimized = coverMedia?.unoptimized;
-  if (source) return <Image src={source} alt={project.translations[language].coverAlt ?? `${language === "es" ? "Tapa del proyecto" : "Project cover for"} ${project.client}`} fill sizes="(max-width: 700px) 72vw, 450px" quality={90} unoptimized={unoptimized} style={{ objectFit: coverMedia?.fit ?? "cover", backgroundColor: coverMedia?.background }} priority={priority} />;
+export function ProjectCover({ project, priority = false, language = "en", surface = "record" }: {
+  project: PortfolioProject; priority?: boolean; language?: Language; surface?: "grid" | "record";
+}) {
+  const cover = (surface === "record" ? project.covers?.record : undefined) ?? project.covers?.grid;
+  const source = cover?.src ?? project.rail.cover ?? (project.layout === "brand-mosaic" ? project.media.gallery[0]?.src : undefined);
+  const media = project.category === "branding" ? project.media.gallery.find(item => item.src === source)
+    : project.category === "graphic-systems" ? project.media.pieces.find(item => item.src === source) : undefined;
+  // A horizontal crop displays the source wider than the visible square.
+  const cropWidth = cover?.crop && !cover.renderSrc ? 1 - cover.crop.left - cover.crop.right : 1;
+  const sizes = surface === "grid"
+    ? `(max-width: 900px) ${Math.ceil(50 / cropWidth)}vw, (max-width: 1440px) ${Math.ceil(33 / cropWidth)}vw, ${Math.ceil(460 / cropWidth)}px`
+    : `(max-width: 700px) ${Math.ceil(52 / cropWidth)}vw, (max-width: 1600px) ${Math.ceil(34 / cropWidth)}vw, ${Math.ceil(544 / cropWidth)}px`;
+  if (cover?.renderSrc) return <Image src={cover.renderSrc} alt="" fill sizes={sizes} quality={95} style={{ objectFit: "cover" }} priority={priority} />;
+  if (source && cover?.crop) {
+    return <span className={styles.croppedCover} style={{ backgroundColor: cover.background }}>
+      <CroppableImage src={source} alt="" sizes={sizes} quality={95} unoptimized={media?.unoptimized} crop={cover.crop} priority={priority} />
+    </span>;
+  }
+  if (source) return <Image src={source} alt="" fill sizes={sizes} quality={95} unoptimized={media?.unoptimized} style={{ objectFit: "cover", backgroundColor: cover?.background }} priority={priority} />;
   return <div className={`${styles.typeCover} ${project.category === "ux-ui" ? styles.skyCover : styles.wineCover}`}><small>{disciplineNames[project.category][language]}</small><strong><FittedText>{project.client}</FittedText></strong><span>{projectPeriod(project)}</span></div>;
 }
 

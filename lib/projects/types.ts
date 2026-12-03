@@ -43,6 +43,13 @@ export type LocalizedProjectCopy = {
   body: string;
 };
 
+type ProjectCoverSpec = {
+  src: string;
+  renderSrc?: string; // Optional square crop made from a higher-quality original.
+  crop?: MediaCrop; // Square window in source-image coordinates.
+  background?: string;
+};
+
 type ProjectBase = {
   slug: string;
   client: string;
@@ -58,6 +65,7 @@ type ProjectBase = {
     cover?: string;
     artwork?: RailArtwork;
   };
+  covers?: { grid: ProjectCoverSpec; record?: ProjectCoverSpec };
   translations: Record<Language, LocalizedProjectCopy>;
 };
 
@@ -128,6 +136,7 @@ export type GraphicSystemsProject = ProjectBase & {
       fit?: "contain" | "cover";
       background?: string;
       unoptimized?: boolean;
+      crop?: MediaCrop;
     }>;
   };
 };

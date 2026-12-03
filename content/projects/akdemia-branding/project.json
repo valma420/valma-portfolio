@@ -12,6 +12,11 @@
     "size": "wide",
     "cover": "/projects/akdemia-branding/b-akd-05.png"
   },
+  "covers": {
+    "grid": {
+      "src": "/projects/akdemia-branding/b-akd-05.png"
+    }
+  },
   "media": {
     "gallery": [
       {

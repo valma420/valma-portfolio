@@ -11,6 +11,26 @@
     "size": "wide",
     "cover": "/projects/vicio/feed-02.jpg"
   },
+  "covers": {
+    "grid": {
+      "src": "/projects/vicio/feed-09.jpg",
+      "crop": {
+        "left": 0,
+        "top": 0.10362694300518134,
+        "right": 0,
+        "bottom": 0.09622501850481126
+      }
+    },
+    "record": {
+      "src": "/projects/vicio/story-03.jpg",
+      "crop": {
+        "left": 0,
+        "top": 0.08745445080687142,
+        "right": 0,
+        "bottom": 0.3498178032274857
+      }
+    }
+  },
   "media": {
     "feed": [
       "/projects/vicio/feed-04.jpg",

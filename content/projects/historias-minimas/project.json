@@ -12,6 +12,18 @@
     "size": "wide",
     "cover": "/projects/historias-minimas/g-historias-minimas-06.webp"
   },
+  "covers": {
+    "grid": {
+      "src": "/projects/historias-minimas/g-historias-minimas-03.webp",
+      "crop": {
+        "left": 0.09214285714285714,
+        "top": 0.2708958422631805,
+        "right": 0.08928571428571429,
+        "bottom": 0.23789112730390055
+      },
+      "renderSrc": "/projects/historias-minimas/cover-square-hd.webp"
+    }
+  },
   "media": {
     "pieces": [
       {

@@ -12,6 +12,18 @@
     "size": "wide",
     "cover": "/projects/kit-esoterico/g-kit-esoterico-01.webp"
   },
+  "covers": {
+    "grid": {
+      "src": "/projects/kit-esoterico/g-kit-esoterico-02.webp",
+      "crop": {
+        "left": 0.13,
+        "top": 0,
+        "right": 0.12,
+        "bottom": 0
+      },
+      "renderSrc": "/projects/kit-esoterico/cover-square-hd.webp"
+    }
+  },
   "media": {
     "pieces": [
       {

@@ -13,6 +13,15 @@ const railSchema = z
     message: "debe definir cover o artwork",
   });
 
+const cropSchema = z.object({ left: z.number().min(0).max(.9), top: z.number().min(0).max(.9), right: z.number().min(0).max(.9), bottom: z.number().min(0).max(.9) }).refine(crop => crop.left + crop.right < 1 && crop.top + crop.bottom < 1, { message: "El encuadre debe conservar un área visible" });
+
+const coverSchema = z.object({
+  src: projectAssetSchema,
+  renderSrc: projectAssetSchema.optional(),
+  crop: cropSchema.optional(),
+  background: z.string().regex(/^#[0-9a-f]{6}$/i).optional(),
+});
+
 const baseManifestSchema = z.object({
   slug: slugSchema,
   client: z.string().min(1),
@@ -23,6 +32,7 @@ const baseManifestSchema = z.object({
   draft: z.boolean().default(false),
   externalUrl: z.url().optional(),
   rail: railSchema,
+  covers: z.object({ grid: coverSchema, record: coverSchema.optional() }).optional(),
 });
 
 const socialManifestSchema = baseManifestSchema.extend({
@@ -71,7 +81,7 @@ const brandingManifestSchema = baseManifestSchema.extend({
           rowWidth: z.number().int().positive().max(1252).optional(),
           background: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
           unoptimized: z.boolean().optional(),
-          crop: z.object({ left: z.number().min(0).max(.9), top: z.number().min(0).max(.9), right: z.number().min(0).max(.9), bottom: z.number().min(0).max(.9) }).refine(crop => crop.left + crop.right < 1 && crop.top + crop.bottom < 1, { message: "El encuadre debe conservar un área visible" }).optional(),
+          crop: cropSchema.optional(),
         }).refine(image => !image.crop || Boolean(image.width && image.height), { message: "El encuadre necesita las dimensiones de la imagen" }),
       )
       .min(1),
@@ -98,10 +108,11 @@ const graphicManifestSchema = baseManifestSchema.extend({
             fit: z.enum(["contain", "cover"]).optional(),
             background: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
             unoptimized: z.boolean().optional(),
+            crop: cropSchema.optional(),
           })
           .refine(({ src, variant }) => Boolean(src || variant), {
             message: "debe definir src o variant",
-          }),
+          }).refine(piece => !piece.crop || Boolean(piece.src && piece.width && piece.height), { message: "El encuadre necesita imagen, ancho y alto" }),
       )
       .min(1),
   }),

@@ -74,6 +74,10 @@ async function readLocalizedCopy(slug: string, language: Language, manifest: Pro
 function collectAssetPaths(manifest: ProjectManifestInput) {
   const paths = new Set<string>();
   if (manifest.rail.cover) paths.add(manifest.rail.cover);
+  for (const cover of [manifest.covers?.grid, manifest.covers?.record]) {
+    if (cover) paths.add(cover.src);
+    if (cover?.renderSrc) paths.add(cover.renderSrc);
+  }
 
   if (manifest.layout === "feed-and-stories") {
     manifest.media.feed.forEach(post => socialPostSlides(post).forEach(asset => paths.add(asset)));

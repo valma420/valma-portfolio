@@ -12,6 +12,17 @@
     "size": "wide",
     "cover": "/projects/the-slow-kale-packaging/labels-blue.webp"
   },
+  "covers": {
+    "grid": {
+      "src": "/projects/the-slow-kale-packaging/shot-tennis.webp",
+      "crop": {
+        "left": 0,
+        "top": 0.09690444145356662,
+        "right": 0,
+        "bottom": 0.12314939434724091
+      }
+    }
+  },
   "media": {
     "gallery": [
       {

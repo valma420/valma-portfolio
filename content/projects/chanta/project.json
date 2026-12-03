@@ -12,6 +12,18 @@
     "cover": "/projects/chanta/chanta-p-01.webp"
   },
   "presentation": "posts-stories-reels",
+  "covers": {
+    "grid": {
+      "src": "/projects/chanta/chanta-h-36.webp",
+      "crop": {
+        "left": 0,
+        "top": 0.16614583333333333,
+        "right": 0,
+        "bottom": 0.2713541666666667
+      },
+      "renderSrc": "/projects/chanta/cover-square-hd.webp"
+    }
+  },
   "media": {
     "feed": [
       "/projects/chanta/chanta-p-01.webp",

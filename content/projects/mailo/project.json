@@ -12,6 +12,18 @@
     "cover": "/projects/mailo/mailo-v-02.poster.webp"
   },
   "presentation": "stories-reels",
+  "covers": {
+    "grid": {
+      "src": "/projects/mailo/mailo-h-08.webp",
+      "crop": {
+        "left": 0,
+        "top": 0.21875,
+        "right": 0,
+        "bottom": 0.21875
+      },
+      "renderSrc": "/projects/mailo/cover-square-hd.webp"
+    }
+  },
   "media": {
     "feed": [],
     "stories": [

@@ -12,6 +12,18 @@
     "cover": "/projects/akdemia/akd-p-01.webp"
   },
   "presentation": "posts-stories",
+  "covers": {
+    "grid": {
+      "src": "/projects/akdemia/akd-h-17.webp",
+      "crop": {
+        "left": 0,
+        "top": 0.16614583333333333,
+        "right": 0,
+        "bottom": 0.2713541666666667
+      },
+      "renderSrc": "/projects/akdemia/cover-square-hd.webp"
+    }
+  },
   "media": {
     "feed": [
       {

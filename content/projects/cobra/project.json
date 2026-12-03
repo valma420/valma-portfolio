@@ -12,6 +12,18 @@
     "cover": "/projects/cobra/cobra-p-07.webp"
   },
   "presentation": "posts-stories-reels",
+  "covers": {
+    "grid": {
+      "src": "/projects/cobra/cobra-p-03.webp",
+      "crop": {
+        "left": 0,
+        "top": 0.07777777777777778,
+        "right": 0,
+        "bottom": 0.12222222222222222
+      },
+      "renderSrc": "/projects/cobra/cover-cobra-music-hd-v2.webp"
+    }
+  },
   "media": {
     "feed": [
       "/projects/cobra/cobra-p-07.webp",
