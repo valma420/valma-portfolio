@@ -158,15 +158,20 @@ test("brand backgrounds and the packaging composition preserve the original artw
 });
 
 
-test("Green & Go publishes its thirteen original artworks and real prototype links", async () => {
+test("Green & Go keeps the three-phone cover separate from the case gallery", async () => {
   const project = (await projects).find(item => item.slug === "green-and-go");
   assert.ok(project?.category === "ux-ui");
-  assert.equal(project.media.gallery?.length, 13);
+  assert.equal(project.media.gallery?.length, 12);
   const manifest = projectManifestSchema.parse(project);
   const items = projectMedia({ project, slug: project.slug, category: project.category, position: 1 }, "es");
-  assert.equal(items.length, 13);
+  assert.equal(items.length, 12);
+  assert.equal(project.covers?.grid.src, "/projects/green-and-go/cover-three-phones.webp");
+  assert.equal(items[0].src, "/projects/green-and-go/fresh-selection.webp");
+  assert.equal(items[0].alt, "Selección de productos orgánicos");
+  assert.equal(items.filter(item => item.src.includes("/screen-")).length, 7);
+  assert.ok(items.every(item => !item.src.endsWith("/hero-phones.webp") && item.src !== project.covers?.grid.src));
   assert.ok(items.every(item => item.unoptimized && item.width && item.height));
   assert.ok(items.every(item => collectAssetPaths(manifest).includes(item.src)));
   assert.ok(project.media.prototypeUrl?.includes("zBer56qKSvnXfSiXmivPTV"));
-  assert.equal(gallerySlides(items).length, 13);
+  assert.equal(gallerySlides(items).length, 12);
 });

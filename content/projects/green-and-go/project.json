@@ -14,27 +14,13 @@
   },
   "covers": {
     "grid": {
-      "src": "/projects/green-and-go/cover-valma-graphic.png",
-      "crop": {
-        "left": 0,
-        "top": 0.13243243243243244,
-        "right": 0,
-        "bottom": 0.13243243243243244
-      },
-      "renderSrc": "/projects/green-and-go/cover-square-hd.webp"
+      "src": "/projects/green-and-go/cover-three-phones.webp"
     }
   },
   "media": {
     "appName": "G&G",
     "appDomain": "greenandgo.app",
     "gallery": [
-      {
-        "src": "/projects/green-and-go/hero-phones.webp",
-        "fit": "contain",
-        "width": 1332,
-        "height": 1333,
-        "unoptimized": true
-      },
       {
         "src": "/projects/green-and-go/fresh-selection.webp",
         "fit": "contain",
