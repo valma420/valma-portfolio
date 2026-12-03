@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Language, PortfolioProject } from "@/lib/projects/types";
 import { disciplineNames, projectPeriod } from "@/lib/projects/catalogue";
 import { ProjectCover } from "./project-case";
@@ -100,13 +100,34 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
     setIndex(current => (current + value + records.length) % records.length);
   }
 
+  function moveMobile(value: number) {
+    setIndex(current => Math.max(0, Math.min(records.length - 1, current + value)));
+  }
+
   if (!project) return null;
   const visibleSleeves = [-1, 0, 1].filter(slot => slot === 0 || records.length > 2 || (records.length === 2 && slot === 1)).map(slot => ({
     slot,
     item: records[(index + slot + records.length) % records.length],
   }));
-  return <section id="featured" className={styles.featured} aria-labelledby="featured-title" aria-roledescription={es ? "carrusel de proyectos" : "project carousel"} aria-busy={phase !== "ready" && phase !== "case"} data-playback={phase} onKeyDown={event => { if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); move(event.key === "ArrowDown" ? 1 : -1); } }}>
+  return <section id="featured" className={styles.featured} aria-labelledby="featured-title" aria-roledescription={es ? "carrusel de proyectos" : "project carousel"} aria-busy={phase !== "ready" && phase !== "case"} data-playback={phase} onKeyDown={event => { if (event.key === "ArrowLeft" || event.key === "ArrowRight") { event.preventDefault(); moveMobile(event.key === "ArrowRight" ? 1 : -1); } else if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); move(event.key === "ArrowDown" ? 1 : -1); } }}>
     <h2 id="featured-title"><RevealText>{es ? "Proyectos destacados" : "Highlighted projects"}</RevealText></h2>
+    <div className={styles.mobileFeatured}>
+      <div className={styles.mobileRecordViewport}>
+        {records.map((item, itemIndex) => <button type="button" key={item.slug} className={styles.mobileRecord} style={{ "--offset": itemIndex - index } as CSSProperties} data-selected={itemIndex === index} tabIndex={itemIndex === index ? 0 : -1} aria-hidden={itemIndex !== index} aria-label={es ? `Ver el caso completo de ${item.client}` : `View the full ${item.client} case`} onClick={() => itemIndex === index ? onOpen(item) : setIndex(itemIndex)}>
+          <span className={styles.mobileVinyl}><Image src="/assets/records/vinyl-original.png" alt="" fill sizes="(max-width: 600px) 50vw, 1px" quality={90} /><span className={styles.mobileRecordLabel}><ProjectCover project={item} language={language} /></span><span className={styles.mobileSpindle} /><Image src="/assets/mobile/selected.svg" alt="" fill sizes="(max-width: 600px) 50vw, 1px" /></span>
+          <span className={styles.mobileRecordName}>{item.client}</span>
+          <span className={styles.mobileRecordDiscipline}>{disciplineNames[item.category][language]} / {projectPeriod(item)}</span>
+        </button>)}
+      </div>
+      <div className={styles.mobileRecordControls}>
+        <button type="button" disabled={index === 0} onClick={() => moveMobile(-1)} aria-label={es ? "Proyecto destacado anterior" : "Previous highlighted project"}><Image src="/assets/mobile/previous.svg" width={48} height={48} alt="" /></button>
+        <button type="button" disabled={index === records.length - 1} onClick={() => moveMobile(1)} aria-label={es ? "Proyecto destacado siguiente" : "Next highlighted project"}><Image src="/assets/mobile/next.svg" width={48} height={48} alt="" /></button>
+      </div>
+      <div className={styles.mobileDeck} aria-hidden="true">
+        <Image src="/assets/records/turntable-empty.png" alt="" fill sizes="(max-width: 600px) 112vw, 1px" quality={90} />
+        <span className={styles.mobileDeckArmWrapper}><span className={styles.mobileDeckArm}><Image src="/assets/records/tonearm.png" alt="" fill sizes="(max-width: 600px) 94vw, 1px" quality={90} /></span></span>
+      </div>
+    </div>
     <div className={styles.sceneViewport}><div className={styles.scene}>
       <div className={styles.turntable} aria-label={es ? "Tocadiscos" : "Turntable"}>
         <Image src="/assets/records/turntable-empty.png" alt="" fill sizes="(max-width: 600px) 87vw, 52vw" quality={90} priority />

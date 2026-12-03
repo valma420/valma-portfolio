@@ -19,11 +19,23 @@
 .croppedStarImage { position: absolute; width: 375.36%; height: 312.05%; max-width: none; left: -255.07%; top: -53.01%; }
 .emblemDisc { position: absolute; top: 1.290323%; left: 0; width: 100%; height: auto; pointer-events: none; user-select: none; }
 .emblemStar { position: absolute; left: 13.129412%; top: 4.542258%; width: 80.16536%; height: 89.44258%; transform: rotate(7.09deg); }
+.headline .mobileTitle, .mobileOnly { display: none; }
 @media (max-width: 600px) {
-  .hero { min-height: min(100svh, 660px); padding-top: 104px; padding-bottom: 28px; }
-  .scene { aspect-ratio: 1440 / 840; }
-  .artwork { inset: 40px 0 auto; aspect-ratio: 1440 / 662; }
-  .metadata { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; font-size: 10px; letter-spacing: .3px; }
-  .metadata p:nth-child(even) { text-align: right; }
-  .metadata p:last-child { font-size: 9px; letter-spacing: .3px; }
+  .hero { min-height: 0; display: block; padding: 82px 0 4px; }
+  .scene { aspect-ratio: 349.545 / 574; }
+  .artwork { inset: auto 0 0; height: 91.63763%; overflow: visible; }
+  .metadata { top: 2.96167%; left: 2.28869%; width: 97.27%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; font-size: clamp(8px, 3.147cqw, 14px); line-height: 1.3; letter-spacing: .2918px; }
+  .metadata p:nth-child(2), .metadata p:last-child { text-align: right; }
+  .metadata p:last-child { font-size: inherit; letter-spacing: .2918px; }
+  .headline { inset: 0; width: 100%; height: 100%; font-size: inherit; }
+  .headline .desktopTitle { display: none; }
+  .headline .mobileTitle { display: block; position: absolute; inset: 0; }
+  .mobileTitle > span { position: absolute; left: 0; font: 700 36.536cqw/30.975cqw var(--font-display); letter-spacing: -2.192cqw; }
+  .mobileTitle > :nth-child(1) { top: 58.0755cqw; left: 2.2887cqw; font-size: 6.713cqw; line-height: 8.151cqw; letter-spacing: -.4028cqw; }
+  .mobileTitle > :nth-child(2) { top: 66.292cqw; font-size: 32.962cqw; line-height: 28.197cqw; letter-spacing: -1.978cqw; }
+  .mobileTitle > :nth-child(3) { top: 92.366cqw; }
+  .mobileTitle > :nth-child(4) { top: 121.547cqw; }
+  .objectPosition { left: var(--mobile-left) !important; top: var(--mobile-top) !important; width: var(--mobile-width) !important; height: var(--mobile-height) !important; }
+  .backgroundObject, .objectPosition[data-decoration="logo"] { display: none; }
+  .mobileOnly { display: block; }
 }

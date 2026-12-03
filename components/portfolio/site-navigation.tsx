@@ -8,6 +8,7 @@ import { disciplineNames } from "@/lib/projects/catalogue";
 import type { ProjectCategory } from "@/lib/projects/types";
 import original from "../../app/page.module.css";
 import styles from "./records.module.css";
+import { MobileNavigation } from "./mobile-navigation";
 
 export function SiteNavigation({ language, onLanguageChange, categoryPage = false, contactPage = false }: { language: Language; onLanguageChange: () => void; categoryPage?: boolean; contactPage?: boolean }) {
   const [active, setActive] = useState(contactPage ? "contact" : "work");
@@ -28,7 +29,7 @@ export function SiteNavigation({ language, onLanguageChange, categoryPage = fals
     return () => { observer.disconnect(); document.removeEventListener("pointerdown", closeMenu); };
   }, []);
 
-  return <header className={`${original.fixedNavigation} ${original.fixedNavigationInverted} ${styles.restoredNavigation}`}>
+  return <><MobileNavigation language={language} onLanguageChange={onLanguageChange} homePage={!categoryPage && !contactPage} /><header className={`${original.fixedNavigation} ${original.fixedNavigationInverted} ${styles.restoredNavigation}`}>
     <div className={`${original.fixedNavigationGroup} ${styles.navGroup}`}>
       <Link className={`${original.fixedHome} ${styles.navHome}`} href={`${base}#home`} aria-label={es ? "Volver al inicio" : "Back to top"}><Image src="/assets/star.png" width={29} height={33} alt="" /></Link>
       <nav className={`${original.navigation} ${styles.navPill}`} aria-label={es ? "Navegación principal" : "Main navigation"}>
@@ -44,5 +45,5 @@ export function SiteNavigation({ language, onLanguageChange, categoryPage = fals
         <button className={`${original.navLink} ${original.languageToggle} ${styles.navItem} ${styles.navLanguage}`} type="button" onClick={onLanguageChange} aria-label={es ? "Cambiar el idioma a inglés" : "Switch language to Spanish"}>{es ? "EN" : "ES"}</button>
       </nav>
     </div>
-  </header>;
+  </header></>;
 }

@@ -44,12 +44,16 @@
 }
 @media (max-width: 600px) {
   .designer { padding-block: 64px 80px; }
-  .title { font-size: clamp(42px, 11.8cqw, 64px); margin-bottom: 88px; }
+  .title { font-size: clamp(42px, 11.8cqw, 64px); margin-bottom: 41px; }
   .grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .photo { width: min(70%, 256px); margin-inline: auto; grid-row: auto; }
+  .photo { width: min(70%, 256px); margin-inline: auto; grid-row: auto; padding-top: 0; }
+  .photoArtwork { aspect-ratio: 244.671 / 291.383; }
+  .portrait { position: absolute; top: 8.168%; left: 6.6784%; right: 6.3227%; width: auto; height: 86.337%; aspect-ratio: auto; border-width: 3.7663cqw; }
+  .pin { top: -24.60446cqw; left: 16.46698%; width: 67.13552%; }
   .details { grid-column: auto; gap: 36px; }
-  .designer h3 { font-size: 22px; }
+  .designer h3 { font-size: 20px; line-height: 1.287; letter-spacing: -.2792px; margin-bottom: 2.233px; }
   .designer p, .designer a, .specialties ul { font-size: 18px; line-height: 1.35; }
   .biography { gap: 28px; }
-  .toolList { justify-content: flex-start; gap: 10px; padding: 13px; }
+  .toolList { justify-content: space-between; gap: 6px; padding: 11px 16px; border-radius: 14px; }
+  .toolList li { flex-basis: 38.53px; }
 }

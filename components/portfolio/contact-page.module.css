@@ -24,6 +24,8 @@
   .columns { grid-template-columns: minmax(0, 1fr); gap: 44px; }
   .details { gap: 22px; font-size: 14px; }
   .nameFields { gap: 16px; }
+  .form { gap: 16px; }
+  .form .messageField { height: 132px; }
   .form label { font-size: 14px; }
   .form input, .form textarea { font-size: 16px; }
 }
