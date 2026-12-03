@@ -29,7 +29,7 @@ test("only the selected social presentation enters the full-screen gallery", asy
 test("UX screenshots are validated and included in the same gallery while existing projects remain valid", async () => {
   const base = (await projects).find(project => project.category === "ux-ui");
   assert.ok(base?.category === "ux-ui");
-  const media = { ...base.media, screens: [{ desktop: "/projects/example/desktop.jpg", mobile: "/projects/example/mobile.jpg" }], wireframes: ["/projects/example/wireframe.jpg"] };
+  const media = { ...base.media, gallery: undefined, screens: [{ desktop: "/projects/example/desktop.jpg", mobile: "/projects/example/mobile.jpg" }], wireframes: ["/projects/example/wireframe.jpg"] };
   const manifest = projectManifestSchema.parse({ ...base, media });
   assert.ok(collectAssetPaths(manifest).includes(media.screens[0].mobile));
   const items = projectMedia({ project: { ...base, media }, slug: base.slug, category: base.category, position: 1 }, "en");
@@ -155,4 +155,18 @@ test("brand backgrounds and the packaging composition preserve the original artw
   assert.equal(projectManifestSchema.safeParse({ ...tsk, media: { gallery: tsk.media.gallery.slice(1) } }).success, false);
   assert.ok(tsk.media.gallery[2].width! >= 790);
   assert.ok(tsk.media.gallery[7].width! >= 3000);
+});
+
+
+test("Green & Go publishes its thirteen original artworks and real prototype links", async () => {
+  const project = (await projects).find(item => item.slug === "green-and-go");
+  assert.ok(project?.category === "ux-ui");
+  assert.equal(project.media.gallery?.length, 13);
+  const manifest = projectManifestSchema.parse(project);
+  const items = projectMedia({ project, slug: project.slug, category: project.category, position: 1 }, "es");
+  assert.equal(items.length, 13);
+  assert.ok(items.every(item => item.unoptimized && item.width && item.height));
+  assert.ok(items.every(item => collectAssetPaths(manifest).includes(item.src)));
+  assert.ok(project.media.prototypeUrl?.includes("zBer56qKSvnXfSiXmivPTV"));
+  assert.equal(gallerySlides(items).length, 13);
 });

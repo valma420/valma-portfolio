@@ -62,6 +62,7 @@ export function projectMedia(entry: ProjectEntry, language: Language): ProjectMe
       return project.media.pieces.flatMap((item, index) => item.src ? [{ ...item, id: `piece-${index}`, src: item.src, alt: copy.pieces?.[index]?.title ?? `${project.client} / ${es ? "Pieza" : "Piece"} ${index + 1}` }] : []);
     case "ux-ui":
       return [
+        ...(project.media.gallery ?? []).map((item, index) => ({ ...item, id: `ux-gallery-${index}`, alt: copy.galleryAlts?.[index] ?? `${project.client} / ${es ? "Pieza" : "Artwork"} ${index + 1}` })),
         ...(project.media.wireframes ?? []).map((src, index) => ({ id: `wireframe-${index}`, src, alt: `${project.client} / Wireframe ${index + 1}` })),
         ...(project.media.screens ?? []).flatMap((screen, index) => {
           const title = copy.screens?.[index]?.title ?? `${es ? "Pantalla" : "Screen"} ${index + 1}`;

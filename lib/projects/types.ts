@@ -106,6 +106,9 @@ export type UxUiProject = ProjectBase & {
   media: {
     appName: string;
     appDomain: string;
+    gallery?: BrandGalleryImage[];
+    prototypeUrl?: string;
+    caseStudyUrl?: string;
     screens?: Array<{ desktop?: string; mobile?: string }>;
     wireframes?: string[];
   };

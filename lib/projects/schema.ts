@@ -59,6 +59,9 @@ const uxManifestSchema = baseManifestSchema.extend({
   media: z.object({
     appName: z.string().min(1),
     appDomain: z.string().min(1),
+    gallery: z.array(z.object({ src: projectAssetSchema, width: z.number().int().positive(), height: z.number().int().positive(), fit: z.enum(["contain", "cover"]).optional(), unoptimized: z.boolean().optional() })).min(7).optional(),
+    prototypeUrl: z.url().optional(),
+    caseStudyUrl: z.url().optional(),
     screens: z.array(z.object({ desktop: projectAssetSchema.optional(), mobile: projectAssetSchema.optional() }).refine(screen => Boolean(screen.desktop || screen.mobile), { message: "debe definir desktop o mobile" })).optional(),
     wireframes: z.array(projectAssetSchema).optional(),
   }),

@@ -7,7 +7,7 @@
   "featured": true,
   "order": 1,
   "draft": false,
-  "externalUrl": "https://www.behance.net/valentinamasso1",
+  "externalUrl": "https://www.figma.com/proto/zBer56qKSvnXfSiXmivPTV/Proyecto-Coderhouse?page-id=362%3A3818&node-id=374-6778&scaling=scale-down&content-scaling=fixed&starting-point-node-id=374%3A6778",
   "rail": {
     "size": "wide",
     "artwork": "sky"
@@ -26,6 +26,102 @@
   },
   "media": {
     "appName": "G&G",
-    "appDomain": "greenandgo.app"
-  }
+    "appDomain": "greenandgo.app",
+    "gallery": [
+      {
+        "src": "/projects/green-and-go/hero-phones.webp",
+        "fit": "contain",
+        "width": 1332,
+        "height": 1333,
+        "unoptimized": true
+      },
+      {
+        "src": "/projects/green-and-go/fresh-selection.webp",
+        "fit": "contain",
+        "width": 611,
+        "height": 833,
+        "unoptimized": true
+      },
+      {
+        "src": "/projects/green-and-go/fresh-food.webp",
+        "fit": "contain",
+        "width": 649,
+        "height": 838,
+        "unoptimized": true
+      },
+      {
+        "src": "/projects/green-and-go/organic-delivery.webp",
+        "fit": "contain",
+        "width": 1287,
+        "height": 811,
+        "unoptimized": true
+      },
+      {
+        "src": "/projects/green-and-go/shopping-mockup.webp",
+        "fit": "contain",
+        "width": 1761,
+        "height": 1202,
+        "unoptimized": true
+      },
+      {
+        "src": "/projects/green-and-go/eat-your-greens.webp",
+        "fit": "contain",
+        "width": 1752,
+        "height": 451,
+        "unoptimized": true
+      },
+      {
+        "src": "/projects/green-and-go/screen-onboarding.webp",
+        "fit": "contain",
+        "width": 528,
+        "height": 1086,
+        "unoptimized": true
+      },
+      {
+        "src": "/projects/green-and-go/screen-login.webp",
+        "fit": "contain",
+        "width": 528,
+        "height": 1086,
+        "unoptimized": true
+      },
+      {
+        "src": "/projects/green-and-go/screen-home.webp",
+        "fit": "contain",
+        "width": 528,
+        "height": 1086,
+        "unoptimized": true
+      },
+      {
+        "src": "/projects/green-and-go/screen-vegetables.webp",
+        "fit": "contain",
+        "width": 528,
+        "height": 1086,
+        "unoptimized": true
+      },
+      {
+        "src": "/projects/green-and-go/screen-profile.webp",
+        "fit": "contain",
+        "width": 528,
+        "height": 1086,
+        "unoptimized": true
+      },
+      {
+        "src": "/projects/green-and-go/screen-add-card.webp",
+        "fit": "contain",
+        "width": 528,
+        "height": 1086,
+        "unoptimized": true
+      },
+      {
+        "src": "/projects/green-and-go/screen-checkout.webp",
+        "fit": "contain",
+        "width": 528,
+        "height": 1086,
+        "unoptimized": true
+      }
+    ],
+    "prototypeUrl": "https://www.figma.com/proto/zBer56qKSvnXfSiXmivPTV/Proyecto-Coderhouse?page-id=362%3A3818&node-id=374-6778&scaling=scale-down&content-scaling=fixed&starting-point-node-id=374%3A6778",
+    "caseStudyUrl": "https://www.figma.com/deck/3bFMeXP7UZlhHZh3gvykI5"
+  },
+  "presentation": "mobile"
 }
