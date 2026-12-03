@@ -151,8 +151,8 @@ test("brand backgrounds and the packaging composition preserve the original artw
   assert.ok(tsk?.category === "branding");
   assert.equal(tsk.presentation, "packaging");
   assert.ok(tsk.media.gallery.every(item => item.unoptimized));
-  assert.deepEqual(tsk.media.gallery.map(item => item.src.split("/").at(-1)), ["09", "01", "03", "07", "02", "06", "04", "05", "08"].map(code => `b-tsk-product-${code}.webp`));
+  assert.deepEqual(tsk.media.gallery.map(item => item.src.split("/").at(-1)), ["juiceclub", "zentrica", "labels-blue", "juices-context", "shot-tennis", "shot-labels", "shots-context", "juice-range"].map(name => `${name}.webp`));
   assert.equal(projectManifestSchema.safeParse({ ...tsk, media: { gallery: tsk.media.gallery.slice(1) } }).success, false);
-  assert.equal(tsk.media.gallery[0].width, 365);
-  assert.equal(tsk.media.gallery[1].width, 267);
+  assert.ok(tsk.media.gallery[2].width! >= 790);
+  assert.ok(tsk.media.gallery[7].width! >= 3000);
 });

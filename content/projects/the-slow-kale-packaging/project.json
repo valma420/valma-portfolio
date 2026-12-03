@@ -10,84 +10,65 @@
   "draft": false,
   "rail": {
     "size": "wide",
-    "cover": "/projects/the-slow-kale-packaging/b-tsk-product-09.webp"
+    "cover": "/projects/the-slow-kale-packaging/labels-blue.webp"
   },
   "media": {
     "gallery": [
       {
-        "src": "/projects/the-slow-kale-packaging/b-tsk-product-09.webp",
+        "src": "/projects/the-slow-kale-packaging/juiceclub.webp",
         "fit": "contain",
-        "width": 365,
-        "height": 494,
+        "width": 1042,
+        "height": 284,
         "unoptimized": true
       },
       {
-        "src": "/projects/the-slow-kale-packaging/b-tsk-product-01.webp",
+        "src": "/projects/the-slow-kale-packaging/zentrica.webp",
         "fit": "contain",
-        "width": 267,
-        "height": 267,
+        "width": 1042,
+        "height": 950,
         "unoptimized": true
       },
       {
-        "src": "/projects/the-slow-kale-packaging/b-tsk-product-03.webp",
+        "src": "/projects/the-slow-kale-packaging/labels-blue.webp",
         "fit": "contain",
-        "width": 464,
-        "height": 148,
-        "unoptimized": true,
-        "crop": {
-          "left": 0,
-          "top": 0.08108108108108109,
-          "right": 0,
-          "bottom": 0.06756756756756757
-        }
-      },
-      {
-        "src": "/projects/the-slow-kale-packaging/b-tsk-product-07.webp",
-        "fit": "contain",
-        "width": 464,
-        "height": 423,
+        "width": 796,
+        "height": 1268,
         "unoptimized": true
       },
       {
-        "src": "/projects/the-slow-kale-packaging/b-tsk-product-02.webp",
+        "src": "/projects/the-slow-kale-packaging/juices-context.webp",
         "fit": "contain",
-        "width": 885,
-        "height": 564,
+        "width": 1169,
+        "height": 1262,
         "unoptimized": true
       },
       {
-        "src": "/projects/the-slow-kale-packaging/b-tsk-product-06.webp",
+        "src": "/projects/the-slow-kale-packaging/shot-tennis.webp",
         "fit": "contain",
-        "width": 516,
-        "height": 661,
+        "width": 1159,
+        "height": 1486,
         "unoptimized": true
       },
       {
-        "src": "/projects/the-slow-kale-packaging/b-tsk-product-04.webp",
+        "src": "/projects/the-slow-kale-packaging/shot-labels.webp",
         "fit": "contain",
-        "width": 319,
-        "height": 661,
+        "width": 718,
+        "height": 1479,
         "unoptimized": true
       },
       {
-        "src": "/projects/the-slow-kale-packaging/b-tsk-product-05.webp",
+        "src": "/projects/the-slow-kale-packaging/shots-context.webp",
         "fit": "contain",
-        "width": 497,
-        "height": 655,
+        "width": 1119,
+        "height": 1474,
         "unoptimized": true
       },
       {
-        "src": "/projects/the-slow-kale-packaging/b-tsk-product-08.webp",
+        "src": "/projects/the-slow-kale-packaging/juice-range.webp",
         "fit": "contain",
-        "width": 1365,
-        "height": 877,
-        "unoptimized": true,
-        "crop": {
-          "left": 0,
-          "top": 0.18,
-          "right": 0,
-          "bottom": 0.1
-        }
+        "width": 3074,
+        "height": 1224,
+        "unoptimized": true
       }
     ]
   }

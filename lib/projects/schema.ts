@@ -77,7 +77,7 @@ const brandingManifestSchema = baseManifestSchema.extend({
       .min(1),
   }),
 }).refine(project => !project.presentation || project.media.gallery.every(image => image.width && image.height), { message: "Cada imagen de la composición necesita ancho y alto" })
-  .refine(project => project.presentation !== "packaging" || project.media.gallery.length === 9, { message: "La composición de packaging necesita sus nueve piezas" });
+  .refine(project => project.presentation !== "packaging" || project.media.gallery.length === 8, { message: "La composición de packaging necesita sus ocho piezas" });
 
 const graphicManifestSchema = baseManifestSchema.extend({
   category: z.literal("graphic-systems"),

@@ -16,25 +16,22 @@ export function PackagingPresentation({ project, language }: { project: Branding
         <h1>{project.client}</h1>
         <p>{project.translations[language].summary}</p>
       </div>
-      <div className={s.packagingLabels}>
-        <PackagingArtwork index={0} className={s.juiceLabel} sizes="(max-width: 600px) 55vw, 365px" />
-        <PackagingArtwork index={1} className={s.shotLabel} sizes="(max-width: 600px) 40vw, 267px" />
-      </div>
     </header>
     <div className={s.packagingGallery}>
       <div className={s.packagingTop}>
         <div className={s.packagingStack}>
-          <PackagingArtwork index={2} sizes="(max-width: 600px) 32vw, 425px" />
-          <PackagingArtwork index={3} sizes="(max-width: 600px) 32vw, 425px" />
+          <PackagingArtwork index={0} sizes="(max-width: 600px) 32vw, 425px" />
+          <PackagingArtwork index={1} sizes="(max-width: 600px) 32vw, 425px" />
         </div>
-        <PackagingArtwork index={4} sizes="(max-width: 600px) 64vw, 811px" />
+        <PackagingArtwork index={2} sizes="(max-width: 600px) 24vw, 324px" />
+        <PackagingArtwork index={3} sizes="(max-width: 600px) 36vw, 477px" />
       </div>
       <div className={s.packagingShots}>
-        <PackagingArtwork index={5} sizes="(max-width: 600px) 38vw, 475px" />
-        <PackagingArtwork index={6} sizes="(max-width: 600px) 23vw, 294px" />
-        <PackagingArtwork index={7} sizes="(max-width: 600px) 36vw, 458px" />
+        <PackagingArtwork index={4} sizes="(max-width: 600px) 38vw, 475px" />
+        <PackagingArtwork index={5} sizes="(max-width: 600px) 23vw, 294px" />
+        <PackagingArtwork index={6} sizes="(max-width: 600px) 36vw, 458px" />
       </div>
-      <PackagingArtwork index={8} className={s.packagingLineup} sizes="(max-width: 1392px) 90vw, 1252px" />
+      <PackagingArtwork index={7} className={s.packagingLineup} sizes="(max-width: 1392px) 90vw, 1252px" />
     </div>
   </section>;
 }
