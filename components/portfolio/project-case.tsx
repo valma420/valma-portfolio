@@ -11,8 +11,9 @@ import styles from "./records.module.css";
 
 export function ProjectCover({ project, priority = false, language = "en" }: { project: PortfolioProject; priority?: boolean; language?: Language }) {
   const source = project.slug === "vicio" ? "/projects/vicio/feed-10.jpg" : project.rail.cover ?? (project.layout === "brand-mosaic" ? project.media.gallery[0]?.src : undefined);
-  const unoptimized = project.category === "branding" && project.media.gallery.some(item => item.src === source && item.unoptimized);
-  if (source) return <Image src={source} alt={project.translations[language].coverAlt ?? `${language === "es" ? "Tapa del proyecto" : "Project cover for"} ${project.client}`} fill sizes="(max-width: 700px) 72vw, 450px" quality={90} unoptimized={unoptimized} priority={priority} />;
+  const coverMedia = project.category === "branding" ? project.media.gallery.find(item => item.src === source) : project.category === "graphic-systems" ? project.media.pieces.find(item => item.src === source) : undefined;
+  const unoptimized = coverMedia?.unoptimized;
+  if (source) return <Image src={source} alt={project.translations[language].coverAlt ?? `${language === "es" ? "Tapa del proyecto" : "Project cover for"} ${project.client}`} fill sizes="(max-width: 700px) 72vw, 450px" quality={90} unoptimized={unoptimized} style={{ objectFit: coverMedia?.fit ?? "cover", backgroundColor: coverMedia?.background }} priority={priority} />;
   return <div className={`${styles.typeCover} ${project.category === "ux-ui" ? styles.skyCover : styles.wineCover}`}><small>{disciplineNames[project.category][language]}</small><strong><FittedText>{project.client}</FittedText></strong><span>{projectPeriod(project)}</span></div>;
 }
 

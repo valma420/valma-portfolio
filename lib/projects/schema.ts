@@ -68,6 +68,7 @@ const brandingManifestSchema = baseManifestSchema.extend({
           height: z.number().int().positive().optional(),
           columnSpan: z.number().int().min(1).max(3).optional(),
           row: z.number().int().positive().optional(),
+          rowWidth: z.number().int().positive().max(1252).optional(),
           background: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
           unoptimized: z.boolean().optional(),
           crop: z.object({ left: z.number().min(0).max(.9), top: z.number().min(0).max(.9), right: z.number().min(0).max(.9), bottom: z.number().min(0).max(.9) }).refine(crop => crop.left + crop.right < 1 && crop.top + crop.bottom < 1, { message: "El encuadre debe conservar un área visible" }).optional(),
@@ -89,6 +90,13 @@ const graphicManifestSchema = baseManifestSchema.extend({
             id: slugSchema,
             variant: z.enum(["mulholland", "distort", "frame"]).optional(),
             src: projectAssetSchema.optional(),
+            width: z.number().int().positive().optional(),
+            height: z.number().int().positive().optional(),
+            row: z.number().int().positive().optional(),
+            rowWidth: z.number().int().positive().max(1252).optional(),
+            fit: z.enum(["contain", "cover"]).optional(),
+            background: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+            unoptimized: z.boolean().optional(),
           })
           .refine(({ src, variant }) => Boolean(src || variant), {
             message: "debe definir src o variant",

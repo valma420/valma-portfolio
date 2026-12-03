@@ -126,3 +126,29 @@ test("the AKDemia branding mosaic includes nine pieces in complete rows, with ma
   assert.equal(projectManifestSchema.safeParse(invalid).success, false);
   assert.equal(mediaAspectRatio({ width: 1080, height: 1920 }), 9 / 16);
 });
+
+test("selected graphic artwork keeps its order, proportions and image quality in the full-screen gallery", async () => {
+  for (const slug of ["historias-minimas", "kit-esoterico", "mulholland-dr", "press-kit-milo-j"]) {
+    const project = (await projects).find(project => project.slug === slug);
+    assert.ok(project?.category === "graphic-systems");
+    const items = projectMedia({ project, slug, category: project.category, position: 1 }, "en");
+    assert.equal(items.length, project.media.pieces.length);
+    assert.deepEqual(items.map(item => item.src), project.media.pieces.map(item => item.src));
+    assert.ok(items.every(item => item.width && item.height && item.fit === "contain"));
+    assert.deepEqual(gallerySlides(items).map(item => [item.width, item.height, item.unoptimized]), items.map(item => [item.width, item.height, item.unoptimized]));
+  }
+});
+
+test("brand backgrounds and native-resolution row limits reach project media without changing artwork dimensions", async () => {
+  const all = await projects;
+  const faraon = all.find(project => project.slug === "el-faraon-branding");
+  assert.ok(faraon?.category === "branding");
+  const items = projectMedia({ project: faraon, slug: faraon.slug, category: faraon.category, position: 1 }, "es");
+  assert.ok(items.filter(item => item.unoptimized).every(item => item.background === "#fffbf7"));
+  assert.equal(items[0].width, 6170);
+  const tsk = all.find(project => project.slug === "the-slow-kale-packaging");
+  assert.ok(tsk?.category === "branding");
+  assert.ok(tsk.media.gallery.every(item => item.rowWidth && item.unoptimized));
+  assert.equal(tsk.media.gallery[0].width, 365);
+  assert.equal(tsk.media.gallery[1].width, 267);
+});

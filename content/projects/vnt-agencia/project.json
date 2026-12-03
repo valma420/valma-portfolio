@@ -4,22 +4,78 @@
   "year": 2025,
   "category": "branding",
   "layout": "brand-mosaic",
+  "presentation": "mosaic",
   "featured": true,
   "order": 1,
   "draft": false,
   "rail": {
     "size": "wide",
-    "cover": "/projects/vnt-agencia/mockup-sign.webp"
+    "cover": "/projects/vnt-agencia/b-vnt-09.png"
   },
   "media": {
     "gallery": [
-      { "src": "/projects/vnt-agencia/brand-logo.webp", "fit": "contain" },
-      { "src": "/projects/vnt-agencia/brand-symbol.webp", "fit": "contain" },
-      { "src": "/projects/vnt-agencia/brand-pattern.webp", "fit": "cover" },
-      { "src": "/projects/vnt-agencia/mockup-sign.webp", "fit": "cover" },
-      { "src": "/projects/vnt-agencia/mockup-stickers.webp", "fit": "cover" },
-      { "src": "/projects/vnt-agencia/mockup-card.webp", "fit": "cover" },
-      { "src": "/projects/vnt-agencia/mockup-tote.webp", "fit": "cover" }
+      {
+        "src": "/projects/vnt-agencia/b-vnt-09.png",
+        "fit": "contain",
+        "width": 11410,
+        "height": 4872,
+        "row": 1,
+        "unoptimized": true,
+        "background": "#f7f7f7"
+      },
+      {
+        "src": "/projects/vnt-agencia/b-vnt-06.webp",
+        "fit": "contain",
+        "width": 2800,
+        "height": 1866,
+        "row": 1
+      },
+      {
+        "src": "/projects/vnt-agencia/b-vnt-12.png",
+        "fit": "contain",
+        "width": 10241,
+        "height": 1897,
+        "row": 2,
+        "unoptimized": true,
+        "background": "#f7f7f7"
+      },
+      {
+        "src": "/projects/vnt-agencia/b-vnt-10.png",
+        "fit": "contain",
+        "width": 4501,
+        "height": 8001,
+        "row": 3,
+        "unoptimized": true
+      },
+      {
+        "src": "/projects/vnt-agencia/b-vnt-01.webp",
+        "fit": "contain",
+        "width": 2800,
+        "height": 2100,
+        "row": 3
+      },
+      {
+        "src": "/projects/vnt-agencia/b-vnt-05.png",
+        "fit": "contain",
+        "width": 1080,
+        "height": 1080,
+        "row": 3,
+        "unoptimized": true
+      },
+      {
+        "src": "/projects/vnt-agencia/b-vnt-08.webp",
+        "fit": "contain",
+        "width": 1866,
+        "height": 2800,
+        "row": 4
+      },
+      {
+        "src": "/projects/vnt-agencia/b-vnt-07.webp",
+        "fit": "contain",
+        "width": 2800,
+        "height": 2100,
+        "row": 4
+      }
     ]
   }
 }

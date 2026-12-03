@@ -1,0 +1,67 @@
+{
+  "slug": "kit-esoterico",
+  "client": "Kit esotérico",
+  "year": 2025,
+  "category": "graphic-systems",
+  "layout": "graphic-carousel",
+  "presentation": "system",
+  "featured": false,
+  "order": 3,
+  "draft": false,
+  "rail": {
+    "size": "wide",
+    "cover": "/projects/kit-esoterico/g-kit-esoterico-01.webp"
+  },
+  "media": {
+    "pieces": [
+      {
+        "id": "g-kit-esoterico-01",
+        "src": "/projects/kit-esoterico/g-kit-esoterico-01.webp",
+        "fit": "contain",
+        "width": 2800,
+        "height": 1452,
+        "row": 1
+      },
+      {
+        "id": "g-kit-esoterico-05",
+        "src": "/projects/kit-esoterico/g-kit-esoterico-05.webp",
+        "fit": "contain",
+        "width": 2800,
+        "height": 2100,
+        "row": 2
+      },
+      {
+        "id": "g-kit-esoterico-02",
+        "src": "/projects/kit-esoterico/g-kit-esoterico-02.webp",
+        "fit": "contain",
+        "width": 2800,
+        "height": 2100,
+        "row": 3
+      },
+      {
+        "id": "g-kit-esoterico-03",
+        "src": "/projects/kit-esoterico/g-kit-esoterico-03.webp",
+        "fit": "contain",
+        "width": 2800,
+        "height": 2100,
+        "row": 3
+      },
+      {
+        "id": "g-kit-esoterico-06",
+        "src": "/projects/kit-esoterico/g-kit-esoterico-06.webp",
+        "fit": "contain",
+        "width": 2800,
+        "height": 1475,
+        "row": 4
+      },
+      {
+        "id": "g-kit-esoterico-04",
+        "src": "/projects/kit-esoterico/g-kit-esoterico-04.webp",
+        "fit": "contain",
+        "width": 2800,
+        "height": 1090,
+        "row": 5
+      }
+    ]
+  }
+}

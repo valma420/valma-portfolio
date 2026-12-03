@@ -96,6 +96,7 @@
 .brandRow { display: flex; gap: 16px; align-items: stretch; }
 .brandTile { position: relative; min-width: 0; }
 .brandTile .brandArtwork { height: 100%; border: 0; border-radius: 0; background: transparent; }
+.graphicCollection .brandGrid, .graphicCollection .brandRow { gap: 24px; }
 .brandFoundation { display: grid; grid-template-columns: minmax(0, 431.2fr) minmax(0, 800.8fr); gap: 4.938cqw; margin-top: 72px; align-items: start; }
 .brandFoundation > .placeholder { aspect-ratio: 16/9; }
 .brandFoundation h3 { margin: 0 0 16px; font: 400 28px/1.1 var(--font-display); }
@@ -199,6 +200,7 @@
   .socialSections { gap: 56px; }
   .brandMosaic { grid-template-rows: repeat(2, 220px); gap: 12px; }
   .brandRow { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .graphicCollection .brandGrid, .graphicCollection .brandRow { gap: 20px; }
   .mosaicTall { width: 280px; }
   .mosaicTile { width: 210px; }
   .brandFoundation { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 48px; }

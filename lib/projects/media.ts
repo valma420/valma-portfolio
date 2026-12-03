@@ -59,7 +59,7 @@ export function projectMedia(entry: ProjectEntry, language: Language): ProjectMe
     case "branding":
       return project.media.gallery.map((item, index) => ({ ...item, id: `gallery-${index}`, alt: copy.galleryAlts?.[index] ?? `${project.client} / ${es ? "Aplicación" : "Application"} ${index + 1}` }));
     case "graphic-systems":
-      return project.media.pieces.flatMap((item, index) => item.src ? [{ id: `piece-${index}`, src: item.src, alt: copy.pieces?.[index]?.title ?? `${project.client} / ${es ? "Pieza" : "Piece"} ${index + 1}` }] : []);
+      return project.media.pieces.flatMap((item, index) => item.src ? [{ ...item, id: `piece-${index}`, src: item.src, alt: copy.pieces?.[index]?.title ?? `${project.client} / ${es ? "Pieza" : "Piece"} ${index + 1}` }] : []);
     case "ux-ui":
       return [
         ...(project.media.wireframes ?? []).map((src, index) => ({ id: `wireframe-${index}`, src, alt: `${project.client} / Wireframe ${index + 1}` })),

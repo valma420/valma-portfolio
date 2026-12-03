@@ -4,18 +4,33 @@
   "year": 2025,
   "category": "graphic-systems",
   "layout": "graphic-carousel",
+  "presentation": "single",
   "featured": true,
   "order": 1,
   "draft": false,
   "rail": {
     "size": "narrow",
-    "artwork": "wine"
+    "cover": "/projects/mulholland-dr/g-mulholland-drive-03.webp"
   },
   "media": {
     "pieces": [
-      { "id": "mulholland", "variant": "mulholland" },
-      { "id": "distort", "variant": "distort" },
-      { "id": "frame", "variant": "frame" }
+      {
+        "id": "g-mulholland-drive-03",
+        "src": "/projects/mulholland-dr/g-mulholland-drive-03.webp",
+        "fit": "contain",
+        "width": 1400,
+        "height": 883,
+        "row": 1
+      },
+      {
+        "id": "g-mulholland-drive-01",
+        "src": "/projects/mulholland-dr/g-mulholland-drive-01.webp",
+        "fit": "contain",
+        "width": 1401,
+        "height": 1914,
+        "row": 2,
+        "rowWidth": 650
+      }
     ]
   }
 }

@@ -6,7 +6,7 @@ import { disciplineNames, entryTitle, projectPeriod, type ProjectEntry } from "@
 import { entryPresentation } from "@/lib/projects/presentation";
 import { mediaAspectRatio, projectMedia } from "@/lib/projects/media";
 import { ProjectMedia, ProjectMediaGallery, useProjectMedia } from "./project-media";
-import type { BrandingProject, Language } from "@/lib/projects/types";
+import type { BrandGalleryImage, BrandingProject, Language } from "@/lib/projects/types";
 import { FittedText } from "./fitted-text";
 import s from "./project-pages.module.css";
 
@@ -107,26 +107,33 @@ function SocialDisplay({ entry, language }: { entry: ProjectEntry; language: Lan
   </div>;
 }
 
-function BrandMosaic({ project, language }: { project: BrandingProject; language: Language }) {
+type ArtworkTile = Pick<BrandGalleryImage, "width" | "height" | "row" | "rowWidth" | "crop"> & { key: string; mediaId: string; label: string };
+
+function ArtworkRows({ items, language }: { items: ArtworkTile[]; language: Language }) {
   const rows = new Map<number, number[]>();
-  project.media.gallery.forEach((item, i) => {
+  items.forEach((item, i) => {
     const row = item.row ?? Math.floor(i / 3) + 1;
     rows.set(row, [...(rows.get(row) ?? []), i]);
   });
-  return <section className={s.displaySection} aria-label={language === "es" ? "Mosaico de identidad" : "Brand mosaic"} data-display="branding">
-    <div className={s.brandGrid}>
-      {[...rows].sort(([a], [b]) => a - b).map(([row, indices]) => <div className={s.brandRow} key={row}>
+  return <div className={s.brandGrid}>
+      {[...rows].sort(([a], [b]) => a - b).map(([row, indices]) => <div className={s.brandRow} key={row} style={items[indices[0]].rowWidth ? { maxWidth: items[indices[0]].rowWidth, marginInline: "auto", width: "100%" } : undefined}>
         {indices.map(i => {
-          const item = project.media.gallery[i];
+          const item = items[i];
           const ratio = mediaAspectRatio(item);
-          const fraction = ratio / indices.reduce((total, index) => total + mediaAspectRatio(project.media.gallery[index]), 0);
-          const sizes = `(max-width: 600px) calc(100vw - 40px), (max-width: 1392px) ${90 * fraction}vw, ${1252 * fraction}px`;
-          return <div key={item.src} className={s.brandTile} style={{ aspectRatio: ratio, flex: `${ratio} 1 0` }}>
-          <MediaPlaceholder label={project.translations[language].galleryAlts?.[i] ?? `${project.client} ${i + 1}`} language={language} className={s.brandArtwork} mediaId={`gallery-${i}`} sizes={sizes} />
+          const fraction = ratio / indices.reduce((total, index) => total + mediaAspectRatio(items[index]), 0);
+          const maxWidth = items[indices[0]].rowWidth ?? 1252;
+          const sizes = `(max-width: 600px) calc(100vw - 40px), (max-width: 1392px) ${90 * fraction}vw, ${maxWidth * fraction}px`;
+          return <div key={item.key} className={s.brandTile} style={{ aspectRatio: ratio, flex: `${ratio} 1 0` }}>
+          <MediaPlaceholder label={item.label} language={language} className={s.brandArtwork} mediaId={item.mediaId} sizes={sizes} />
           </div>;
         })}
       </div>)}
-    </div>
+    </div>;
+}
+
+function BrandMosaic({ project, language }: { project: BrandingProject; language: Language }) {
+  return <section className={s.displaySection} aria-label={language === "es" ? "Mosaico de identidad" : "Brand mosaic"} data-display="branding">
+    <ArtworkRows language={language} items={project.media.gallery.map((item, i) => ({ ...item, key: item.src, mediaId: `gallery-${i}`, label: project.translations[language].galleryAlts?.[i] ?? `${project.client} ${i + 1}` }))} />
   </section>;
 }
 
@@ -169,6 +176,10 @@ function GraphicDisplay({ entry, language }: { entry: ProjectEntry; language: La
   const system = entryPresentation(entry) === "system";
   const piece = entry.project?.translations[language].pieces?.[0];
   const label = piece?.title ?? (es ? "PIEZA" : "PIECE");
+  const project = entry.project?.category === "graphic-systems" ? entry.project : null;
+  if (project && project.media.pieces.every(item => item.src && item.width && item.height)) return <section className={`${s.displaySection} ${s.graphicCollection}`} aria-label={es ? "Piezas del proyecto" : "Project artwork"} data-display="graphic">
+    <ArtworkRows language={language} items={project.media.pieces.map((item, i) => ({ ...item, key: item.id, mediaId: `piece-${i}`, label: project.translations[language].pieces?.[i]?.title ?? `${project.client} ${i + 1}` }))} />
+  </section>;
   return <section className={`${s.displaySection} ${s.graphicDisplay}`} aria-label={system ? (es ? "Sistema gráfico" : "Graphic system") : (es ? "Pieza gráfica" : "Graphic piece")} data-display="graphic">
     <div className={s.displayHeading}><h2>{system ? (es ? "Sistema Gráfico" : "Graphic System") : (es ? "Pieza" : "Piece")}</h2></div>
     <div className={s.graphicViewer}><div className={s.graphicCaption}><span>{entry.project?.client ?? (es ? "Nombre del proyecto" : "Project name")}</span><span>{piece?.meta ?? (es ? "Formato por definir" : "Format to define")}</span></div>
@@ -181,7 +192,8 @@ function GraphicDisplay({ entry, language }: { entry: ProjectEntry; language: La
 export function ProjectPresentation({ entry, language, overlay = false }: { entry: ProjectEntry; language: Language; overlay?: boolean }) {
   const es = language === "es";
   const copy = entry.project?.translations[language];
-  const compact = entry.category === "social-media" || entryPresentation(entry) === "mosaic";
+  const suppliedGraphic = entry.project?.category === "graphic-systems" && entry.project.media.pieces.every(item => item.src && item.width && item.height);
+  const compact = entry.category === "social-media" || entryPresentation(entry) === "mosaic" || suppliedGraphic;
   return <ProjectMediaGallery items={projectMedia(entry, language)} language={language}><article className={`${s.presentation} ${overlay ? s.overlayPresentation : ""}`} data-project-category={entry.category} data-presentation={entryPresentation(entry)}>
     <p className={s.discipline}>{disciplineNames[entry.category][language]}{entry.project ? ` / ${projectPeriod(entry.project)}` : ""}</p>
     <header className={`${s.projectIntro} ${compact && overlay ? s.summaryOnly : ""}`}><div className={s.projectDetails}>

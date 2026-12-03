@@ -1,0 +1,88 @@
+{
+  "slug": "el-faraon-branding",
+  "client": "El Faraón",
+  "year": 2026,
+  "category": "branding",
+  "layout": "brand-mosaic",
+  "presentation": "mosaic",
+  "featured": false,
+  "order": 3,
+  "draft": false,
+  "rail": {
+    "size": "wide",
+    "cover": "/projects/el-faraon-branding/b-el-faraon-06.png"
+  },
+  "media": {
+    "gallery": [
+      {
+        "src": "/projects/el-faraon-branding/b-el-faraon-06.png",
+        "fit": "contain",
+        "width": 6170,
+        "height": 1954,
+        "row": 1,
+        "unoptimized": true,
+        "background": "#fffbf7"
+      },
+      {
+        "src": "/projects/el-faraon-branding/b-el-faraon-01.webp",
+        "fit": "contain",
+        "width": 2109,
+        "height": 2800,
+        "row": 1
+      },
+      {
+        "src": "/projects/el-faraon-branding/b-el-faraon-07.png",
+        "fit": "contain",
+        "width": 7374,
+        "height": 1097,
+        "row": 2,
+        "unoptimized": true,
+        "background": "#fffbf7"
+      },
+      {
+        "src": "/projects/el-faraon-branding/b-el-faraon-05.png",
+        "fit": "contain",
+        "width": 2757,
+        "height": 2758,
+        "row": 3,
+        "unoptimized": true,
+        "background": "#fffbf7"
+      },
+      {
+        "src": "/projects/el-faraon-branding/b-el-faraon-03.webp",
+        "fit": "contain",
+        "width": 2800,
+        "height": 1867,
+        "row": 3
+      },
+      {
+        "src": "/projects/el-faraon-branding/b-el-faraon-08.webp",
+        "fit": "contain",
+        "width": 2800,
+        "height": 2800,
+        "row": 3
+      },
+      {
+        "src": "/projects/el-faraon-branding/b-el-faraon-09.webp",
+        "fit": "contain",
+        "width": 2800,
+        "height": 1867,
+        "row": 4
+      },
+      {
+        "src": "/projects/el-faraon-branding/b-el-faraon-10.webp",
+        "fit": "contain",
+        "width": 2800,
+        "height": 1867,
+        "row": 4
+      },
+      {
+        "src": "/projects/el-faraon-branding/b-el-faraon-11.webp",
+        "fit": "contain",
+        "width": 2022,
+        "height": 2800,
+        "row": 4
+      }
+    ]
+  }
+}

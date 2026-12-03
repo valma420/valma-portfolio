@@ -1,0 +1,92 @@
+{
+  "slug": "press-kit-milo-j",
+  "client": "Milo J",
+  "year": 2022,
+  "category": "graphic-systems",
+  "layout": "graphic-carousel",
+  "presentation": "system",
+  "featured": false,
+  "order": 4,
+  "draft": false,
+  "rail": {
+    "size": "wide",
+    "cover": "/projects/press-kit-milo-j/g-press-kit-milo-j-05.webp"
+  },
+  "media": {
+    "pieces": [
+      {
+        "id": "g-press-kit-milo-j-05",
+        "src": "/projects/press-kit-milo-j/g-press-kit-milo-j-05.webp",
+        "fit": "contain",
+        "width": 1400,
+        "height": 2143,
+        "row": 1,
+        "unoptimized": true,
+        "rowWidth": 560
+      },
+      {
+        "id": "g-press-kit-milo-j-06",
+        "src": "/projects/press-kit-milo-j/g-press-kit-milo-j-06.webp",
+        "fit": "contain",
+        "width": 1400,
+        "height": 908,
+        "row": 2,
+        "unoptimized": true
+      },
+      {
+        "id": "g-press-kit-milo-j-07",
+        "src": "/projects/press-kit-milo-j/g-press-kit-milo-j-07.webp",
+        "fit": "contain",
+        "width": 1400,
+        "height": 983,
+        "row": 3,
+        "unoptimized": true
+      },
+      {
+        "id": "g-press-kit-milo-j-08",
+        "src": "/projects/press-kit-milo-j/g-press-kit-milo-j-08.webp",
+        "fit": "contain",
+        "width": 1400,
+        "height": 983,
+        "row": 3,
+        "unoptimized": true
+      },
+      {
+        "id": "g-press-kit-milo-j-09",
+        "src": "/projects/press-kit-milo-j/g-press-kit-milo-j-09.webp",
+        "fit": "contain",
+        "width": 1400,
+        "height": 983,
+        "row": 3,
+        "unoptimized": true
+      },
+      {
+        "id": "g-press-kit-milo-j-02",
+        "src": "/projects/press-kit-milo-j/g-press-kit-milo-j-02.webp",
+        "fit": "contain",
+        "width": 1400,
+        "height": 999,
+        "row": 4,
+        "unoptimized": true
+      },
+      {
+        "id": "g-press-kit-milo-j-03",
+        "src": "/projects/press-kit-milo-j/g-press-kit-milo-j-03.webp",
+        "fit": "contain",
+        "width": 1400,
+        "height": 1198,
+        "row": 4,
+        "unoptimized": true
+      },
+      {
+        "id": "g-press-kit-milo-j-04",
+        "src": "/projects/press-kit-milo-j/g-press-kit-milo-j-04.webp",
+        "fit": "contain",
+        "width": 1400,
+        "height": 983,
+        "row": 5,
+        "unoptimized": true
+      }
+    ]
+  }
+}

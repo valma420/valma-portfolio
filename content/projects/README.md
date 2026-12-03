@@ -94,6 +94,16 @@ una variante gráfica existente (`variant`). Los textos localizados van en
 `presentation: "single"` muestra una pieza central (por defecto); `"system"`
 usa el conjunto de seis piezas con sus diferentes proporciones.
 
+Las piezas reales pueden incluir `width`, `height`, `fit: "contain"` y `row`.
+Cuando todas tienen archivo y dimensiones, se muestran todas en el orden del
+manifiesto, con sus proporciones originales y sin marcos ni espacios de muestra.
+La galería ampliada conserva ese mismo orden. `unoptimized` conserva archivos
+que requieren evitar otra compresión, como logos, paletas y piezas con texto.
+
+En Branding y Graphic, `rowWidth` limita el ancho de una fila (hasta 1252 px).
+Sirve para no ampliar de más un original pequeño; se declara en la primera
+pieza de la fila. En mobile, las piezas pasan a una sola columna.
+
 ## Comprobaciones
 
 ```bash

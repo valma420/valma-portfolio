@@ -1,0 +1,64 @@
+{
+  "slug": "historias-minimas",
+  "client": "Historias mínimas",
+  "year": 2023,
+  "category": "graphic-systems",
+  "layout": "graphic-carousel",
+  "presentation": "system",
+  "featured": false,
+  "order": 2,
+  "draft": false,
+  "rail": {
+    "size": "wide",
+    "cover": "/projects/historias-minimas/g-historias-minimas-06.webp"
+  },
+  "media": {
+    "pieces": [
+      {
+        "id": "g-historias-minimas-06",
+        "src": "/projects/historias-minimas/g-historias-minimas-06.webp",
+        "fit": "contain",
+        "width": 1400,
+        "height": 2333,
+        "row": 1,
+        "unoptimized": true
+      },
+      {
+        "id": "g-historias-minimas-05",
+        "src": "/projects/historias-minimas/g-historias-minimas-05.webp",
+        "fit": "contain",
+        "width": 1400,
+        "height": 2333,
+        "row": 1,
+        "unoptimized": true
+      },
+      {
+        "id": "g-historias-minimas-02",
+        "src": "/projects/historias-minimas/g-historias-minimas-02.webp",
+        "fit": "contain",
+        "width": 1400,
+        "height": 2333,
+        "row": 1,
+        "unoptimized": true
+      },
+      {
+        "id": "g-historias-minimas-03",
+        "src": "/projects/historias-minimas/g-historias-minimas-03.webp",
+        "fit": "contain",
+        "width": 1400,
+        "height": 2333,
+        "row": 1,
+        "unoptimized": true
+      },
+      {
+        "id": "g-historias-minimas-04",
+        "src": "/projects/historias-minimas/g-historias-minimas-04.webp",
+        "fit": "contain",
+        "width": 1400,
+        "height": 2333,
+        "row": 1,
+        "unoptimized": true
+      }
+    ]
+  }
+}

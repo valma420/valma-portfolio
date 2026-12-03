@@ -72,6 +72,7 @@ export type BrandGalleryImage = {
   height?: number;
   columnSpan?: number;
   row?: number;
+  rowWidth?: number;
   background?: string;
   unoptimized?: boolean;
   crop?: MediaCrop;
@@ -120,6 +121,13 @@ export type GraphicSystemsProject = ProjectBase & {
       id: string;
       variant?: "mulholland" | "distort" | "frame";
       src?: string;
+      width?: number;
+      height?: number;
+      row?: number;
+      rowWidth?: number;
+      fit?: "contain" | "cover";
+      background?: string;
+      unoptimized?: boolean;
     }>;
   };
 };
