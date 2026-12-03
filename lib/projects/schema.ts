@@ -57,7 +57,7 @@ const uxManifestSchema = baseManifestSchema.extend({
 const brandingManifestSchema = baseManifestSchema.extend({
   category: z.literal("branding"),
   layout: z.literal("brand-mosaic"),
-  presentation: z.literal("mosaic").optional(),
+  presentation: z.enum(["mosaic", "packaging"]).optional(),
   media: z.object({
     gallery: z
       .array(
@@ -76,7 +76,8 @@ const brandingManifestSchema = baseManifestSchema.extend({
       )
       .min(1),
   }),
-}).refine(project => project.presentation !== "mosaic" || project.media.gallery.every(image => image.width && image.height), { message: "Cada imagen del mosaico necesita ancho y alto" });
+}).refine(project => !project.presentation || project.media.gallery.every(image => image.width && image.height), { message: "Cada imagen de la composición necesita ancho y alto" })
+  .refine(project => project.presentation !== "packaging" || project.media.gallery.length === 9, { message: "La composición de packaging necesita sus nueve piezas" });
 
 const graphicManifestSchema = baseManifestSchema.extend({
   category: z.literal("graphic-systems"),

@@ -106,7 +106,7 @@ export type UxUiProject = ProjectBase & {
 export type BrandingProject = ProjectBase & {
   category: "branding";
   layout: "brand-mosaic";
-  presentation?: "mosaic";
+  presentation?: "mosaic" | "packaging";
   media: {
     gallery: BrandGalleryImage[];
   };

@@ -139,7 +139,7 @@ test("selected graphic artwork keeps its order, proportions and image quality in
   }
 });
 
-test("brand backgrounds and native-resolution row limits reach project media without changing artwork dimensions", async () => {
+test("brand backgrounds and the packaging composition preserve the original artwork", async () => {
   const all = await projects;
   const faraon = all.find(project => project.slug === "el-faraon-branding");
   assert.ok(faraon?.category === "branding");
@@ -149,7 +149,10 @@ test("brand backgrounds and native-resolution row limits reach project media wit
   assert.equal(items[0].width, 6170);
   const tsk = all.find(project => project.slug === "the-slow-kale-packaging");
   assert.ok(tsk?.category === "branding");
-  assert.ok(tsk.media.gallery.every(item => item.rowWidth && item.unoptimized));
+  assert.equal(tsk.presentation, "packaging");
+  assert.ok(tsk.media.gallery.every(item => item.unoptimized));
+  assert.deepEqual(tsk.media.gallery.map(item => item.src.split("/").at(-1)), ["09", "01", "03", "07", "02", "06", "04", "05", "08"].map(code => `b-tsk-product-${code}.webp`));
+  assert.equal(projectManifestSchema.safeParse({ ...tsk, media: { gallery: tsk.media.gallery.slice(1) } }).success, false);
   assert.equal(tsk.media.gallery[0].width, 365);
   assert.equal(tsk.media.gallery[1].width, 267);
 });

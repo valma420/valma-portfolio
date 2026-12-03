@@ -97,6 +97,21 @@
 .brandTile { position: relative; min-width: 0; }
 .brandTile .brandArtwork { height: 100%; border: 0; border-radius: 0; background: transparent; }
 .graphicCollection .brandGrid, .graphicCollection .brandRow { gap: 24px; }
+.packagingCase { color: var(--wine); background: var(--cream); }
+.packagingIntro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6%; align-items: start; padding: 16px 7.5% 28px 10%; }
+.packagingCopy h1 { margin: 0 0 24px; font: 700 clamp(28px, 3.7cqw, 48px)/1.12 var(--font-display); letter-spacing: -.015em; text-transform: uppercase; }
+.packagingCopy p { margin: 0; font: 400 clamp(17px, 1.76cqw, 24px)/1.4 var(--font-display); }
+.packagingLabels { position: relative; width: 100%; max-width: 520px; aspect-ratio: 600 / 590; }
+.juiceLabel { position: absolute; left: 7%; top: 0; width: 66.67%; aspect-ratio: 365 / 494; }
+.shotLabel { position: absolute; right: 0; bottom: 0; width: 50.5%; aspect-ratio: 1; }
+.packagingCase .packagingArtwork { width: 100%; height: 100%; background: transparent; }
+.packagingLabels .packagingArtwork img, .packagingStack > :first-child .packagingArtwork img, .packagingLineup .packagingArtwork img { mix-blend-mode: darken; }
+.packagingGallery { display: grid; gap: 16px; }
+.packagingTop { display: grid; grid-template-columns: minmax(0, 464fr) minmax(0, 885fr); gap: 16px; aspect-ratio: 1365 / 564; }
+.packagingStack { display: grid; grid-template-rows: minmax(0, 126fr) minmax(0, 423fr); gap: 16px; min-height: 0; }
+.packagingTop > div, .packagingStack > div, .packagingShots > div { min-width: 0; min-height: 0; }
+.packagingShots { display: grid; grid-template-columns: minmax(0, 516fr) minmax(0, 319fr) minmax(0, 497fr); gap: 16px; aspect-ratio: 1365 / 661; }
+.packagingLineup { aspect-ratio: 1365 / 631.44; }
 .brandFoundation { display: grid; grid-template-columns: minmax(0, 431.2fr) minmax(0, 800.8fr); gap: 4.938cqw; margin-top: 72px; align-items: start; }
 .brandFoundation > .placeholder { aspect-ratio: 16/9; }
 .brandFoundation h3 { margin: 0 0 16px; font: 400 28px/1.1 var(--font-display); }
@@ -200,6 +215,11 @@
   .socialSections { gap: 56px; }
   .brandMosaic { grid-template-rows: repeat(2, 220px); gap: 12px; }
   .brandRow { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .packagingIntro { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 32px 24px 36px; }
+  .packagingCopy h1 { margin-bottom: 18px; font-size: 28px; }
+  .packagingCopy p { font-size: 18px; }
+  .packagingLabels { width: min(100%, 365px); margin-inline: auto; }
+  .packagingGallery, .packagingTop, .packagingStack, .packagingShots { gap: 6px; }
   .graphicCollection .brandGrid, .graphicCollection .brandRow { gap: 20px; }
   .mosaicTall { width: 280px; }
   .mosaicTile { width: 210px; }
