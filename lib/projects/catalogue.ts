@@ -24,14 +24,6 @@ export function categoryProjectEntries(projects: PortfolioProject[], category: P
     .map((project, index) => ({ slug: project.slug, category, position: index + 1, project }));
 }
 
-export function categoryEntries(projects: PortfolioProject[], category: ProjectCategory): ProjectEntry[] {
-  const entries: ProjectEntry[] = categoryProjectEntries(projects, category);
-  while (entries.length < 6) {
-    entries.push({ category, position: entries.length + 1, project: null });
-  }
-  return entries;
-}
-
 export function entryTitle(entry: ProjectEntry, language: Language) {
   return entry.project?.client ?? `${language === "es" ? "Proyecto por sumar" : "Project to add"} ${String(entry.position).padStart(2, "0")}`;
 }

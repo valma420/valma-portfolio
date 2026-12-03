@@ -1,0 +1,34 @@
+.story { display: grid; gap: 20px; padding-top: 25px; border-top: 1px solid currentColor; }
+.heading { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: end; }
+.heading h2, .heading p { margin: 0; }
+.heading h2 { font-size: clamp(27px, 4cqw, 51px); line-height: 1.05; letter-spacing: -.04em; }
+.heading p { margin-top: 7px; font-size: clamp(15px, 1.6cqw, 18px); }
+.controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.primary, .controls button, .devices figcaption { font: 12px/1.5 var(--font-code), monospace; text-transform: uppercase; letter-spacing: .035em; }
+.primary, .controls button { border: 1px solid currentColor; border-radius: 4px; color: inherit; background: transparent; text-decoration: none; padding: 10px 13px; cursor: pointer; }
+.primary { background: var(--cream); color: #252222; }
+.primary:hover, .controls button[aria-pressed="true"] { background: var(--sky); color: #252222; }
+.devices { display: grid; grid-template-columns: minmax(0, 3.1fr) minmax(0, 1fr); gap: clamp(12px, 3cqw, 45px); align-items: center; }
+.devices figure { min-width: 0; margin: 0; }
+.devices figcaption { margin-bottom: 9px; }
+.monitor { overflow: hidden; padding: clamp(5px, .9cqw, 11px); border-radius: clamp(10px, 1.35cqw, 20px); background: #151414; border: 1px solid #434141; box-shadow: 0 10px 22px #0004; }
+.monitorBar { padding-inline: clamp(7px, 1.2cqw, 16px); display: flex; gap: 5px; align-items: center; height: clamp(15px, 2.45cqw, 32px); background: #1e1d1d; color: #c9d9e3; }
+.monitorBar i { width: 5px; height: 5px; border-radius: 50%; background: #c9d9e37a; }
+.monitorBar span { padding-left: 5px; font: clamp(6px, .94cqw, 11px)/1 var(--font-code), monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.monitorScreen, .phoneScreen { position: relative; overflow: hidden; background: #f2efeb; }
+.monitorScreen { aspect-ratio: 1440 / 900; border-radius: 0 0 7px 7px; }
+.stand { width: 25.194%; aspect-ratio: 247.131/49.825; margin: auto; background: url('/assets/icons/monitor-stand.svg') center / contain no-repeat; }
+.handset { position: relative; background: #151414; padding: clamp(5px, .72cqw, 10px); padding-top: clamp(12px, 1.6cqw, 22px); border-radius: clamp(15px, 2.65cqw, 37px); border: 1px solid #555151; box-shadow: 0 9px 22px #0004; }
+.camera { position: absolute; width: 13%; height: clamp(2px, .3cqw, 4px); top: clamp(5px, .65cqw, 9px); left: 50%; transform: translateX(-50%); border-radius: 50px; background: #777; }
+.phoneScreen { aspect-ratio: 390 / 844; border-radius: clamp(9px, 1.75cqw, 26px); }
+.viewport, .scroll { position: absolute; inset: 0; overflow: hidden; background: #f2efeb; }
+.frame { position: absolute; inset: 0 auto auto 0; display: block; border: 0; transform-origin: top left; max-width: none; }
+.scroll { overflow: auto; overscroll-behavior-y: contain; }
+.scroll:focus-visible { outline: 2px solid var(--sky); outline-offset: -2px; }
+.page { display: block; width: 100%; height: auto; }
+@media (max-width: 520px) {
+  .devices { grid-template-columns: minmax(0, 2fr) minmax(82px, 1fr); gap: 10px; align-items: start; }
+  .devices figcaption { font-size: 10px; }
+}
+
+.captionLink { display: inline-block; margin-top: 10px; font: 11px/1.4 var(--font-code), monospace; text-underline-offset: 4px; }

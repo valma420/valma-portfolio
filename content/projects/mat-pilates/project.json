@@ -1,0 +1,34 @@
+{
+  "slug": "mat-pilates",
+  "client": "MAT Pilates",
+  "year": 2026,
+  "category": "ux-ui",
+  "layout": "responsive-prototype",
+  "presentation": "responsive",
+  "featured": false,
+  "order": 3,
+  "draft": false,
+  "rail": {
+    "size": "wide",
+    "cover": "/projects/mat-pilates/cover-monitor-mobile.webp"
+  },
+  "covers": {
+    "grid": {
+      "src": "/projects/mat-pilates/cover-monitor-mobile.webp"
+    }
+  },
+  "media": {
+    "appName": "MAT Pilates",
+    "appDomain": "matpilatescn.com",
+    "screens": [
+      {
+        "desktop": "/projects/mat-pilates/inicio-desktop.webp",
+        "mobile": "/projects/mat-pilates/inicio-mobile.webp"
+      },
+      {
+        "desktop": "/projects/mat-pilates/detalle-desktop.webp",
+        "mobile": "/projects/mat-pilates/detalle-mobile.webp"
+      }
+    ]
+  }
+}

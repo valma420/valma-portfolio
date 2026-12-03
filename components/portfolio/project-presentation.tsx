@@ -10,6 +10,7 @@ import type { BrandGalleryImage, BrandingProject, Language } from "@/lib/project
 import { FittedText } from "./fitted-text";
 import { PackagingPresentation } from "./packaging-presentation";
 import { UxCaseStudy } from "./ux-case-study";
+import { WebCasePreview } from "./web-case-preview";
 import s from "./project-pages.module.css";
 
 export function ArrowIcon({ next = false }: { next?: boolean }) {
@@ -196,18 +197,19 @@ export function ProjectPresentation({ entry, language, overlay = false }: { entr
   const copy = entry.project?.translations[language];
   const packaging = entry.project?.category === "branding" && entry.project.presentation === "packaging" ? entry.project : null;
   const suppliedUx = entry.project?.category === "ux-ui" && Boolean(entry.project.media.gallery?.length);
+  const suppliedWeb = entry.project?.category === "ux-ui" && entry.project.presentation === "responsive" && Boolean(entry.project.media.screens?.length);
   const suppliedGraphic = entry.project?.category === "graphic-systems" && entry.project.media.pieces.every(item => item.src && item.width && item.height);
-  const compact = entry.category === "social-media" || entryPresentation(entry) === "mosaic" || Boolean(packaging) || suppliedGraphic || suppliedUx;
+  const compact = entry.category === "social-media" || entryPresentation(entry) === "mosaic" || Boolean(packaging) || suppliedGraphic || suppliedUx || suppliedWeb;
   return <ProjectMediaGallery items={projectMedia(entry, language)} language={language}><article className={`${s.presentation} ${overlay ? s.overlayPresentation : ""}`} data-project-category={entry.category} data-presentation={entryPresentation(entry)}>
     <p className={s.discipline}>{disciplineNames[entry.category][language]}{entry.project ? ` / ${projectPeriod(entry.project)}` : ""}</p>
     <header className={`${s.projectIntro} ${compact && overlay ? s.summaryOnly : ""}`}><div className={s.projectDetails}>
       {!overlay && <h1><FittedText>{entryTitle(entry, language)}</FittedText></h1>}
-      {!compact && <dl>{(copy?.details ?? [{ label: es ? "ROL" : "ROLE", value: es ? "Por completar" : "To complete" }, { label: es ? "ENTREGABLES" : "DELIVERABLES", value: es ? "Por completar" : "To complete" }]).map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{detail.value}</dd></div>)}</dl>}
+      {(!compact || suppliedWeb && Boolean(copy?.details.length)) && <dl>{(copy?.details ?? [{ label: es ? "ROL" : "ROLE", value: es ? "Por completar" : "To complete" }, { label: es ? "ENTREGABLES" : "DELIVERABLES", value: es ? "Por completar" : "To complete" }]).map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{detail.value}</dd></div>)}</dl>}
     </div><div className={s.projectSummary}><p>{copy?.summary ?? (es ? "Espacio para presentar el proyecto, su contexto y el objetivo del trabajo." : "Space to introduce the project, its context, and its objective.")}</p></div></header>
     {packaging && <PackagingPresentation language={language} />}
     {entry.category === "social-media" && <SocialDisplay entry={entry} language={language} />}
     {entry.category === "branding" && !packaging && <BrandDisplay entry={entry} language={language} />}
-    {entry.category === "ux-ui" && (entry.project?.category === "ux-ui" && suppliedUx ? <UxCaseStudy project={entry.project} language={language} /> : <UxDisplay entry={entry} language={language} />)}
+    {entry.category === "ux-ui" && (entry.project?.category === "ux-ui" && suppliedUx ? <UxCaseStudy project={entry.project} language={language} /> : entry.project?.category === "ux-ui" && suppliedWeb ? <WebCasePreview project={entry.project} language={language} /> : <UxDisplay entry={entry} language={language} />)}
     {entry.category === "graphic-systems" && <GraphicDisplay entry={entry} language={language} />}
     {!compact && <section className={s.process}><h2>{es ? "Detrás del proyecto" : "Behind the project"}</h2><div>{(es ? ["Punto de partida", "Decisiones de diseño", "Resultado"] : ["Starting point", "Design decisions", "Outcome"]).map(title => <div key={title}><h3>{title}</h3><p>{es ? "Texto del caso por completar." : "Case text to complete."}</p></div>)}</div></section>}
   </article></ProjectMediaGallery>;
