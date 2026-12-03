@@ -97,12 +97,7 @@
 .brandTile { position: relative; min-width: 0; }
 .brandTile .brandArtwork { height: 100%; border: 0; border-radius: 0; background: transparent; }
 .graphicCollection .brandGrid, .graphicCollection .brandRow { gap: 24px; }
-.packagingCase { color: var(--wine); background: var(--cream); }
-.packagingIntro { padding: 16px 10% 48px; }
-.packagingCopy { max-width: 740px; }
-.packagingCopy h1 { margin: 0 0 24px; font: 700 clamp(28px, 3.7cqw, 48px)/1.12 var(--font-display); letter-spacing: -.015em; text-transform: uppercase; }
-.packagingCopy p { margin: 0; font: 400 clamp(17px, 1.76cqw, 24px)/1.4 var(--font-display); }
-.packagingCase .packagingArtwork { width: 100%; height: 100%; background: transparent; }
+.packagingGallery .packagingArtwork { width: 100%; height: 100%; background: transparent; }
 .packagingGallery { display: grid; gap: clamp(4px, 1.077cqw, 14px); }
 .packagingTop { display: grid; grid-template-columns: minmax(0, 252fr) minmax(0, 192fr) minmax(0, 283fr); gap: clamp(4px, 1.077cqw, 14px); aspect-ratio: 743 / 307; }
 .packagingStack { display: grid; grid-template-rows: minmax(0, 69fr) minmax(0, 230fr); gap: clamp(4px, 1.077cqw, 14px); min-height: 0; }
@@ -212,9 +207,6 @@
   .socialSections { gap: 56px; }
   .brandMosaic { grid-template-rows: repeat(2, 220px); gap: 12px; }
   .brandRow { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .packagingIntro { padding: 32px 24px 36px; }
-  .packagingCopy h1 { margin-bottom: 18px; font-size: 28px; }
-  .packagingCopy p { font-size: 18px; }
   .graphicCollection .brandGrid, .graphicCollection .brandRow { gap: 20px; }
   .mosaicTall { width: 280px; }
   .mosaicTile { width: 210px; }

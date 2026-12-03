@@ -1,6 +1,6 @@
 "use client";
 
-import type { BrandingProject, Language } from "@/lib/projects/types";
+import type { Language } from "@/lib/projects/types";
 import { ProjectMedia, useProjectMedia } from "./project-media";
 import s from "./project-pages.module.css";
 
@@ -9,14 +9,8 @@ function PackagingArtwork({ index, className = "", sizes = "(max-width: 600px) 1
   return item ? <div className={className}><ProjectMedia item={item} className={s.packagingArtwork} sizes={sizes} /></div> : null;
 }
 
-export function PackagingPresentation({ project, language }: { project: BrandingProject; language: Language }) {
-  return <section className={s.packagingCase} data-display="packaging" aria-label={language === "es" ? "Diseño de packaging de The Slow Kale" : "The Slow Kale packaging design"}>
-    <header className={s.packagingIntro}>
-      <div className={s.packagingCopy}>
-        <h1>{project.client}</h1>
-        <p>{project.translations[language].summary}</p>
-      </div>
-    </header>
+export function PackagingPresentation({ language }: { language: Language }) {
+  return <section className={s.displaySection} data-display="packaging" aria-label={language === "es" ? "Diseño de packaging de The Slow Kale" : "The Slow Kale packaging design"}>
     <div className={s.packagingGallery}>
       <div className={s.packagingTop}>
         <div className={s.packagingStack}>

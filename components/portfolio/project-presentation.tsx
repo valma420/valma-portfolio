@@ -198,10 +198,11 @@ export function ProjectPresentation({ entry, language, overlay = false }: { entr
   const compact = entry.category === "social-media" || entryPresentation(entry) === "mosaic" || Boolean(packaging) || suppliedGraphic;
   return <ProjectMediaGallery items={projectMedia(entry, language)} language={language}><article className={`${s.presentation} ${overlay ? s.overlayPresentation : ""}`} data-project-category={entry.category} data-presentation={entryPresentation(entry)}>
     <p className={s.discipline}>{disciplineNames[entry.category][language]}{entry.project ? ` / ${projectPeriod(entry.project)}` : ""}</p>
-    {packaging ? <PackagingPresentation project={packaging} language={language} /> : <header className={`${s.projectIntro} ${compact && overlay ? s.summaryOnly : ""}`}><div className={s.projectDetails}>
+    <header className={`${s.projectIntro} ${compact && overlay ? s.summaryOnly : ""}`}><div className={s.projectDetails}>
       {!overlay && <h1><FittedText>{entryTitle(entry, language)}</FittedText></h1>}
       {!compact && <dl>{(copy?.details ?? [{ label: es ? "ROL" : "ROLE", value: es ? "Por completar" : "To complete" }, { label: es ? "ENTREGABLES" : "DELIVERABLES", value: es ? "Por completar" : "To complete" }]).map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{detail.value}</dd></div>)}</dl>}
-    </div><div className={s.projectSummary}><p>{copy?.summary ?? (es ? "Espacio para presentar el proyecto, su contexto y el objetivo del trabajo." : "Space to introduce the project, its context, and its objective.")}</p></div></header>}
+    </div><div className={s.projectSummary}><p>{copy?.summary ?? (es ? "Espacio para presentar el proyecto, su contexto y el objetivo del trabajo." : "Space to introduce the project, its context, and its objective.")}</p></div></header>
+    {packaging && <PackagingPresentation language={language} />}
     {entry.category === "social-media" && <SocialDisplay entry={entry} language={language} />}
     {entry.category === "branding" && !packaging && <BrandDisplay entry={entry} language={language} />}
     {entry.category === "ux-ui" && <UxDisplay entry={entry} language={language} />}

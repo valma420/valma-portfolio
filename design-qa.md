@@ -47,3 +47,16 @@ final result: passed
 - [x] Segunda comparación conjunta después de corregir el encuadre.
 
 Follow-up polish: sin pendientes bloqueantes; el detalle fotográfico continúa limitado por el original incluido en Canva.
+
+## Ajuste posterior aprobado — fondo y encabezado comunes
+
+Valentina aprobó las imágenes y pidió retirar el panel blanco exterior y unificar el texto superior con los otros trabajos. Esta instrucción sustituye el tratamiento crema/vino de la sección descrito arriba, pero conserva los fondos propios de las imágenes.
+
+- Se reutiliza el encabezado común `projectIntro` de `ProjectPresentation`, incluido `FittedText`, distribución de columnas, tipografía, color y comportamiento mobile.
+- La sección de packaging ahora tiene fondo transparente y hereda el fondo oscuro de la web; se retiraron los estilos exclusivos de introducción y color de fondo.
+- Ningún archivo de imagen, manifiesto, orden o proporción de la grilla se modificó.
+- Evidencia: capturas inline de CUA del resultado local, escritorio de 1265 CSS px y mobile de 375 CSS px útiles (override 390×844). `scrollWidth` y ancho útil coinciden en ambas vistas; ocho imágenes cargadas y consola sin errores.
+- Lint, typecheck y build correctos. El primer typecheck detectó una copia duplicada de tipos generados en `.next`; se conservó esa caché en `../output/tsk-style-next-cache-2026-12-03` y se generó una caché nueva, sin cambiar el código para eludir la validación.
+- Revisión de componentes con la guía de React: sin nuevos efectos, estado, peticiones ni cambios de accesibilidad; se conserva el contexto de galería existente.
+
+final result: passed
