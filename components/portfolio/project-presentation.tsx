@@ -14,9 +14,9 @@ export function ArrowIcon({ next = false }: { next?: boolean }) {
   return <span className={`${s.arrowIcon} ${next ? s.arrowNext : ""}`} aria-hidden="true" />;
 }
 
-export function MediaPlaceholder({ label, className = "", language = "en", video = false, mediaId, tabIndex, onAspectRatio, inlinePlayback }: { label: string; className?: string; language?: Language; video?: boolean; mediaId?: string; tabIndex?: number; onAspectRatio?: (ratio: number) => void; inlinePlayback?: boolean }) {
+export function MediaPlaceholder({ label, className = "", language = "en", video = false, mediaId, tabIndex, onAspectRatio, inlinePlayback, sizes }: { label: string; className?: string; language?: Language; video?: boolean; mediaId?: string; tabIndex?: number; onAspectRatio?: (ratio: number) => void; inlinePlayback?: boolean; sizes?: string }) {
   const item = useProjectMedia(mediaId);
-  if (item) return <ProjectMedia item={item} className={`${s.mediaSlot} ${className}`} tabIndex={tabIndex} onAspectRatio={onAspectRatio} inlinePlayback={inlinePlayback} />;
+  if (item) return <ProjectMedia item={item} className={`${s.mediaSlot} ${className}`} tabIndex={tabIndex} onAspectRatio={onAspectRatio} inlinePlayback={inlinePlayback} sizes={sizes} />;
   const hint = video ? (language === "es" ? "Video por sumar" : "Video to add") : (language === "es" ? "Imagen por sumar" : "Image to add");
   return <div className={`${s.placeholder} ${className}`} data-placeholder="media"><span>{label}</span><small>{hint}</small><i aria-hidden="true" /></div>;
 }
@@ -119,8 +119,10 @@ function BrandMosaic({ project, language }: { project: BrandingProject; language
         {indices.map(i => {
           const item = project.media.gallery[i];
           const ratio = mediaAspectRatio(item);
+          const fraction = ratio / indices.reduce((total, index) => total + mediaAspectRatio(project.media.gallery[index]), 0);
+          const sizes = `(max-width: 600px) calc(100vw - 40px), (max-width: 1392px) ${90 * fraction}vw, ${1252 * fraction}px`;
           return <div key={item.src} className={s.brandTile} style={{ aspectRatio: ratio, flex: `${ratio} 1 0` }}>
-          <MediaPlaceholder label={project.translations[language].galleryAlts?.[i] ?? `${project.client} ${i + 1}`} language={language} className={s.brandArtwork} mediaId={`gallery-${i}`} />
+          <MediaPlaceholder label={project.translations[language].galleryAlts?.[i] ?? `${project.client} ${i + 1}`} language={language} className={s.brandArtwork} mediaId={`gallery-${i}`} sizes={sizes} />
           </div>;
         })}
       </div>)}

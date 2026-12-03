@@ -185,7 +185,7 @@ function MoreRail({ category, projects, dark = false, onSelect }: { category: st
               aria-label={`${isSpanish ? "Mostrar" : "Show"} ${itemTitle}`}
             >
               <span className={`${styles.railVisual} ${project.rail.artwork ? styles[`railArtwork${project.rail.artwork[0].toUpperCase()}${project.rail.artwork.slice(1)}`] : ""}`}>
-                {project.rail.cover ? <Image src={project.rail.cover} fill sizes="(max-width: 700px) 80vw, 520px" alt={copy.coverAlt ?? ""} /> : <strong>{itemTitle}</strong>}
+                {project.rail.cover ? <Image src={project.rail.cover} fill sizes="(max-width: 700px) 80vw, 520px" quality={90} unoptimized={project.category === "branding" && project.media.gallery.some(item => item.src === project.rail.cover && item.unoptimized)} alt={copy.coverAlt ?? ""} /> : <strong>{itemTitle}</strong>}
               </span>
               <h3>{itemTitle}</h3>
               <p>{category} / {projectPeriod(project)}</p>

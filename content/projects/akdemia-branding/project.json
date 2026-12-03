@@ -10,16 +10,17 @@
   "draft": false,
   "rail": {
     "size": "wide",
-    "cover": "/projects/akdemia-branding/b-akd-05.webp"
+    "cover": "/projects/akdemia-branding/b-akd-05.png"
   },
   "media": {
     "gallery": [
       {
-        "src": "/projects/akdemia-branding/b-akd-05.webp",
+        "src": "/projects/akdemia-branding/b-akd-05.png",
         "fit": "contain",
         "width": 1080,
         "height": 1080,
-        "row": 1
+        "row": 1,
+        "unoptimized": true
       },
       {
         "src": "/projects/akdemia-branding/b-akd-06.webp",
@@ -36,11 +37,12 @@
         "row": 1
       },
       {
-        "src": "/projects/akdemia-branding/b-akd-02.webp",
+        "src": "/projects/akdemia-branding/b-akd-02.png",
         "fit": "contain",
-        "width": 2800,
-        "height": 629,
-        "row": 2
+        "width": 11206,
+        "height": 2516,
+        "row": 2,
+        "unoptimized": true
       },
       {
         "src": "/projects/akdemia-branding/b-akd-08.webp",

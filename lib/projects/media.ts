@@ -13,6 +13,7 @@ export type ProjectMediaItem = {
   height?: number;
   crop?: MediaCrop;
   background?: string;
+  unoptimized?: boolean;
   slides?: Array<{ src: string; alt: string; video?: boolean; poster?: string }>;
 };
 

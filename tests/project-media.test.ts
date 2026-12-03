@@ -118,6 +118,10 @@ test("the AKDemia branding mosaic includes nine pieces in complete rows, with ma
   assert.deepEqual(withBackground.map(item => item.src.split("/").at(-1)), ["b-akd-03.webp", "b-akd-01.webp"]);
   assert.ok(withBackground.every(item => item.background === "#e7e7e7"));
   assert.equal(gallerySlides(items).at(-1)?.background, "#e7e7e7");
+  const originals = items.filter(item => item.unoptimized);
+  assert.deepEqual(originals.map(item => item.src.split("/").at(-1)), ["b-akd-05.png", "b-akd-02.png"]);
+  assert.deepEqual(originals.map(item => [item.width, item.height]), [[1080, 1080], [11206, 2516]]);
+  assert.equal(gallerySlides(items)[3].unoptimized, true);
   const invalid = { ...project, media: { gallery: [{ ...project.media.gallery[0], crop: { left: .6, right: .6, top: 0, bottom: 0 } }] } };
   assert.equal(projectManifestSchema.safeParse(invalid).success, false);
   assert.equal(mediaAspectRatio({ width: 1080, height: 1920 }), 9 / 16);
