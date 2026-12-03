@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { gallerySlides, type GallerySlide, type ProjectMediaItem } from "@/lib/projects/media";
+import { gallerySlides, mediaAspectRatio, type GallerySlide, type ProjectMediaItem } from "@/lib/projects/media";
 import type { Language } from "@/lib/projects/types";
 import s from "./project-media.module.css";
 
@@ -11,6 +11,12 @@ const GalleryContext = createContext<{ items: ProjectMediaItem[]; open: (id: str
 
 export function useProjectMedia(id?: string) {
   return useContext(GalleryContext)?.items.find(item => item.id === id);
+}
+
+function imageStyle(item: ProjectMediaItem): CSSProperties {
+  if (!item.crop) return { objectFit: item.fit ?? "contain" };
+  const { left, top, right, bottom } = item.crop;
+  return { objectFit: "fill", width: `${100 / (1 - left - right)}%`, height: `${100 / (1 - top - bottom)}%`, maxWidth: "none", right: "auto", bottom: "auto", left: `${-left * 100 / (1 - left - right)}%`, top: `${-top * 100 / (1 - top - bottom)}%` };
 }
 
 export function ProjectMedia({ item, className = "", tabIndex, onAspectRatio, inlinePlayback = false }: { item: ProjectMediaItem; className?: string; tabIndex?: number; onAspectRatio?: (ratio: number) => void; inlinePlayback?: boolean }) {
@@ -21,7 +27,7 @@ export function ProjectMedia({ item, className = "", tabIndex, onAspectRatio, in
     <button type="button" className={s.videoExpand} onClick={() => gallery?.open(item.id)} aria-label={`${es ? "Ampliar" : "Enlarge"}: ${item.alt}`}><span aria-hidden="true">↗</span></button>
   </div>;
   return <button type="button" tabIndex={tabIndex} className={`${s.thumbnail} ${className}`} onClick={() => gallery?.open(item.id)} aria-label={`${es ? "Ampliar" : "Enlarge"}: ${item.alt}`}>
-    {item.video && !item.poster ? <video src={item.src} preload="metadata" muted playsInline aria-label={item.alt} onLoadedMetadata={event => { const video = event.currentTarget; if (video.videoWidth && video.videoHeight) onAspectRatio?.(video.videoWidth / video.videoHeight); }} /> : <Image src={item.video ? item.poster! : item.src} alt={item.alt} fill sizes="(max-width: 600px) 100vw, 800px" style={{ objectFit: item.fit ?? "contain" }} onLoad={event => { const image = event.currentTarget; if (image.naturalWidth && image.naturalHeight) onAspectRatio?.(image.naturalWidth / image.naturalHeight); }} />}
+    {item.video && !item.poster ? <video src={item.src} preload="metadata" muted playsInline aria-label={item.alt} onLoadedMetadata={event => { const video = event.currentTarget; if (video.videoWidth && video.videoHeight) onAspectRatio?.(video.videoWidth / video.videoHeight); }} /> : <Image src={item.video ? item.poster! : item.src} alt={item.alt} fill sizes="(max-width: 600px) 100vw, 800px" style={imageStyle(item)} onLoad={event => { const image = event.currentTarget; if (image.naturalWidth && image.naturalHeight) onAspectRatio?.(image.naturalWidth / image.naturalHeight); }} />}
     <span className={s.expand} aria-hidden="true">{item.video ? (es ? "VER VIDEO" : "PLAY VIDEO") : (es ? "AMPLIAR" : "ENLARGE")}</span>
     {item.slides && <span className={s.carouselBadge}> {es ? "CARRUSEL" : "CAROUSEL"} · {item.slides.length}</span>}
   </button>;
@@ -80,7 +86,7 @@ function MediaViewer({ items, initialIndex, language, returnFocus, onClose }: { 
       if (start.current && !item.video && items.length > 1 && Math.abs(touch.clientX - start.current.x) > 50 && Math.abs(touch.clientY - start.current.y) < 60) move(touch.clientX < start.current.x ? 1 : -1);
       start.current = null;
     }}>
-      {item.video ? <video key={item.src} src={item.src} poster={item.poster} controls playsInline autoPlay aria-label={item.alt} /> : <Image key={item.src} src={item.src} alt={item.alt} fill sizes="100vw" priority draggable={false} />}
+      {item.video ? <video key={item.src} src={item.src} poster={item.poster} controls playsInline autoPlay aria-label={item.alt} /> : item.crop ? <div className={s.croppedStage} style={{ "--crop-ratio": mediaAspectRatio(item) } as CSSProperties}><Image key={item.src} src={item.src} alt={item.alt} fill sizes="100vw" priority draggable={false} style={imageStyle(item)} /></div> : <Image key={item.src} src={item.src} alt={item.alt} fill sizes="100vw" priority draggable={false} />}
     </div>
     <footer className={s.navigation}>
       <button type="button" onClick={() => move(-1)} disabled={items.length < 2} aria-label={es ? "Imagen anterior" : "Previous image"}><span className={s.arrow} aria-hidden="true" /></button>

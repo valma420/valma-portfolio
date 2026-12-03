@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useReducedMotion } from "motion/react";
 import { disciplineNames, entryTitle, projectPeriod, type ProjectEntry } from "@/lib/projects/catalogue";
 import { entryPresentation } from "@/lib/projects/presentation";
-import { projectMedia } from "@/lib/projects/media";
+import { mediaAspectRatio, projectMedia } from "@/lib/projects/media";
 import { ProjectMedia, ProjectMediaGallery, useProjectMedia } from "./project-media";
-import type { Language } from "@/lib/projects/types";
+import type { BrandingProject, Language } from "@/lib/projects/types";
 import { FittedText } from "./fitted-text";
 import s from "./project-pages.module.css";
 
@@ -107,12 +107,39 @@ function SocialDisplay({ entry, language }: { entry: ProjectEntry; language: Lan
   </div>;
 }
 
-function BrandDisplay({ language }: { language: Language }) {
+function BrandMosaic({ project, language }: { project: BrandingProject; language: Language }) {
+  const grid = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState<number | null>(null);
+  useEffect(() => {
+    const element = grid.current;
+    if (!element) return;
+    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  const columns = width === null ? 1 : width >= 900 ? 3 : width >= 550 ? 2 : 1;
+  const gap = 16;
+  return <section className={s.displaySection} aria-label={language === "es" ? "Mosaico de identidad" : "Brand mosaic"} data-display="branding">
+    <div ref={grid} className={s.brandGrid} data-measured={width !== null} style={{ "--brand-columns": columns } as CSSProperties}>
+      {project.media.gallery.map((item, i) => {
+        const span = Math.min(item.columnSpan ?? 1, columns);
+        const ratio = mediaAspectRatio(item);
+        const tileWidth = width === null ? 0 : (width - gap * (columns - 1)) / columns * span + gap * (span - 1);
+        return <div key={item.src} className={s.brandTile} style={{ aspectRatio: ratio, gridColumnEnd: `span ${span}`, gridRowEnd: width === null ? undefined : `span ${Math.ceil(tileWidth / ratio + gap)}` }}>
+          <MediaPlaceholder label={project.translations[language].galleryAlts?.[i] ?? `${project.client} ${i + 1}`} language={language} className={s.brandArtwork} mediaId={`gallery-${i}`} />
+        </div>;
+      })}
+    </div>
+  </section>;
+}
+
+function BrandDisplay({ entry, language }: { entry: ProjectEntry; language: Language }) {
   const viewport = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const es = language === "es";
   const labels = es ? ["Logotipo", "Isotipo", "Sistema gráfico", "Aplicación principal", "Papelería", "Empaque / objeto", "Manual de identidad"] : ["Logotype", "Brand mark", "Graphic system", "Main application", "Stationery", "Packaging / object", "Brand guidelines"];
   const move = (by: number) => viewport.current?.scrollBy({ left: by * viewport.current.clientWidth * .75, behavior: reduce ? "auto" : "smooth" });
+  if (entry.project?.category === "branding" && entry.project.presentation === "mosaic") return <BrandMosaic project={entry.project} language={language} />;
   return <section className={s.displaySection} aria-label={es ? "Mosaico de identidad" : "Brand mosaic"} data-display="branding">
     <div className={s.mosaicViewport} ref={viewport} tabIndex={0} role="region" aria-label={es ? "Aplicaciones de la identidad" : "Brand applications"}><div className={s.brandMosaic}>{labels.map((label, i) => <MediaPlaceholder key={label} label={label} className={i === 0 || i === 3 ? s.mosaicTall : s.mosaicTile} mediaId={`gallery-${i}`} language={language} />)}</div></div>
     <Controls spread onMove={move} previous={es ? "Aplicaciones anteriores" : "Previous applications"} next={es ? "Aplicaciones siguientes" : "Next applications"} />
@@ -157,7 +184,7 @@ function GraphicDisplay({ entry, language }: { entry: ProjectEntry; language: La
 export function ProjectPresentation({ entry, language, overlay = false }: { entry: ProjectEntry; language: Language; overlay?: boolean }) {
   const es = language === "es";
   const copy = entry.project?.translations[language];
-  const compact = entry.category === "social-media";
+  const compact = entry.category === "social-media" || entryPresentation(entry) === "mosaic";
   return <ProjectMediaGallery items={projectMedia(entry, language)} language={language}><article className={`${s.presentation} ${overlay ? s.overlayPresentation : ""}`} data-project-category={entry.category} data-presentation={entryPresentation(entry)}>
     <p className={s.discipline}>{disciplineNames[entry.category][language]}{entry.project ? ` / ${projectPeriod(entry.project)}` : ""}</p>
     <header className={`${s.projectIntro} ${compact && overlay ? s.summaryOnly : ""}`}><div className={s.projectDetails}>
@@ -165,7 +192,7 @@ export function ProjectPresentation({ entry, language, overlay = false }: { entr
       {!compact && <dl>{(copy?.details ?? [{ label: es ? "ROL" : "ROLE", value: es ? "Por completar" : "To complete" }, { label: es ? "ENTREGABLES" : "DELIVERABLES", value: es ? "Por completar" : "To complete" }]).map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{detail.value}</dd></div>)}</dl>}
     </div><div className={s.projectSummary}><p>{copy?.summary ?? (es ? "Espacio para presentar el proyecto, su contexto y el objetivo del trabajo." : "Space to introduce the project, its context, and its objective.")}</p></div></header>
     {entry.category === "social-media" && <SocialDisplay entry={entry} language={language} />}
-    {entry.category === "branding" && <BrandDisplay language={language} />}
+    {entry.category === "branding" && <BrandDisplay entry={entry} language={language} />}
     {entry.category === "ux-ui" && <UxDisplay entry={entry} language={language} />}
     {entry.category === "graphic-systems" && <GraphicDisplay entry={entry} language={language} />}
     {!compact && <section className={s.process}><h2>{es ? "Detrás del proyecto" : "Behind the project"}</h2><div>{(es ? ["Punto de partida", "Decisiones de diseño", "Resultado"] : ["Starting point", "Design decisions", "Outcome"]).map(title => <div key={title}><h3>{title}</h3><p>{es ? "Texto del caso por completar." : "Case text to complete."}</p></div>)}</div></section>}

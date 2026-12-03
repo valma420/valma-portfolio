@@ -1,6 +1,6 @@
 import type { ProjectEntry } from "./catalogue";
 import { entryPresentation } from "./presentation";
-import type { Language, SocialPostMedia } from "./types";
+import type { BrandGalleryImage, Language, MediaCrop, SocialPostMedia } from "./types";
 
 export type ProjectMediaItem = {
   id: string;
@@ -9,10 +9,19 @@ export type ProjectMediaItem = {
   video?: boolean;
   poster?: string;
   fit?: "cover" | "contain";
+  width?: number;
+  height?: number;
+  crop?: MediaCrop;
   slides?: Array<{ src: string; alt: string; video?: boolean; poster?: string }>;
 };
 
 export type GallerySlide = ProjectMediaItem & { sourceId: string; pieceIndex: number; pieceCount: number; slideIndex: number; slideCount: number };
+
+export function mediaAspectRatio(item: Pick<BrandGalleryImage, "width" | "height" | "crop">) {
+  const width = item.width ?? 1;
+  const height = item.height ?? 1;
+  return width * (1 - (item.crop?.left ?? 0) - (item.crop?.right ?? 0)) / (height * (1 - (item.crop?.top ?? 0) - (item.crop?.bottom ?? 0)));
+}
 
 export function socialPostSlides(post: SocialPostMedia): string[] {
   return typeof post === "string" ? [post] : post.slides;

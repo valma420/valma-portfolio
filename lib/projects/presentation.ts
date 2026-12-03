@@ -20,6 +20,6 @@ export function entryPresentation(entry: ProjectEntry) {
         ? entry.project.presentation ?? "single"
         : entry.position % 2 === 0 ? "system" : "single";
     case "branding":
-      return "brand-mosaic";
+      return entry.project?.category === "branding" ? entry.project.presentation ?? "brand-mosaic" : "brand-mosaic";
   }
 }

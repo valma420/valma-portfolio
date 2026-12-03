@@ -63,6 +63,17 @@ type ProjectBase = {
 
 export type SocialPostMedia = string | { slides: string[] };
 
+export type MediaCrop = { left: number; top: number; right: number; bottom: number };
+
+export type BrandGalleryImage = {
+  src: string;
+  fit: "cover" | "contain";
+  width?: number;
+  height?: number;
+  columnSpan?: number;
+  crop?: MediaCrop;
+};
+
 export type SocialMediaProject = ProjectBase & {
   category: "social-media";
   layout: "feed-and-stories";
@@ -91,11 +102,9 @@ export type UxUiProject = ProjectBase & {
 export type BrandingProject = ProjectBase & {
   category: "branding";
   layout: "brand-mosaic";
+  presentation?: "mosaic";
   media: {
-    gallery: Array<{
-      src: string;
-      fit: "cover" | "contain";
-    }>;
+    gallery: BrandGalleryImage[];
   };
 };
 

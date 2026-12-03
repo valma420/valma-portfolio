@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { collectAssetPaths, readPortfolioProjects } from "../lib/projects/loader-core";
-import { gallerySlides, projectMedia, socialPostSlides } from "../lib/projects/media";
+import { gallerySlides, mediaAspectRatio, projectMedia, socialPostSlides } from "../lib/projects/media";
 import { projectManifestSchema } from "../lib/projects/schema";
 
 const projects = readPortfolioProjects();
@@ -103,4 +103,21 @@ test("MAILO publishes stories and every video without posts, while grouped video
   for (const reelGroups of [[...groups, groups[0]], groups.slice(1), [["/projects/other/video.mp4"], ...groups.slice(1)]]) {
     assert.equal(projectManifestSchema.safeParse({ ...project, media: { ...project.media, reelGroups } }).success, false);
   }
+});
+
+test("the AKDemia branding mosaic exposes all ten selected pieces and keeps its typography crop in the full-screen gallery", async () => {
+  const project = (await projects).find(project => project.slug === "akdemia-branding");
+  assert.ok(project?.category === "branding");
+  assert.equal(project.presentation, "mosaic");
+  assert.equal(project.media.gallery.length, 10);
+  const items = projectMedia({ project, slug: project.slug, category: project.category, position: 1 }, "en");
+  assert.deepEqual(items.map(item => item.src), project.media.gallery.map(item => item.src));
+  const typography = items[2];
+  assert.ok(typography.crop);
+  assert.ok(mediaAspectRatio(typography) > 2);
+  assert.deepEqual(gallerySlides(items)[2].crop, typography.crop);
+  assert.ok(items.filter((_, i) => i !== 2).every(item => !item.crop));
+  const invalid = { ...project, media: { gallery: [{ ...project.media.gallery[2], crop: { left: .6, right: .6, top: 0, bottom: 0 } }] } };
+  assert.equal(projectManifestSchema.safeParse(invalid).success, false);
+  assert.equal(mediaAspectRatio({ width: 1080, height: 1920 }), 9 / 16);
 });
