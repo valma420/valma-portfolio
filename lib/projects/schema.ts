@@ -67,6 +67,8 @@ const brandingManifestSchema = baseManifestSchema.extend({
           width: z.number().int().positive().optional(),
           height: z.number().int().positive().optional(),
           columnSpan: z.number().int().min(1).max(3).optional(),
+          row: z.number().int().positive().optional(),
+          background: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
           crop: z.object({ left: z.number().min(0).max(.9), top: z.number().min(0).max(.9), right: z.number().min(0).max(.9), bottom: z.number().min(0).max(.9) }).refine(crop => crop.left + crop.right < 1 && crop.top + crop.bottom < 1, { message: "El encuadre debe conservar un área visible" }).optional(),
         }).refine(image => !image.crop || Boolean(image.width && image.height), { message: "El encuadre necesita las dimensiones de la imagen" }),
       )

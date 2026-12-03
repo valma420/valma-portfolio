@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { useReducedMotion } from "motion/react";
 import { disciplineNames, entryTitle, projectPeriod, type ProjectEntry } from "@/lib/projects/catalogue";
 import { entryPresentation } from "@/lib/projects/presentation";
@@ -108,27 +108,22 @@ function SocialDisplay({ entry, language }: { entry: ProjectEntry; language: Lan
 }
 
 function BrandMosaic({ project, language }: { project: BrandingProject; language: Language }) {
-  const grid = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState<number | null>(null);
-  useEffect(() => {
-    const element = grid.current;
-    if (!element) return;
-    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-  const columns = width === null ? 1 : width >= 900 ? 3 : width >= 550 ? 2 : 1;
-  const gap = 16;
+  const rows = new Map<number, number[]>();
+  project.media.gallery.forEach((item, i) => {
+    const row = item.row ?? Math.floor(i / 3) + 1;
+    rows.set(row, [...(rows.get(row) ?? []), i]);
+  });
   return <section className={s.displaySection} aria-label={language === "es" ? "Mosaico de identidad" : "Brand mosaic"} data-display="branding">
-    <div ref={grid} className={s.brandGrid} data-measured={width !== null} style={{ "--brand-columns": columns } as CSSProperties}>
-      {project.media.gallery.map((item, i) => {
-        const span = Math.min(item.columnSpan ?? 1, columns);
-        const ratio = mediaAspectRatio(item);
-        const tileWidth = width === null ? 0 : (width - gap * (columns - 1)) / columns * span + gap * (span - 1);
-        return <div key={item.src} className={s.brandTile} style={{ aspectRatio: ratio, gridColumnEnd: `span ${span}`, gridRowEnd: width === null ? undefined : `span ${Math.ceil(tileWidth / ratio + gap)}` }}>
+    <div className={s.brandGrid}>
+      {[...rows].sort(([a], [b]) => a - b).map(([row, indices]) => <div className={s.brandRow} key={row}>
+        {indices.map(i => {
+          const item = project.media.gallery[i];
+          const ratio = mediaAspectRatio(item);
+          return <div key={item.src} className={s.brandTile} style={{ aspectRatio: ratio, flex: `${ratio} 1 0` }}>
           <MediaPlaceholder label={project.translations[language].galleryAlts?.[i] ?? `${project.client} ${i + 1}`} language={language} className={s.brandArtwork} mediaId={`gallery-${i}`} />
-        </div>;
-      })}
+          </div>;
+        })}
+      </div>)}
     </div>
   </section>;
 }

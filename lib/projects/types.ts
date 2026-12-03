@@ -71,6 +71,8 @@ export type BrandGalleryImage = {
   width?: number;
   height?: number;
   columnSpan?: number;
+  row?: number;
+  background?: string;
   crop?: MediaCrop;
 };
 

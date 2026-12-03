@@ -105,19 +105,20 @@ test("MAILO publishes stories and every video without posts, while grouped video
   }
 });
 
-test("the AKDemia branding mosaic exposes all ten selected pieces and keeps its typography crop in the full-screen gallery", async () => {
+test("the AKDemia branding mosaic includes nine pieces in complete rows, with matching backgrounds for the cap and bottle", async () => {
   const project = (await projects).find(project => project.slug === "akdemia-branding");
   assert.ok(project?.category === "branding");
   assert.equal(project.presentation, "mosaic");
-  assert.equal(project.media.gallery.length, 10);
+  assert.equal(project.media.gallery.length, 9);
   const items = projectMedia({ project, slug: project.slug, category: project.category, position: 1 }, "en");
   assert.deepEqual(items.map(item => item.src), project.media.gallery.map(item => item.src));
-  const typography = items[2];
-  assert.ok(typography.crop);
-  assert.ok(mediaAspectRatio(typography) > 2);
-  assert.deepEqual(gallerySlides(items)[2].crop, typography.crop);
-  assert.ok(items.filter((_, i) => i !== 2).every(item => !item.crop));
-  const invalid = { ...project, media: { gallery: [{ ...project.media.gallery[2], crop: { left: .6, right: .6, top: 0, bottom: 0 } }] } };
+  assert.ok(items.every(item => !item.src.includes("p20") && !item.crop));
+  assert.deepEqual([1, 2, 3, 4].map(row => project.media.gallery.filter(item => item.row === row).length), [3, 1, 2, 3]);
+  const withBackground = items.filter(item => item.background);
+  assert.deepEqual(withBackground.map(item => item.src.split("/").at(-1)), ["b-akd-03.webp", "b-akd-01.webp"]);
+  assert.ok(withBackground.every(item => item.background === "#e7e7e7"));
+  assert.equal(gallerySlides(items).at(-1)?.background, "#e7e7e7");
+  const invalid = { ...project, media: { gallery: [{ ...project.media.gallery[0], crop: { left: .6, right: .6, top: 0, bottom: 0 } }] } };
   assert.equal(projectManifestSchema.safeParse(invalid).success, false);
   assert.equal(mediaAspectRatio({ width: 1080, height: 1920 }), 9 / 16);
 });

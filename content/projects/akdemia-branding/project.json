@@ -19,76 +19,65 @@
         "fit": "contain",
         "width": 1080,
         "height": 1080,
-        "columnSpan": 1
-      },
-      {
-        "src": "/projects/akdemia-branding/b-akd-02.webp",
-        "fit": "contain",
-        "width": 2800,
-        "height": 629,
-        "columnSpan": 2
-      },
-      {
-        "src": "/projects/akdemia-branding/b-akd-d-01-p20.webp",
-        "fit": "contain",
-        "width": 2800,
-        "height": 1575,
-        "columnSpan": 2,
-        "crop": {
-          "left": 0.05357142857142857,
-          "top": 0.1649746192893401,
-          "right": 0.04642857142857143,
-          "bottom": 0.06091370558375635
-        }
+        "row": 1
       },
       {
         "src": "/projects/akdemia-branding/b-akd-06.webp",
         "fit": "contain",
         "width": 1080,
         "height": 1920,
-        "columnSpan": 1
+        "row": 1
       },
       {
         "src": "/projects/akdemia-branding/b-akd-10.webp",
         "fit": "contain",
         "width": 2800,
         "height": 1869,
-        "columnSpan": 2
+        "row": 1
+      },
+      {
+        "src": "/projects/akdemia-branding/b-akd-02.webp",
+        "fit": "contain",
+        "width": 2800,
+        "height": 629,
+        "row": 2
       },
       {
         "src": "/projects/akdemia-branding/b-akd-08.webp",
         "fit": "contain",
         "width": 2800,
         "height": 1946,
-        "columnSpan": 1
+        "row": 3
       },
       {
         "src": "/projects/akdemia-branding/b-akd-09.webp",
         "fit": "contain",
         "width": 1080,
         "height": 1350,
-        "columnSpan": 1
+        "row": 3
       },
       {
         "src": "/projects/akdemia-branding/b-akd-04.webp",
         "fit": "contain",
         "width": 1086,
         "height": 1448,
-        "columnSpan": 1
+        "row": 4
       },
       {
         "src": "/projects/akdemia-branding/b-akd-03.webp",
         "fit": "contain",
         "width": 2800,
         "height": 2223,
-        "columnSpan": 1
+        "row": 4,
+        "background": "#e7e7e7"
       },
       {
         "src": "/projects/akdemia-branding/b-akd-01.webp",
         "fit": "contain",
         "width": 800,
         "height": 1000,
-        "columnSpan": 1
+        "row": 4,
+        "background": "#e7e7e7"
       }
     ]
   }

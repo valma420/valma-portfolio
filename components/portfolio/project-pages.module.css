@@ -92,8 +92,8 @@
 .mosaicTall { grid-row: span 2; width: 38.58cqw; }
 .mosaicTile { width: 27.778cqw; }
 .brandMosaic > :last-child { grid-row: 1; }
-.brandGrid { display: grid; grid-template-columns: repeat(var(--brand-columns, 1), minmax(0, 1fr)); gap: 16px; align-items: start; }
-.brandGrid[data-measured="true"] { grid-auto-rows: 1px; row-gap: 0; grid-auto-flow: row dense; }
+.brandGrid { display: grid; gap: 16px; }
+.brandRow { display: flex; gap: 16px; align-items: stretch; }
 .brandTile { position: relative; min-width: 0; }
 .brandTile .brandArtwork { height: 100%; border: 0; border-radius: 0; background: transparent; }
 .brandFoundation { display: grid; grid-template-columns: minmax(0, 431.2fr) minmax(0, 800.8fr); gap: 4.938cqw; margin-top: 72px; align-items: start; }
@@ -198,6 +198,7 @@
   .phoneMedia > span, .uxPhoneRow .phoneMedia > span { font-size: 10px; }
   .socialSections { gap: 56px; }
   .brandMosaic { grid-template-rows: repeat(2, 220px); gap: 12px; }
+  .brandRow { display: grid; grid-template-columns: minmax(0, 1fr); }
   .mosaicTall { width: 280px; }
   .mosaicTile { width: 210px; }
   .brandFoundation { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 48px; }
