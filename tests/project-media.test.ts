@@ -144,7 +144,8 @@ test("brand backgrounds and native-resolution row limits reach project media wit
   const faraon = all.find(project => project.slug === "el-faraon-branding");
   assert.ok(faraon?.category === "branding");
   const items = projectMedia({ project: faraon, slug: faraon.slug, category: faraon.category, position: 1 }, "es");
-  assert.ok(items.filter(item => item.unoptimized).every(item => item.background === "#fffbf7"));
+  assert.equal(items[0].background, "#2a2622");
+  assert.ok(items.slice(1).filter(item => item.unoptimized).every(item => item.background === "#fffbf7"));
   assert.equal(items[0].width, 6170);
   const tsk = all.find(project => project.slug === "the-slow-kale-packaging");
   assert.ok(tsk?.category === "branding");
