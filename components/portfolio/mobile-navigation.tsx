@@ -73,7 +73,7 @@ export function MobileNavigation({ language, onLanguageChange, homePage }: { lan
       </nav>
     </details>
     {showHint && atTop && homePage && <aside className={s.languageHint} data-language-hint>
-      <p role="status">{es ? "Cambiá el idioma en el menú." : "Switch languages in the menu."}</p>
+      <p role="status">{es ? "Cambiá el idioma en el menú" : "Change language in menu"}</p>
       <button type="button" onClick={dismissHint} aria-label={es ? "Cerrar aviso de idioma" : "Dismiss language hint"}><span aria-hidden="true">×</span></button>
     </aside>}
   </header>;
