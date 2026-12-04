@@ -17,6 +17,7 @@
       "src": "/projects/mat-pilates/cover-monitor-mobile.webp"
     }
   },
+  "externalUrl": "https://matpilatescn.com/",
   "media": {
     "appName": "MAT Pilates",
     "appDomain": "matpilatescn.com",
@@ -29,6 +30,27 @@
         "desktop": "/projects/mat-pilates/detalle-desktop.webp",
         "mobile": "/projects/mat-pilates/detalle-mobile.webp"
       }
-    ]
+    ],
+    "webPreview": {
+      "sections": [
+        {
+          "path": "/",
+          "label": {
+            "es": "Inicio",
+            "en": "Homepage"
+          },
+          "desktop": {
+            "src": "/projects/mat-pilates/inicio-desktop.webp",
+            "width": 1440,
+            "height": 900
+          },
+          "mobile": {
+            "src": "/projects/mat-pilates/inicio-mobile.webp",
+            "width": 390,
+            "height": 844
+          }
+        }
+      ]
+    }
   }
 }

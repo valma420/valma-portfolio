@@ -91,6 +91,10 @@ function collectAssetPaths(manifest: ProjectManifestInput) {
   if (manifest.layout === "responsive-prototype") {
     manifest.media.gallery?.forEach(asset => paths.add(asset.src));
     manifest.media.wireframes?.forEach(asset => paths.add(asset));
+    manifest.media.webPreview?.sections.forEach(({ desktop, mobile }) => {
+      paths.add(desktop.src);
+      paths.add(mobile.src);
+    });
     manifest.media.screens?.forEach(screen => {
       if (screen.desktop) paths.add(screen.desktop);
       if (screen.mobile) paths.add(screen.mobile);

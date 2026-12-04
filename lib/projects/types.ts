@@ -86,6 +86,13 @@ export type BrandGalleryImage = {
   crop?: MediaCrop;
 };
 
+export type WebPreviewSection = {
+  path: string;
+  label: Record<Language, string>;
+  desktop: { src: string; width: number; height: number };
+  mobile: { src: string; width: number; height: number };
+};
+
 export type SocialMediaProject = ProjectBase & {
   category: "social-media";
   layout: "feed-and-stories";
@@ -112,6 +119,7 @@ export type UxUiProject = ProjectBase & {
     caseStudyUrl?: string;
     screens?: Array<{ desktop?: string; mobile?: string }>;
     wireframes?: string[];
+    webPreview?: { sections: WebPreviewSection[]; extraLink?: { path: string; label: Record<Language, string> } };
   };
 };
 
