@@ -1,0 +1,31 @@
+.bar { position: fixed; inset: var(--site-nav-top) 0 auto; z-index: 90; pointer-events: none; }
+.inner { width: var(--site-width); margin-inline: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.logo { display: block; flex: 0 0 auto; pointer-events: auto; }
+.logo img { display: block; width: clamp(112px, 12vw, 165px); height: auto; }
+.pill { position: relative; display: flex; align-items: stretch; gap: 5px; min-width: 285px; min-height: 40px; padding: 5px; border-radius: 50px; background: var(--cream); color: var(--cement); box-shadow: 0 11px 26px #0003; font: 500 13.67px/1.15 var(--font-code), monospace; letter-spacing: .46px; pointer-events: auto; }
+.control { display: flex; align-items: center; justify-content: center; gap: .38em; border-radius: 28px; padding: 5px 14.5px; text-decoration: none; white-space: nowrap; }
+.work { display: flex; }
+.work summary { list-style: none; cursor: pointer; }
+.work summary::-webkit-details-marker { display: none; }
+.pill .control:hover, .pill .control:focus-visible, .work[open] summary { background: var(--cement); color: var(--cream); }
+.pill .control:focus-visible { outline: 2px solid var(--cement); outline-offset: 1px; }
+.menu { position: absolute; inset: calc(100% + 9px) 0 auto auto; width: max(100%, 218px); max-height: calc(100svh - 96px); overflow: auto; display: grid; gap: 2px; padding: 8px; border-radius: 16px; background: var(--cream); color: var(--cement); box-shadow: 0 11px 24px #0005; }
+.work:not([open]) .menu { display: none; }
+.menu a, .menu button { display: block; min-height: 40px; padding: 10px 12px; border: 0; border-radius: 9px; color: var(--cement); background: transparent; text-align: left; text-decoration: none; font: inherit; cursor: pointer; }
+.menu button { margin-top: 2px; box-shadow: 0 -1px 0 #2222; }
+.menu a:hover, .menu a:focus-visible, .menu button:hover, .menu button:focus-visible { background: var(--cement); color: var(--cream); }
+
+.logo .mobileLogo, .mobileLabel, .menu .mobileMenuLink { display: none; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 600px) {
+  .inner { position: relative; width: 100%; height: 40px; justify-content: flex-end; }
+  .logo { position: absolute; left: 50%; top: 6.5px; transform: translateX(-50%); }
+  .logo .desktopLogo, .desktopLabel, .pill .desktopLink { display: none; }
+  .logo .mobileLogo { display: block; width: 110px; height: 27px; }
+  .pill { margin-inline-end: 10px; min-width: 0; min-height: 0; gap: 0; padding: 0; background: none; color: var(--cream); box-shadow: none; letter-spacing: 0; }
+  .pill .control { width: 44px; height: 40px; padding: 0; }
+  .mobileLabel { display: grid; place-items: center; }
+  .mobileLabel img { display: block; width: 18px; height: auto; }
+  .menu { right: 10px; width: min(350px, calc(100vw - 40px)); font-size: 12px; }
+  .menu .mobileMenuLink { display: block; }
+}

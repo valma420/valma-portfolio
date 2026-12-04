@@ -15,6 +15,9 @@
   "covers": {
     "grid": {
       "src": "/projects/green-and-go/cover-three-phones.webp"
+    },
+    "record": {
+      "src": "/projects/green-and-go/cover-record-tomatoes.webp"
     }
   },
   "media": {

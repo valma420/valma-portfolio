@@ -205,7 +205,12 @@ export function ProjectPresentation({ entry, language, overlay = false }: { entr
     <p className={s.discipline}>{disciplineNames[entry.category][language]}{entry.project ? ` / ${projectPeriod(entry.project)}` : ""}</p>
     <header className={`${s.projectIntro} ${overlay && !details.length ? s.summaryOnly : ""}`}><div className={s.projectDetails}>
       {!overlay && <h1><FittedText>{entryTitle(entry, language)}</FittedText></h1>}
-      {details.length > 0 && <dl>{details.map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{detail.value}</dd></div>)}</dl>}
+      {details.length > 0 && <dl>{details.map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{(() => {
+        const items = /^(rol|role|entregables|deliverables)$/i.test(detail.label) ? detail.value.split(/\s*·\s*/).filter(Boolean) : [];
+        return items.length > 1
+          ? <ul className={s.creditList} role="list">{items.map((item, i) => <li key={`${i}:${item}`}>{item}</li>)}</ul>
+          : detail.value;
+      })()}</dd></div>)}</dl>}
     </div><div className={s.projectSummary}><p>{copy?.summary ?? (es ? "Espacio para presentar el proyecto, su contexto y el objetivo del trabajo." : "Space to introduce the project, its context, and its objective.")}</p></div></header>
     {packaging && <PackagingPresentation language={language} />}
     {entry.category === "social-media" && <SocialDisplay entry={entry} language={language} />}

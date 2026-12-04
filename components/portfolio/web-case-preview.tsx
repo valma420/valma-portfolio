@@ -72,7 +72,10 @@ export function WebCasePreview({ project, language }: { project: UxUiProject; la
       <div><h2>{es ? "Recorré la web" : "Explore the website"}</h2>
         <p>{live ? (es ? "Sitio real en escritorio y móvil." : "Live site on desktop and mobile.")
           : (es ? "Recorrido de diseño en escritorio y móvil." : "Design walkthrough on desktop and mobile.")}</p></div>
-      {url && <a className={s.primary} href={url} target="_blank" rel="noreferrer">{es ? "Ir al sitio web" : "Visit the website"} ↗</a>}
+      {url && <div className={s.actions}>
+        <a className={s.primary} href={url} target="_blank" rel="noreferrer">{es ? "Ir al sitio web" : "Visit the website"} ↗</a>
+        {slug === "el-faraon-web" && <a className={s.secondary} href="https://elfaraoncatering.com.ar/menu/corpo/" target="_blank" rel="noreferrer">{es ? "Ver menú" : "View menu"} ↗</a>}
+      </div>}
     </header>
     {demo && demo.length > 1 && <nav className={s.controls} aria-label={es ? "Secciones del recorrido" : "Walkthrough sections"}>
       {demo.map((button, i) => <button type="button" key={button.es} aria-pressed={i === view} onClick={() => setView(i)}>{button[language]}</button>)}
@@ -96,7 +99,6 @@ export function WebCasePreview({ project, language }: { project: UxUiProject; la
             {live && url ? <LiveViewport url={url} mobile title={mobileTitle} /> : pane && <DemoViewport slug={slug} shot={pane.mobile} caption={mobileTitle} />}
           </div>
         </div>
-        {slug === "el-faraon-web" && <a className={s.captionLink} href="https://elfaraoncatering.com.ar/menu/corpo/" target="_blank" rel="noreferrer">{es ? "Ver menú actualizado" : "View current menu"} ↗</a>}
       </figure>
     </div>}
   </section>;

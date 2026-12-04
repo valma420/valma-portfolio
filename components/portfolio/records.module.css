@@ -1,12 +1,5 @@
 .page { --section-title-size: clamp(22px, 3.5svh, 36px); color: var(--cream); background: transparent; min-height: 100svh; }
 .firstScreen { width: var(--site-width); margin-inline: auto; height: 100svh; display: flex; flex-direction: column; padding-top: clamp(84px, 11svh, 104px); }
-.restoredNavigation.restoredNavigation { z-index: 80; top: var(--site-nav-top); }
-.restoredNavigation .navGroup { width: var(--site-width); }
-.restoredNavigation .navPill { min-height: 44px; padding: 6px; gap: 6px; font-size: 15px; line-height: 1.2; }
-.restoredNavigation .navHome { width: 44px; height: 44px; padding: 6px; }
-.restoredNavigation .navHome img { width: 29px; height: 33px; }
-.restoredNavigation .navPill .navItem { min-height: 32px; padding: 6px 16px; }
-.restoredNavigation .navPill .navLanguage { min-width: 32px; padding-inline: 9px; }
 .designerDark.designerDark { background: transparent; color: var(--cream); scroll-margin-top: 80px; }
 .designerDark .designerGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, .8fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
 .designerDark .designerPortrait { top: 0; height: auto; width: 100%; aspect-ratio: 1; grid-row: auto; }
@@ -116,9 +109,10 @@
 .dialog[open] { display: flex; flex-direction: column; }
 .dialog::backdrop { background: #000b; backdrop-filter: blur(5px); }
 .caseHeader { display: flex; justify-content: space-between; gap: 24px; padding: 28px 36px 12px; flex-shrink: 0; }
-.caseHeader > div { display: flex; gap: 20px; align-items: baseline; }
-.caseHeader h2 { font: 700 clamp(23px, 2.65vw, 37px)/1 var(--font-display); margin: 0; letter-spacing: -.04em; }
-.caseHeader p { font: 14px var(--font-code), monospace; color: var(--sky); text-transform: uppercase; }
+.caseHeader > div { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; min-width: 0; }
+.caseHeader > button { flex-shrink: 0; }
+.caseHeader h2 { font: 700 clamp(34px, 4.4vw, 62px)/1 var(--font-display); margin: 0; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.caseHeader p { margin: 0; white-space: nowrap; font: 14px var(--font-code), monospace; color: var(--sky); text-transform: uppercase; }
 .caseContent { padding: 16px 36px; overflow: auto; flex: 1; min-height: 0; overscroll-behavior: contain; }
 .caseIntro { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; min-height: 100%; }
 .caseIntro p { font-size: 17px; line-height: 1.6; }
@@ -154,12 +148,6 @@
   .about { grid-template-columns: 1fr; gap: 30px; }
 }
 @media (max-width: 600px) {
-  .restoredNavigation.restoredNavigation { display: none; }
-  .restoredNavigation .navGroup { gap: 8px; }
-  .restoredNavigation .navPill { font-size: 11px; gap: 0; padding: 4px; min-height: 40px; }
-  .restoredNavigation .navHome { width: 40px; height: 40px; flex-shrink: 0; }
-  .restoredNavigation .navPill .navItem { min-height: 32px; padding-inline: 8px; }
-  .restoredNavigation .navPill .navLanguage { min-width: 28px; padding-inline: 6px; }
   .designerDark .designerGrid { grid-template-columns: minmax(0, 1fr); }
   .designerDark .designerGrid > :last-child { grid-column: auto; }
   .firstScreen { width: 100%; height: auto; padding: 0; }
@@ -239,11 +227,12 @@
   .mediaGrid { grid-template-columns: 1fr; height: auto; }
   .mediaPiece { min-height: 0; aspect-ratio: 4/5; }
   .stories .mediaPiece { aspect-ratio: 9/16; }
-  .caseHeader > div { gap: 12px; flex-wrap: wrap; }
+  .caseHeader { gap: 12px; }
+  .caseHeader > div { gap: 7px 11px; }
+  .caseHeader h2 { font-size: clamp(29px, 8.4vw, 43px); }
+  .caseHeader p { font-size: 12px; }
   .screenSlide { padding: 18px; }
   .screenMockup { padding: 25px 0; }
 }
 @media (max-width: 380px) {
-  .restoredNavigation .navPill { font-size: 10px; }
-  .restoredNavigation .navPill .navItem { padding-inline: 6px; }
 }

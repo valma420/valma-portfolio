@@ -47,6 +47,8 @@
 .projectDetails dl > div { display: grid; align-content: start; gap: 5px; min-width: 0; }
 .projectDetails dt { font: 13px/1.4 var(--font-code), monospace; color: var(--sky); margin: 0; text-transform: uppercase; }
 .projectDetails dd { margin: 0; font: 16px/1.45 var(--font-display); overflow-wrap: anywhere; }
+.creditList { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.creditList li { min-width: 0; }
 .projectSummary > p { margin: 0; font: 400 21px/1.48 var(--font-display); }
 .displaySection { min-width: 0; }
 .displayHeading { margin-bottom: 36px; }

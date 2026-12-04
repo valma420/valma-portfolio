@@ -4,10 +4,10 @@
 .heading h2 { font-size: clamp(27px, 4cqw, 51px); line-height: 1.05; letter-spacing: -.04em; }
 .heading p { margin-top: 7px; font-size: clamp(15px, 1.6cqw, 18px); }
 .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.primary, .controls button, .devices figcaption { font: 12px/1.5 var(--font-code), monospace; text-transform: uppercase; letter-spacing: .035em; }
-.primary, .controls button { border: 1px solid currentColor; border-radius: 4px; color: inherit; background: transparent; text-decoration: none; padding: 10px 13px; cursor: pointer; }
+.primary, .secondary, .controls button, .devices figcaption { font: 12px/1.5 var(--font-code), monospace; text-transform: uppercase; letter-spacing: .035em; }
+.primary, .secondary, .controls button { border: 1px solid currentColor; border-radius: 4px; color: inherit; background: transparent; text-decoration: none; padding: 10px 13px; cursor: pointer; }
 .primary { background: var(--cream); color: #252222; }
-.primary:hover, .controls button[aria-pressed="true"] { background: var(--sky); color: #252222; }
+.primary:hover, .secondary:hover, .controls button[aria-pressed="true"] { background: var(--sky); color: #252222; }
 .devices { display: grid; grid-template-columns: minmax(0, 3.1fr) minmax(0, 1fr); gap: clamp(12px, 3cqw, 45px); align-items: center; }
 .devices figure { min-width: 0; margin: 0; }
 .devices figcaption { margin-bottom: 9px; }
@@ -31,4 +31,5 @@
   .devices figcaption { font-size: 10px; }
 }
 
-.captionLink { display: inline-block; margin-top: 10px; font: 11px/1.4 var(--font-code), monospace; text-underline-offset: 4px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions a { white-space: nowrap; }

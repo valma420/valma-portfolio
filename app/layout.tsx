@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fira_Code } from "next/font/google";
+import { Fira_Code, Inter } from "next/font/google";
 import { LanguageProvider } from "@/components/portfolio/language-provider";
 import "./globals.css";
 
@@ -9,6 +9,8 @@ const firaCode = Fira_Code({
   display: "swap",
 });
 
+const mobileCoverFont = Inter({ subsets: ["latin"], variable: "--font-cover-mobile", display: "swap", preload: false });
+
 export const metadata: Metadata = {
   title: "VALMA — Graphic Design Portfolio",
   description: "Valentina Massó’s graphic design portfolio.",
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body className={firaCode.variable}><LanguageProvider>{children}</LanguageProvider></body>
+      <body className={`${firaCode.variable} ${mobileCoverFont.variable}`}><LanguageProvider>{children}</LanguageProvider></body>
     </html>
   );
 }
