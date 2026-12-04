@@ -117,7 +117,7 @@
 .dialog::backdrop { background: #000b; backdrop-filter: blur(5px); }
 .caseHeader { display: flex; justify-content: space-between; gap: 24px; padding: 28px 36px 12px; flex-shrink: 0; }
 .caseHeader > div { display: flex; gap: 20px; align-items: baseline; }
-.caseHeader h2 { font: 700 clamp(25px, 3vw, 42px)/1 var(--font-display); margin: 0; letter-spacing: -.04em; }
+.caseHeader h2 { font: 700 clamp(23px, 2.65vw, 37px)/1 var(--font-display); margin: 0; letter-spacing: -.04em; }
 .caseHeader p { font: 14px var(--font-code), monospace; color: var(--sky); text-transform: uppercase; }
 .caseContent { padding: 16px 36px; overflow: auto; flex: 1; min-height: 0; overscroll-behavior: contain; }
 .caseIntro { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; min-height: 100%; }

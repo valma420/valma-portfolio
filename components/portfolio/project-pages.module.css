@@ -40,12 +40,14 @@
 .projectPage:has(.presentation[data-project-category="social-media"]:not([data-presentation="posts-stories"])) > .backLink { margin-bottom: 0; }
 .presentation[data-project-category="social-media"]:not([data-presentation="posts-stories"]) .discipline { margin-bottom: 48px; }
 .presentation[data-project-category="social-media"]:not([data-presentation="posts-stories"]) .projectIntro { margin-bottom: 0; }
-.projectDetails { display: flex; flex-direction: column; gap: 41px; min-width: 0; }
-.projectIntro h1 { font: 700 clamp(44px, 8.889cqw, 115.2px)/1 var(--font-display); letter-spacing: -.05em; text-transform: uppercase; margin: 0; text-box-trim: trim-both; text-box-edge: cap alphabetic; overflow-wrap: normal; word-break: normal; }
-.projectDetails dl { display: grid; gap: 24px; margin: 0; }
-.projectDetails dt { font: 16px/1.5 var(--font-code), monospace; color: var(--sky); margin-bottom: 6px; text-transform: uppercase; }
-.projectDetails dd { margin: 0; font: 18px/1.6 var(--font-display); }
-.projectSummary > p { margin: 0; font: 400 25px/1.45 var(--font-display); }
+.projectDetails { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+.projectIntro h1 { font: 700 clamp(38px, 7.45cqw, 96px)/1 var(--font-display); letter-spacing: -.05em; text-transform: uppercase; margin: 0; text-box-trim: trim-both; text-box-edge: cap alphabetic; overflow-wrap: normal; word-break: normal; }
+.projectDetails dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px 24px; margin: 0; }
+.projectDetails dl:has(> div:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.projectDetails dl > div { display: grid; align-content: start; gap: 5px; min-width: 0; }
+.projectDetails dt { font: 13px/1.4 var(--font-code), monospace; color: var(--sky); margin: 0; text-transform: uppercase; }
+.projectDetails dd { margin: 0; font: 16px/1.45 var(--font-display); overflow-wrap: anywhere; }
+.projectSummary > p { margin: 0; font: 400 21px/1.48 var(--font-display); }
 .displaySection { min-width: 0; }
 .displayHeading { margin-bottom: 36px; }
 .displayHeading h2, .process h2 { font: 500 44px/1.1 var(--font-display); letter-spacing: -.04em; margin: 0; }
@@ -152,17 +154,17 @@
 .projectNavigation span:not(.arrowIcon) { font: 500 20px/1.4 var(--font-code), monospace; text-transform: uppercase; overflow-wrap: normal; word-break: normal; }
 .projectNavigation a:hover { color: var(--sky); }
 .overlayPresentation .projectIntro { margin-bottom: 30px; }
-.overlayPresentation .projectSummary > p { font-size: 22px; }
+.overlayPresentation .projectSummary > p { font-size: 19px; }
 @media (max-width: 900px) {
   .categoryReveal:nth-child(n) { --reveal-delay: 0ms; }
   .categoryReveal:nth-child(even) { --reveal-delay: 70ms; }
   .categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .categoryHeading h1 { font-size: clamp(40px, 9cqw, 72px); }
   .cardCaption h2 { font-size: 17px; }
-  .projectSummary > p { font-size: 21px; }
+  .projectSummary > p { font-size: 19px; }
   .projectDetails dt { font-size: 13px; }
   .projectDetails dd { font-size: 16px; }
-  .projectDetails { gap: 28px; }
+  .projectDetails { gap: 21px; }
   .displayHeading h2, .process h2 { font-size: 36px; }
   .phoneMedia { padding-inline: 8px; }
   .phoneMedia > span, .uxPhoneRow .phoneMedia > span { font-size: 9px; }
@@ -183,9 +185,13 @@
   .cardCaption > p { font-size: 9px; }
   .discipline { font-size: 11px; margin-bottom: 24px; }
   .projectIntro { grid-template-columns: minmax(0, 1fr); width: 100%; gap: 28px; padding-bottom: 28px; }
-  .projectIntro h1 { font-size: clamp(44px, 13cqw, 72px); }
-  .projectDetails { gap: 28px; }
-  .projectSummary > p, .overlayPresentation .projectSummary > p { font-size: 20px; }
+  .projectIntro h1 { font-size: clamp(36px, 11.3cqw, 62px); }
+  .projectDetails dl, .projectDetails dl:has(> div:nth-child(3)) { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid rgb(242 239 235 / 20%); }
+  .projectDetails dl > div { grid-template-columns: minmax(92px, 33%) minmax(0, 1fr); align-items: baseline; column-gap: 12px; padding-block: 8px; border-bottom: 1px solid rgb(242 239 235 / 20%); }
+  .projectDetails dt { font-size: 11px; }
+  .projectDetails dd { font-size: 14px; }
+  .projectDetails { gap: 21px; }
+  .projectSummary > p, .overlayPresentation .projectSummary > p { font-size: 18px; }
   .displayHeading { margin-bottom: 28px; }
   .displayHeading h2, .process h2 { font-size: 30px; }
   .socialDisplay { flex-direction: column; gap: 36px; align-items: center; }

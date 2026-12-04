@@ -195,6 +195,7 @@ function GraphicDisplay({ entry, language }: { entry: ProjectEntry; language: La
 export function ProjectPresentation({ entry, language, overlay = false }: { entry: ProjectEntry; language: Language; overlay?: boolean }) {
   const es = language === "es";
   const copy = entry.project?.translations[language];
+  const details = copy?.details ?? [];
   const packaging = entry.project?.category === "branding" && entry.project.presentation === "packaging" ? entry.project : null;
   const suppliedUx = entry.project?.category === "ux-ui" && Boolean(entry.project.media.gallery?.length);
   const suppliedWeb = entry.project?.category === "ux-ui" && entry.project.presentation === "responsive" && Boolean(entry.project.media.screens?.length);
@@ -202,9 +203,9 @@ export function ProjectPresentation({ entry, language, overlay = false }: { entr
   const compact = entry.category === "social-media" || entryPresentation(entry) === "mosaic" || Boolean(packaging) || suppliedGraphic || suppliedUx || suppliedWeb;
   return <ProjectMediaGallery items={projectMedia(entry, language)} language={language}><article className={`${s.presentation} ${overlay ? s.overlayPresentation : ""}`} data-project-category={entry.category} data-presentation={entryPresentation(entry)}>
     <p className={s.discipline}>{disciplineNames[entry.category][language]}{entry.project ? ` / ${projectPeriod(entry.project)}` : ""}</p>
-    <header className={`${s.projectIntro} ${compact && overlay ? s.summaryOnly : ""}`}><div className={s.projectDetails}>
+    <header className={`${s.projectIntro} ${overlay && !details.length ? s.summaryOnly : ""}`}><div className={s.projectDetails}>
       {!overlay && <h1><FittedText>{entryTitle(entry, language)}</FittedText></h1>}
-      {(!compact || suppliedWeb && Boolean(copy?.details.length)) && <dl>{(copy?.details ?? [{ label: es ? "ROL" : "ROLE", value: es ? "Por completar" : "To complete" }, { label: es ? "ENTREGABLES" : "DELIVERABLES", value: es ? "Por completar" : "To complete" }]).map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{detail.value}</dd></div>)}</dl>}
+      {details.length > 0 && <dl>{details.map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{detail.value}</dd></div>)}</dl>}
     </div><div className={s.projectSummary}><p>{copy?.summary ?? (es ? "Espacio para presentar el proyecto, su contexto y el objetivo del trabajo." : "Space to introduce the project, its context, and its objective.")}</p></div></header>
     {packaging && <PackagingPresentation language={language} />}
     {entry.category === "social-media" && <SocialDisplay entry={entry} language={language} />}
