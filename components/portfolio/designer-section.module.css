@@ -49,7 +49,7 @@
   .photo { width: min(70%, 256px); margin-inline: auto; grid-row: auto; padding-top: 0; }
   .photoArtwork { aspect-ratio: 244.671 / 291.383; }
   .portrait { position: absolute; top: 8.168%; left: 6.6784%; right: 6.3227%; width: auto; height: 86.337%; aspect-ratio: auto; border-width: 3.7663cqw; }
-  .pin { top: -24.60446cqw; left: 16.46698%; width: 67.13552%; }
+  .pin { top: calc(-24.60446cqw + 14px); left: 16.46698%; width: 67.13552%; }
   .details { grid-column: auto; gap: 36px; }
   .designer h3 { font-size: 20px; line-height: 1.287; letter-spacing: -.2792px; margin-bottom: 2.233px; }
   .designer p, .designer a, .specialties ul { font-size: 18px; line-height: 1.35; }
