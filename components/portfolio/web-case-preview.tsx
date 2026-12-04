@@ -31,7 +31,7 @@ function serverSnapshot() {
   return false;
 }
 
-function LiveViewport({ url, mobile, title }: { url: string; mobile: boolean; title: string }) {
+function LiveViewport({ url, mobile, title, allowForms }: { url: string; mobile: boolean; title: string; allowForms?: true }) {
   const host = useRef<HTMLDivElement>(null);
   // Virtual viewports keep desktop and mobile breakpoints independent of their visual size.
   const width = mobile ? 390 : 1440;
@@ -49,7 +49,8 @@ function LiveViewport({ url, mobile, title }: { url: string; mobile: boolean; ti
   return <div className={s.viewport} ref={host}>
     <iframe title={title} src={url} className={s.frame}
       style={{ width, height, transform: `scale(${scale})`, visibility: scale > 0 ? "visible" : "hidden" }}
-      sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerPolicy="no-referrer" />
+      sandbox={`allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox${allowForms ? " allow-forms" : ""}`}
+      referrerPolicy="no-referrer" />
   </div>;
 }
 
@@ -119,7 +120,7 @@ export function WebCasePreview({ project, language, allowLive }: {
           <div className={s.monitorBar} aria-hidden="true"><i /><i /><i /><span>{project.media.appDomain}</span></div>
           <div className={s.monitorScreen}>
             {showLive
-              ? <LiveViewport key={sectionUrl} url={sectionUrl} mobile={false} title={desktopTitle} />
+              ? <LiveViewport key={sectionUrl} url={sectionUrl} mobile={false} title={desktopTitle} allowForms={preview.allowForms} />
               : <CaptureViewport key={section.desktop.src} shot={section.desktop} caption={desktopTitle} />}
           </div>
         </div>
@@ -131,7 +132,7 @@ export function WebCasePreview({ project, language, allowLive }: {
           <span className={s.camera} aria-hidden="true" />
           <div className={s.phoneScreen}>
             {showLive
-              ? <LiveViewport key={sectionUrl} url={sectionUrl} mobile title={mobileTitle} />
+              ? <LiveViewport key={sectionUrl} url={sectionUrl} mobile title={mobileTitle} allowForms={preview.allowForms} />
               : <CaptureViewport key={section.mobile.src} shot={section.mobile} caption={mobileTitle} />}
           </div>
         </div>

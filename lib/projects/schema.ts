@@ -76,6 +76,7 @@ const uxManifestSchema = baseManifestSchema.extend({
     webPreview: z.object({
       sections: z.array(z.object({ path: webPreviewPath, label: webPreviewLabel, desktop: webPreviewCapture, mobile: webPreviewCapture })).min(1),
       extraLink: z.object({ path: webPreviewPath, label: webPreviewLabel }).optional(),
+      allowForms: z.literal(true).optional(),
     }).optional(),
   }),
 }).refine(project => !project.media.webPreview || project.externalUrl === `https://${project.media.appDomain}/`, {

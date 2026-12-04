@@ -32,6 +32,7 @@
       }
     ],
     "webPreview": {
+      "allowForms": true,
       "sections": [
         {
           "path": "/",
