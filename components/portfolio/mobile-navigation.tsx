@@ -2,18 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { disciplineNames } from "@/lib/projects/catalogue";
 import type { Language, ProjectCategory } from "@/lib/projects/types";
 import s from "./mobile-navigation.module.css";
 
-const languageHintKey = "valma-mobile-language-hint-seen";
-let showedLanguageHint = false;
+const languageHintDuration = 5_000;
 
 export function MobileNavigation({ language, onLanguageChange, homePage }: { language: Language; onLanguageChange: () => void; homePage: boolean }) {
   const menu = useRef<HTMLDetailsElement>(null);
   const [atTop, setAtTop] = useState(true);
   const [showHint, setShowHint] = useState(false);
+  const [homeEntry, setHomeEntry] = useState(0);
   const es = language === "es";
   const close = () => { if (menu.current) menu.current.open = false; };
   useEffect(() => {
@@ -34,28 +34,35 @@ export function MobileNavigation({ language, onLanguageChange, homePage }: { lan
     document.addEventListener("keydown", escape);
     return () => { window.removeEventListener("scroll", scroll); document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
   }, []);
-  useEffect(() => {
-    if (!homePage || !window.matchMedia("(max-width: 600px)").matches) return;
-    const timer = window.setTimeout(() => {
-      if (showedLanguageHint || window.scrollY >= 60) return;
-      try {
-        if (window.localStorage.getItem(languageHintKey)) return;
-        window.localStorage.setItem(languageHintKey, "1");
-      } catch {
-        // The in-memory flag still prevents repeats during this visit.
-      }
-      showedLanguageHint = true;
-      if (!menu.current?.open) setShowHint(true);
-    }, 400);
-    return () => window.clearTimeout(timer);
-  }, [homePage]);
-  const dismissHint = () => {
+  const dismissHint = useCallback(() => {
     const hadFocus = document.activeElement instanceof HTMLElement && document.activeElement.closest("[data-language-hint]");
     setShowHint(false);
     if (hadFocus) menu.current?.querySelector("summary")?.focus();
-  };
+  }, []);
+  useEffect(() => {
+    if (!homePage || !window.matchMedia("(max-width: 600px)").matches) return;
+    if (!homeEntry && window.location.hash && window.location.hash !== "#home") return;
+    let reveal: number | undefined;
+    let hide: number | undefined;
+    const startAtTop = () => {
+      if (window.scrollY >= 60 || reveal !== undefined) return;
+      window.removeEventListener("scroll", startAtTop);
+      reveal = window.setTimeout(() => {
+        if (window.scrollY >= 60 || menu.current?.open) return;
+        setShowHint(true);
+        hide = window.setTimeout(dismissHint, languageHintDuration);
+      }, 250);
+    };
+    startAtTop();
+    if (reveal === undefined && homeEntry) window.addEventListener("scroll", startAtTop, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", startAtTop);
+      window.clearTimeout(reveal);
+      window.clearTimeout(hide);
+    };
+  }, [homePage, homeEntry, dismissHint]);
   return <header className={s.bar} data-home={homePage && atTop}>
-    <Link href="/#home" className={s.logo} onClick={close} aria-label={es ? "Volver al inicio" : "Back to top"}><Image src="/assets/mobile/valma.svg" width={110} height={27} alt="VALMA" priority /></Link>
+    <Link href="/#home" className={s.logo} onClick={() => { close(); if (homePage) setHomeEntry(value => value + 1); }} aria-label={es ? "Volver al inicio" : "Back to top"}><Image src="/assets/mobile/valma.svg" width={110} height={27} alt="VALMA" priority /></Link>
     <details className={s.menu} ref={menu} onToggle={event => { if (event.currentTarget.open) setShowHint(false); }}>
       <summary aria-label={es ? "Abrir menú de navegación" : "Open navigation menu"}><Image src="/assets/mobile/menu.svg" width={18} height={12} alt="" /></summary>
       <nav className={s.panel} aria-label={es ? "Navegación mobile" : "Mobile navigation"}>

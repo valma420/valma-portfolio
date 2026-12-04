@@ -77,6 +77,22 @@ button {
   }
 }
 
+@media (min-width: 601px) and (hover: hover) and (pointer: fine) {
+  body {
+    --valma-cursor: url("/assets/chrome-cursor.png") 2 1;
+    cursor: var(--valma-cursor), auto;
+  }
+
+  /* Keep the chrome arrow over interactive elements too, including media thumbnails. */
+  :where(a[href], button:not(:disabled), summary, select:not(:disabled), input:is([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="image"]):not(:disabled), [role="button"], [role="link"]) {
+    cursor: var(--valma-cursor), pointer !important;
+  }
+
+  :where(textarea, input:not([type]), input:is([type="text"], [type="email"], [type="tel"], [type="url"], [type="search"], [type="password"], [type="number"]), [contenteditable="true"]) {
+    cursor: text;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
