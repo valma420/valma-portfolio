@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { HomeLink } from "./home-link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { disciplineNames } from "@/lib/projects/catalogue";
 import type { Language, ProjectCategory } from "@/lib/projects/types";
@@ -62,7 +63,9 @@ export function MobileNavigation({ language, onLanguageChange, homePage }: { lan
     };
   }, [homePage, homeEntry, dismissHint]);
   return <header className={s.bar} data-home={homePage && atTop}>
-    <Link href="/#home" className={s.logo} onClick={() => { close(); if (homePage) setHomeEntry(value => value + 1); }} aria-label={es ? "Volver al inicio" : "Back to top"}><Image src="/assets/mobile/valma.svg" width={110} height={27} alt="VALMA" priority /></Link>
+    <HomeLink className={s.logo} language={language} onActivate={() => { close(); if (homePage) setHomeEntry(value => value + 1); }}>
+      <Image src="/assets/mobile/valma.svg" width={110} height={27} alt="VALMA" priority />
+    </HomeLink>
     <details className={s.menu} ref={menu} onToggle={event => { if (event.currentTarget.open) setShowHint(false); }}>
       <summary aria-label={es ? "Abrir menú de navegación" : "Open navigation menu"}><Image src="/assets/mobile/menu.svg" width={18} height={12} alt="" /></summary>
       <nav className={s.panel} aria-label={es ? "Navegación mobile" : "Mobile navigation"}>

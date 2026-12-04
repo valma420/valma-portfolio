@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { HomeLink } from "./home-link";
 import { useEffect, useRef, useState } from "react";
 import type { Language } from "@/lib/projects/types";
 import { disciplineNames } from "@/lib/projects/catalogue";
@@ -41,7 +42,9 @@ export function SiteNavigation({ language, onLanguageChange, categoryPage = fals
 
   return <><MobileNavigation language={language} onLanguageChange={onLanguageChange} homePage={!categoryPage && !contactPage} /><header className={`${original.fixedNavigation} ${original.fixedNavigationInverted} ${styles.restoredNavigation}`}>
     <div className={`${original.fixedNavigationGroup} ${styles.navGroup}`}>
-      <Link className={`${original.fixedHome} ${styles.navHome}`} href={`${base}#home`} aria-label={es ? "Volver al inicio" : "Back to top"}><Image src="/assets/navigation/valma-wordmark.svg" width={165} height={41} alt="VALMA" /></Link>
+      <HomeLink className={`${original.fixedHome} ${styles.navHome}`} language={language} onActivate={() => { if (menu.current) menu.current.open = false; }}>
+        <Image src="/assets/navigation/valma-wordmark.svg" width={165} height={41} alt="VALMA" />
+      </HomeLink>
       <nav className={`${original.navigation} ${styles.navPill}`} aria-label={es ? "Navegación principal" : "Main navigation"}>
         <details className={original.workMenu} ref={menu}>
           <summary className={`${original.navLink} ${styles.navItem} ${active === "work" ? original.active : ""}`}>{es ? "PROYECTOS" : "WORK"} <span aria-hidden="true">▾</span></summary>
