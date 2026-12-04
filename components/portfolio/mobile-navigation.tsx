@@ -27,7 +27,6 @@ export function MobileNavigation({ language, onLanguageChange, homePage }: { lan
     <details className={s.menu} ref={menu}>
       <summary aria-label={es ? "Abrir menú de navegación" : "Open navigation menu"}><Image src="/assets/mobile/menu.svg" width={18} height={12} alt="" /></summary>
       <nav className={s.panel} aria-label={es ? "Navegación mobile" : "Mobile navigation"}>
-        <Link href="/#categories" onClick={close}>{es ? "Mi trabajo" : "My work"}</Link>
         {(Object.keys(disciplineNames) as ProjectCategory[]).map(category => <Link className={s.discipline} key={category} href={`/trabajos/${category}`} onClick={close}>{disciplineNames[category][language]}</Link>)}
         <Link href="/#about" onClick={close}>The Designer</Link>
         <Link href="/contacto" onClick={close}>{es ? "Contacto" : "Contact"}</Link>

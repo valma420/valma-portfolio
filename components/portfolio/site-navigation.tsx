@@ -2,58 +2,57 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { Language } from "@/lib/projects/types";
 import { disciplineNames } from "@/lib/projects/catalogue";
-import type { Language, ProjectCategory } from "@/lib/projects/types";
-import s from "./site-navigation.module.css";
+import type { ProjectCategory } from "@/lib/projects/types";
+import original from "../../app/page.module.css";
+import styles from "./records.module.css";
+import { MobileNavigation } from "./mobile-navigation";
 
 export function SiteNavigation({ language, onLanguageChange, categoryPage = false, contactPage = false }: { language: Language; onLanguageChange: () => void; categoryPage?: boolean; contactPage?: boolean }) {
+  const [active, setActive] = useState(contactPage ? "contact" : "work");
   const menu = useRef<HTMLDetailsElement>(null);
   const es = language === "es";
   const base = categoryPage ? "/" : "";
-  const close = () => { if (menu.current) menu.current.open = false; };
 
   useEffect(() => {
-    const outside = (event: PointerEvent) => {
-      if (menu.current && !menu.current.contains(event.target as Node)) close();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) setActive(["categories", "featured"].includes(entry.target.id) ? "work" : entry.target.id);
+    }, { rootMargin: "-12% 0px -55% 0px" });
+    for (const id of ["home", "categories", "featured", "about", "contact"]) {
+      const node = document.getElementById(id);
+      if (node) observer.observe(node);
+    }
+    const closeMenu = (event: PointerEvent) => { if (menu.current && !menu.current.contains(event.target as Node)) menu.current.open = false; };
+    const escapeMenu = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || !menu.current?.open) return;
+      menu.current.open = false;
+      menu.current.querySelector("summary")?.focus();
     };
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && menu.current?.open) {
-        close();
-        menu.current.querySelector("summary")?.focus();
-      }
-    };
-    document.addEventListener("pointerdown", outside);
-    document.addEventListener("keydown", escape);
+    document.addEventListener("pointerdown", closeMenu);
+    document.addEventListener("keydown", escapeMenu);
     return () => {
-      document.removeEventListener("pointerdown", outside);
-      document.removeEventListener("keydown", escape);
+      observer.disconnect();
+      document.removeEventListener("pointerdown", closeMenu);
+      document.removeEventListener("keydown", escapeMenu);
     };
   }, []);
 
-  return <header className={s.bar} data-site-navigation>
-    <div className={s.inner}>
-      <Link className={s.logo} href={base + "#home"} onClick={close} aria-label={es ? "Volver al inicio" : "Back to top"}>
-        <Image className={s.desktopLogo} src="/assets/navigation/valma-wordmark.svg" width={165} height={41} alt="VALMA" priority />
-        <Image className={s.mobileLogo} src="/assets/navigation/valma-wordmark-mobile.svg" width={110} height={27} alt="VALMA" />
-      </Link>
-      <nav className={s.pill} aria-label={es ? "Navegación principal" : "Main navigation"}>
-        <details className={s.work} ref={menu}>
-          <summary className={s.control}>
-            <span className={s.desktopLabel}>{es ? "PROYECTOS" : "WORK"} <span aria-hidden="true">▾</span></span>
-            <span className={s.mobileLabel}><Image src="/assets/navigation/menu-mobile.svg" width={16} height={10} alt="" /><span className={s.srOnly}>{es ? "Abrir menú de navegación" : "Open navigation menu"}</span></span>
-          </summary>
-          <div className={s.menu}>
-            <Link href={base + "#categories"} onClick={close}>{es ? "Todas las disciplinas" : "All disciplines"}</Link>
-            {(Object.keys(disciplineNames) as ProjectCategory[]).map(slug => <Link href={`/trabajos/${slug}`} key={slug} onClick={close}>{disciplineNames[slug][language]}</Link>)}
-            <Link className={s.mobileMenuLink} href={base + "#about"} onClick={close}>{es ? "Sobre mí" : "About"}</Link>
-            <Link className={s.mobileMenuLink} href="/contacto" onClick={close} aria-current={contactPage ? "page" : undefined}>{es ? "Contacto" : "Contact"}</Link>
-            <button type="button" onClick={() => { onLanguageChange(); close(); menu.current?.querySelector("summary")?.focus(); }} aria-label={es ? "Cambiar el idioma a inglés" : "Switch language to Spanish"}>{es ? "English" : "Español"}</button>
+  return <><MobileNavigation language={language} onLanguageChange={onLanguageChange} homePage={!categoryPage && !contactPage} /><header className={`${original.fixedNavigation} ${original.fixedNavigationInverted} ${styles.restoredNavigation}`}>
+    <div className={`${original.fixedNavigationGroup} ${styles.navGroup}`}>
+      <Link className={`${original.fixedHome} ${styles.navHome}`} href={`${base}#home`} aria-label={es ? "Volver al inicio" : "Back to top"}><Image src="/assets/navigation/valma-wordmark.svg" width={165} height={41} alt="VALMA" /></Link>
+      <nav className={`${original.navigation} ${styles.navPill}`} aria-label={es ? "Navegación principal" : "Main navigation"}>
+        <details className={original.workMenu} ref={menu}>
+          <summary className={`${original.navLink} ${styles.navItem} ${active === "work" ? original.active : ""}`}>{es ? "PROYECTOS" : "WORK"} <span aria-hidden="true">▾</span></summary>
+          <div className={original.categoryMenu}>
+            {(Object.keys(disciplineNames) as ProjectCategory[]).map(slug => <Link href={`/trabajos/${slug}`} key={slug} onClick={() => { if (menu.current) menu.current.open = false; }}>{disciplineNames[slug][language]}</Link>)}
           </div>
         </details>
-        <Link className={`${s.control} ${s.desktopLink}`} href={base + "#about"} onClick={close}>{es ? "SOBRE MÍ" : "ABOUT"}</Link>
-        <Link className={`${s.control} ${s.desktopLink}`} href="/contacto" onClick={close} aria-current={contactPage ? "page" : undefined}>{es ? "CONTACTO" : "CONTACT"}</Link>
+        <Link className={`${original.navLink} ${styles.navItem} ${active === "about" ? original.active : ""}`} href={`${base}#about`}>{es ? "SOBRE MÍ" : "ABOUT"}</Link>
+        <Link className={`${original.navLink} ${styles.navItem} ${contactPage ? original.active : ""}`} href="/contacto" aria-current={contactPage ? "page" : undefined}>{es ? "CONTACTO" : "CONTACT"}</Link>
+        <button className={`${original.navLink} ${original.languageToggle} ${styles.navItem} ${styles.navLanguage}`} type="button" onClick={onLanguageChange} aria-label={es ? "Cambiar el idioma a inglés" : "Switch language to Spanish"}>{es ? "EN" : "ES"}</button>
       </nav>
     </div>
-  </header>;
+  </header></>;
 }
