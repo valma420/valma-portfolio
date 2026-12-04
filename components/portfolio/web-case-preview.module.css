@@ -1,5 +1,9 @@
 .story { display: grid; gap: 20px; padding-top: 25px; border-top: 1px solid currentColor; }
+.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
 .heading h2 { margin: 0; font-size: clamp(27px, 4cqw, 51px); line-height: 1.05; letter-spacing: -.04em; }
+.external { flex: none; font: 12px/1.5 var(--font-code), monospace; text-transform: uppercase; letter-spacing: .035em; border: 1px solid currentColor; border-radius: 4px; color: inherit; background: transparent; text-decoration: none; padding: 10px 13px; white-space: nowrap; }
+.external:hover { background: var(--sky); color: #252222; }
+.external:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
 .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .controls button, .devices figcaption { font: 12px/1.5 var(--font-code), monospace; text-transform: uppercase; letter-spacing: .035em; }
 .controls button { border: 1px solid currentColor; border-radius: 4px; color: inherit; background: transparent; text-decoration: none; padding: 10px 13px; cursor: pointer; }
