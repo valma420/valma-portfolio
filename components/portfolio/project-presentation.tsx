@@ -151,16 +151,16 @@ function SocialDisplay({ entry, language }: { entry: ProjectEntry; language: Lan
   const stories = mode.includes("stories");
   const reels = mode.includes("reels");
   const storyCount = project?.media.stories.length || 4;
-  const heading = posts ? (stories ? (es ? "Publicaciones e historias" : "Feed and stories") : (es ? "Publicaciones" : "Feed")) : (stories ? (es ? "Historias" : "Stories") : (es ? "Videos cortos" : "Reels"));
+  const heading = posts ? (stories ? (es ? "Publicaciones e historias" : "Feed and stories") : (es ? "Publicaciones" : "Feed")) : (stories ? (es ? "Historias" : "Stories") : "Reels");
   return <div className={s.socialSections} data-display="social">
     <section className={s.displaySection} aria-label={heading}>
       <div className={s.displayHeading}><h2>{heading}</h2></div>
       {posts ? <div className={s.socialDisplay} data-paired={stories}>
         <Feed count={project?.media.feed.length || 12} language={language} />
         {stories && <StoryColumn count={storyCount} language={language} />}
-      </div> : <PhoneGallery labels={Array.from({ length: stories ? storyCount : project?.media.reels?.length || 4 }, (_, i) => stories ? `${es ? "Historia" : "Story"} ${i + 1}` : `${es ? "VIDEO" : "REEL"} ${i + 1}`)} language={language} video={!stories && reels} mediaPrefix={stories ? "story" : "reel"} groups={!stories ? project?.media.reelGroups?.map(group => group.map(src => project.media.reels!.indexOf(src))) : undefined} />}
+      </div> : <PhoneGallery labels={Array.from({ length: stories ? storyCount : project?.media.reels?.length || 4 }, (_, i) => stories ? `${es ? "Historia" : "Story"} ${i + 1}` : `REEL ${i + 1}`)} language={language} video={!stories && reels} mediaPrefix={stories ? "story" : "reel"} groups={!stories ? project?.media.reelGroups?.map(group => group.map(src => project.media.reels!.indexOf(src))) : undefined} />}
     </section>
-    {(posts || stories) && reels && <section className={s.displaySection} aria-label={es ? "Videos cortos" : "Reels"}><div className={s.displayHeading}><h2>{es ? "Videos cortos" : "Reels"}</h2></div><PhoneGallery labels={Array.from({ length: project?.media.reels?.length || 4 }, (_, i) => `${es ? "VIDEO" : "REEL"} ${i + 1}`)} language={language} video mediaPrefix="reel" groups={project?.media.reelGroups?.map(group => group.map(src => project.media.reels!.indexOf(src)))} /></section>}
+    {(posts || stories) && reels && <section className={s.displaySection} aria-label="Reels"><div className={s.displayHeading}><h2>Reels</h2></div><PhoneGallery labels={Array.from({ length: project?.media.reels?.length || 4 }, (_, i) => `REEL ${i + 1}`)} language={language} video mediaPrefix="reel" groups={project?.media.reelGroups?.map(group => group.map(src => project.media.reels!.indexOf(src)))} /></section>}
   </div>;
 }
 
