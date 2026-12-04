@@ -3,11 +3,13 @@
 .heading h2, .heading p { margin: 0; }
 .heading h2 { font-size: clamp(27px, 4cqw, 51px); line-height: 1.05; letter-spacing: -.04em; }
 .heading p { margin-top: 7px; font-size: clamp(15px, 1.6cqw, 18px); }
+.selectors { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
 .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .primary, .secondary, .controls button, .devices figcaption { font: 12px/1.5 var(--font-code), monospace; text-transform: uppercase; letter-spacing: .035em; }
 .primary, .secondary, .controls button { border: 1px solid currentColor; border-radius: 4px; color: inherit; background: transparent; text-decoration: none; padding: 10px 13px; cursor: pointer; }
 .primary { background: var(--cream); color: #252222; }
 .primary:hover, .secondary:hover, .controls button[aria-pressed="true"] { background: var(--sky); color: #252222; }
+.primary:focus-visible, .secondary:focus-visible, .controls button:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
 .devices { display: grid; grid-template-columns: minmax(0, 3.1fr) minmax(0, 1fr); gap: clamp(12px, 3cqw, 45px); align-items: center; }
 .devices figure { min-width: 0; margin: 0; }
 .devices figcaption { margin-bottom: 9px; }
@@ -28,10 +30,11 @@
 .page { display: block; width: 100%; height: auto; }
 @media (max-width: 600px) {
   .devices { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .devices[data-device-pair="true"] .computer { display: none; }
   .devices .phone { width: min(78%, 300px); justify-self: center; }
   .devices figcaption { font-size: 10px; }
   .devices .phone figcaption { text-align: center; }
 }
 
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.actions a { white-space: nowrap; }
+.actions a, .actions button { white-space: nowrap; }

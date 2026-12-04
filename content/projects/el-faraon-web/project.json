@@ -17,6 +17,7 @@
       "src": "/projects/el-faraon-web/cover-monitor-mobile.webp"
     }
   },
+  "externalUrl": "https://elfaraoncatering.com.ar/",
   "media": {
     "appName": "El Faraón",
     "appDomain": "elfaraoncatering.com.ar",
@@ -29,6 +30,51 @@
         "desktop": "/projects/el-faraon-web/detalle-desktop.webp",
         "mobile": "/projects/el-faraon-web/detalle-mobile.webp"
       }
-    ]
+    ],
+    "webPreview": {
+      "sections": [
+        {
+          "path": "/",
+          "label": {
+            "es": "Landing",
+            "en": "Landing page"
+          },
+          "desktop": {
+            "src": "/projects/el-faraon-web/tour-home.webp",
+            "width": 1440,
+            "height": 2521
+          },
+          "mobile": {
+            "src": "/projects/el-faraon-web/inicio-mobile.webp",
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "path": "/menu/corpo/",
+          "label": {
+            "es": "Menú corporativo",
+            "en": "Corporate menu"
+          },
+          "desktop": {
+            "src": "/projects/el-faraon-web/tour-menu-corpo-desktop.webp",
+            "width": 1440,
+            "height": 900
+          },
+          "mobile": {
+            "src": "/projects/el-faraon-web/tour-menu-corpo.webp",
+            "width": 375,
+            "height": 6983
+          }
+        }
+      ],
+      "extraLink": {
+        "path": "/menu/corpo/",
+        "label": {
+          "es": "Abrir menú",
+          "en": "Open menu"
+        }
+      }
+    }
   }
 }

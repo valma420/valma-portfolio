@@ -266,7 +266,7 @@ export function ProjectPresentation({ entry, language, overlay = false }: { entr
   const details = copy?.details ?? [];
   const packaging = entry.project?.category === "branding" && entry.project.presentation === "packaging" ? entry.project : null;
   const suppliedUx = entry.project?.category === "ux-ui" && Boolean(entry.project.media.gallery?.length);
-  const suppliedWeb = entry.project?.category === "ux-ui" && entry.project.presentation === "responsive" && Boolean(entry.project.media.screens?.length);
+  const suppliedWeb = entry.project?.category === "ux-ui" && Boolean(entry.project.media.webPreview);
   const suppliedGraphic = entry.project?.category === "graphic-systems" && entry.project.media.pieces.every(item => item.src && item.width && item.height);
   const compact = entry.category === "social-media" || entryPresentation(entry) === "mosaic" || Boolean(packaging) || suppliedGraphic || suppliedUx || suppliedWeb;
   return <ProjectMediaGallery items={projectMedia(entry, language)} language={language}><article className={`${s.presentation} ${overlay ? s.overlayPresentation : ""}`} data-project-category={entry.category} data-presentation={entryPresentation(entry)}>
@@ -286,7 +286,7 @@ export function ProjectPresentation({ entry, language, overlay = false }: { entr
     {packaging && <PackagingPresentation language={language} />}
     {entry.category === "social-media" && <SocialDisplay entry={entry} language={language} />}
     {entry.category === "branding" && !packaging && <BrandDisplay entry={entry} language={language} />}
-    {entry.category === "ux-ui" && (entry.project?.category === "ux-ui" && suppliedUx ? <UxCaseStudy project={entry.project} language={language} /> : entry.project?.category === "ux-ui" && suppliedWeb ? <WebCasePreview project={entry.project} language={language} /> : <UxDisplay entry={entry} language={language} />)}
+    {entry.category === "ux-ui" && (entry.project?.category === "ux-ui" && suppliedUx ? <UxCaseStudy project={entry.project} language={language} /> : entry.project?.category === "ux-ui" && suppliedWeb ? <WebCasePreview project={entry.project} language={language} allowLive={!overlay} /> : <UxDisplay entry={entry} language={language} />)}
     {entry.category === "graphic-systems" && <GraphicDisplay entry={entry} language={language} />}
     {!compact && <section className={s.process}><h2>{es ? "Detrás del proyecto" : "Behind the project"}</h2><div>{(es ? ["Punto de partida", "Decisiones de diseño", "Resultado"] : ["Starting point", "Design decisions", "Outcome"]).map(title => <div key={title}><h3>{title}</h3><p>{es ? "Texto del caso por completar." : "Case text to complete."}</p></div>)}</div></section>}
   </article></ProjectMediaGallery>;

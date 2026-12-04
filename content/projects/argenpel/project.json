@@ -17,6 +17,7 @@
       "src": "/projects/argenpel/cover-monitor-mobile.webp"
     }
   },
+  "externalUrl": "https://argen-pel.com.ar/",
   "media": {
     "appName": "ARGENPEL",
     "appDomain": "argen-pel.com.ar",
@@ -29,6 +30,62 @@
         "desktop": "/projects/argenpel/detalle-desktop.webp",
         "mobile": "/projects/argenpel/detalle-mobile.webp"
       }
-    ]
+    ],
+    "webPreview": {
+      "allowForms": true,
+      "sections": [
+        {
+          "path": "/",
+          "label": {
+            "es": "Inicio",
+            "en": "Homepage"
+          },
+          "desktop": {
+            "src": "/projects/argenpel/tour-home.webp",
+            "width": 1440,
+            "height": 2051
+          },
+          "mobile": {
+            "src": "/projects/argenpel/tour-home-mobile.webp",
+            "width": 375,
+            "height": 2400
+          }
+        },
+        {
+          "path": "/productos/higienico",
+          "label": {
+            "es": "Productos",
+            "en": "Products"
+          },
+          "desktop": {
+            "src": "/projects/argenpel/tour-products.webp",
+            "width": 1440,
+            "height": 1874
+          },
+          "mobile": {
+            "src": "/projects/argenpel/tour-products-mobile.webp",
+            "width": 375,
+            "height": 1731
+          }
+        },
+        {
+          "path": "/contacto",
+          "label": {
+            "es": "Contacto",
+            "en": "Contact"
+          },
+          "desktop": {
+            "src": "/projects/argenpel/tour-contact-desktop.webp",
+            "width": 1440,
+            "height": 1998
+          },
+          "mobile": {
+            "src": "/projects/argenpel/tour-contact.webp",
+            "width": 375,
+            "height": 1761
+          }
+        }
+      ]
+    }
   }
 }

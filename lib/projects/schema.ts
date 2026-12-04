@@ -57,6 +57,10 @@ const socialManifestSchema = baseManifestSchema.extend({
   }, { message: "reelGroups debe incluir cada video exactamente una vez" }),
 });
 
+const webPreviewPath = z.string().regex(/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$/);
+const webPreviewLabel = z.object({ es: z.string().min(1), en: z.string().min(1) });
+const webPreviewCapture = z.object({ src: projectAssetSchema, width: z.number().int().positive(), height: z.number().int().positive() });
+
 const uxManifestSchema = baseManifestSchema.extend({
   category: z.literal("ux-ui"),
   layout: z.literal("responsive-prototype"),
@@ -69,7 +73,15 @@ const uxManifestSchema = baseManifestSchema.extend({
     caseStudyUrl: z.url().optional(),
     screens: z.array(z.object({ desktop: projectAssetSchema.optional(), mobile: projectAssetSchema.optional() }).refine(screen => Boolean(screen.desktop || screen.mobile), { message: "debe definir desktop o mobile" })).optional(),
     wireframes: z.array(projectAssetSchema).optional(),
+    webPreview: z.object({
+      sections: z.array(z.object({ path: webPreviewPath, label: webPreviewLabel, desktop: webPreviewCapture, mobile: webPreviewCapture })).min(1),
+      extraLink: z.object({ path: webPreviewPath, label: webPreviewLabel }).optional(),
+      allowForms: z.literal(true).optional(),
+    }).optional(),
   }),
+}).refine(project => !project.media.webPreview || project.externalUrl === `https://${project.media.appDomain}/`, {
+  path: ["externalUrl"],
+  message: "el recorrido web necesita la URL HTTPS canónica de appDomain",
 });
 
 const brandingManifestSchema = baseManifestSchema.extend({
