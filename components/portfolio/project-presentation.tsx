@@ -1,11 +1,11 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { useReducedMotion } from "motion/react";
 import { disciplineNames, entryTitle, projectPeriod, type ProjectEntry } from "@/lib/projects/catalogue";
 import { entryPresentation } from "@/lib/projects/presentation";
 import { mediaAspectRatio, projectMedia } from "@/lib/projects/media";
-import { ProjectMedia, ProjectMediaGallery, useProjectMedia } from "./project-media";
+import { ProjectMedia, ProjectMediaGallery, useProjectGalleryOpen, useProjectMedia } from "./project-media";
 import type { BrandGalleryImage, BrandingProject, Language } from "@/lib/projects/types";
 import { FittedText } from "./fitted-text";
 import { PackagingPresentation } from "./packaging-presentation";
@@ -24,11 +24,43 @@ export function MediaPlaceholder({ label, className = "", language = "en", video
   return <div className={`${s.placeholder} ${className}`} data-placeholder="media"><span>{label}</span><small>{hint}</small><i aria-hidden="true" /></div>;
 }
 
-function Controls({ index, total, onMove, previous, next, spread = false, previousDisabled = false, nextDisabled = false }: { index?: number; total?: number; onMove: (direction: number) => void; previous: string; next: string; spread?: boolean; previousDisabled?: boolean; nextDisabled?: boolean }) {
+const storyInterval = 3_000;
+
+function useStoryPlayback(ref: RefObject<HTMLDivElement | null>, enabled: boolean, index: number, advance: () => void, videoPlaying = false) {
+  const reduceMotion = useReducedMotion();
+  const galleryOpen = useProjectGalleryOpen();
+  const [visible, setVisible] = useState(false);
+  const playing = enabled && !reduceMotion;
+  useEffect(() => {
+    const element = ref.current;
+    if (!enabled || !element) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.25), { threshold: 0.25 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [enabled, ref]);
+  useEffect(() => {
+    if (!enabled || !playing || !visible || galleryOpen || videoPlaying) return;
+    let timer: number | undefined;
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (!document.hidden) timer = window.setTimeout(advance, storyInterval);
+    };
+    schedule();
+    document.addEventListener("visibilitychange", schedule);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", schedule);
+    };
+  }, [enabled, playing, visible, galleryOpen, videoPlaying, index, advance]);
+  return playing && visible && !galleryOpen && !videoPlaying;
+}
+
+function Controls({ index, total, onMove, previous, next, spread = false, previousDisabled = false, nextDisabled = false, autoAdvancing = false }: { index?: number; total?: number; onMove: (direction: number) => void; previous: string; next: string; spread?: boolean; previousDisabled?: boolean; nextDisabled?: boolean; autoAdvancing?: boolean }) {
   return <div className={`${s.controls} ${spread ? s.spreadControls : ""}`}>
     <button type="button" onClick={() => onMove(-1)} disabled={previousDisabled} aria-label={previous}><ArrowIcon /></button>
-    {index !== undefined && total !== undefined && <span aria-live="polite">{index + 1} / {total}</span>}
+    {index !== undefined && total !== undefined && <span aria-live={autoAdvancing ? "off" : "polite"}>{index + 1} / {total}</span>}
     <button type="button" onClick={() => onMove(1)} disabled={nextDisabled} aria-label={next}><ArrowIcon next /></button>
+
   </div>;
 }
 
@@ -45,18 +77,25 @@ function PhoneGallery({ labels, language, video = false, ux = false, mediaPrefix
   const columns = groups ?? labels.map((_, i) => [i]);
   const visible = Math.min(4, columns.length);
   const lastIndex = columns.length - visible;
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const [videoPlaying, setVideoPlaying] = useState(false);
+  const advance = useCallback(() => setIndex(value => value >= lastIndex ? 0 : value + 1), [lastIndex]);
+  const autoAdvancing = useStoryPlayback(galleryRef, mediaPrefix === "story" && lastIndex > 0, index, advance, videoPlaying);
   const shown = columns.slice(index, index + visible);
   const stacked = columns.some(group => group.length > 1);
   const rowStyle = stacked ? {
     "--reel-columns": shown.map(group => group.length > 1 ? "minmax(0, 1.65fr)" : "minmax(0, 1fr)").join(" "),
     "--reel-mobile-columns": shown.map(group => group.length > 1 ? "minmax(264px, 1.65fr)" : "minmax(160px, 1fr)").join(" "),
   } as CSSProperties : undefined;
-  const move = (by: number) => setIndex(value => Math.min(lastIndex, Math.max(0, value + by)));
-  return <div className={s.phoneGallery}>
-    <div className={`${s.phoneRow} ${ux ? s.uxPhoneRow : ""} ${stacked ? s.mixedReelRow : ""}`} style={rowStyle} aria-live="polite">{shown.map(group => group.length > 1
+  const move = (by: number) => {
+    setVideoPlaying(false);
+    setIndex(value => Math.min(lastIndex, Math.max(0, value + by)));
+  };
+  return <div className={s.phoneGallery} ref={galleryRef} onPlayCapture={mediaPrefix === "story" ? () => setVideoPlaying(true) : undefined} onPauseCapture={mediaPrefix === "story" ? () => setVideoPlaying(false) : undefined} onEndedCapture={mediaPrefix === "story" ? () => setVideoPlaying(false) : undefined}>
+    <div className={`${s.phoneRow} ${ux ? s.uxPhoneRow : ""} ${stacked ? s.mixedReelRow : ""}`} style={rowStyle} aria-live={autoAdvancing ? "off" : "polite"}>{shown.map(group => group.length > 1
       ? <div key={group.join("-")} className={s.reelStack} data-reel-stack>{group.map(i => <MediaPlaceholder key={i} label={labels[i]} language={language} video mediaId={`${mediaPrefix}-${i}`} inlinePlayback className={s.stackedReel} />)}</div>
       : <PhoneFrame key={mediaPrefix ? `${mediaPrefix}-${group[0]}` : labels[group[0]]} label={labels[group[0]]} language={language} video={video} ux={ux} mediaId={mediaPrefix ? `${mediaPrefix}-${group[0]}` : undefined} />)}</div>
-    {lastIndex > 0 && <Controls onMove={move} spread previous={es ? "Pantallas anteriores" : "Previous screens"} next={es ? "Pantallas siguientes" : "Next screens"} previousDisabled={index === 0} nextDisabled={index === lastIndex} />}
+    {lastIndex > 0 && <Controls onMove={move} spread previous={es ? "Pantallas anteriores" : "Previous screens"} next={es ? "Pantallas siguientes" : "Next screens"} previousDisabled={index === 0} nextDisabled={index === lastIndex} autoAdvancing={autoAdvancing} />}
   </div>;
 }
 
@@ -87,8 +126,24 @@ function Feed({ count, language }: { count: number; language: Language }) {
   </div>;
 }
 
-function SocialDisplay({ entry, language }: { entry: ProjectEntry; language: Language }) {
+function StoryColumn({ count, language }: { count: number; language: Language }) {
   const [story, setStory] = useState(0);
+  const [videoPlaying, setVideoPlaying] = useState(false);
+  const storyRef = useRef<HTMLDivElement>(null);
+  const es = language === "es";
+  const advance = useCallback(() => setStory(value => (value + 1) % count), [count]);
+  const autoAdvancing = useStoryPlayback(storyRef, count > 1, story, advance, videoPlaying);
+  const move = (by: number) => {
+    setVideoPlaying(false);
+    setStory(value => (value + by + count) % count);
+  };
+  return <div className={s.storyColumn} ref={storyRef} onPlayCapture={() => setVideoPlaying(true)} onPauseCapture={() => setVideoPlaying(false)} onEndedCapture={() => setVideoPlaying(false)}>
+    <PhoneFrame label={`${es ? "Historia" : "Story"} ${story + 1}`} language={language} mediaId={`story-${story}`} />
+    {count > 1 && <Controls index={story} total={count} onMove={move} previous={es ? "Historia anterior" : "Previous story"} next={es ? "Historia siguiente" : "Next story"} autoAdvancing={autoAdvancing} />}
+  </div>;
+}
+
+function SocialDisplay({ entry, language }: { entry: ProjectEntry; language: Language }) {
   const es = language === "es";
   const project = entry.project?.category === "social-media" ? entry.project : null;
   const mode = entryPresentation(entry);
@@ -96,14 +151,13 @@ function SocialDisplay({ entry, language }: { entry: ProjectEntry; language: Lan
   const stories = mode.includes("stories");
   const reels = mode.includes("reels");
   const storyCount = project?.media.stories.length || 4;
-  const move = (by: number) => setStory(value => (value + by + storyCount) % storyCount);
   const heading = posts ? (stories ? (es ? "Publicaciones e historias" : "Feed and stories") : (es ? "Publicaciones" : "Feed")) : (stories ? (es ? "Historias" : "Stories") : (es ? "Videos cortos" : "Reels"));
   return <div className={s.socialSections} data-display="social">
     <section className={s.displaySection} aria-label={heading}>
       <div className={s.displayHeading}><h2>{heading}</h2></div>
       {posts ? <div className={s.socialDisplay} data-paired={stories}>
         <Feed count={project?.media.feed.length || 12} language={language} />
-        {stories && <div className={s.storyColumn}><PhoneFrame label={`${es ? "Historia" : "Story"} ${story + 1}`} language={language} mediaId={`story-${story}`} /><Controls index={story} total={storyCount} onMove={move} previous={es ? "Historia anterior" : "Previous story"} next={es ? "Historia siguiente" : "Next story"} /></div>}
+        {stories && <StoryColumn count={storyCount} language={language} />}
       </div> : <PhoneGallery labels={Array.from({ length: stories ? storyCount : project?.media.reels?.length || 4 }, (_, i) => stories ? `${es ? "Historia" : "Story"} ${i + 1}` : `${es ? "VIDEO" : "REEL"} ${i + 1}`)} language={language} video={!stories && reels} mediaPrefix={stories ? "story" : "reel"} groups={!stories ? project?.media.reelGroups?.map(group => group.map(src => project.media.reels!.indexOf(src))) : undefined} />}
     </section>
     {(posts || stories) && reels && <section className={s.displaySection} aria-label={es ? "Videos cortos" : "Reels"}><div className={s.displayHeading}><h2>{es ? "Videos cortos" : "Reels"}</h2></div><PhoneGallery labels={Array.from({ length: project?.media.reels?.length || 4 }, (_, i) => `${es ? "VIDEO" : "REEL"} ${i + 1}`)} language={language} video mediaPrefix="reel" groups={project?.media.reelGroups?.map(group => group.map(src => project.media.reels!.indexOf(src)))} /></section>}

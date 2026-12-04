@@ -7,10 +7,14 @@ import { gallerySlides, mediaAspectRatio, type GallerySlide, type ProjectMediaIt
 import type { Language } from "@/lib/projects/types";
 import s from "./project-media.module.css";
 
-const GalleryContext = createContext<{ items: ProjectMediaItem[]; open: (id: string) => void; language: Language } | null>(null);
+const GalleryContext = createContext<{ items: ProjectMediaItem[]; open: (id: string) => void; language: Language; isOpen: boolean } | null>(null);
 
 export function useProjectMedia(id?: string) {
   return useContext(GalleryContext)?.items.find(item => item.id === id);
+}
+
+export function useProjectGalleryOpen() {
+  return useContext(GalleryContext)?.isOpen ?? false;
 }
 
 export function CroppableImage({ alt, crop, fit = "contain", ...props }: Omit<ImageProps, "fill" | "width" | "height" | "style"> & Pick<ProjectMediaItem, "crop" | "fit">) {
@@ -46,7 +50,7 @@ export function ProjectMediaGallery({ items, language, children }: { items: Proj
     opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setActiveId(id);
   }
-  return <GalleryContext.Provider value={{ items, language, open }}>
+  return <GalleryContext.Provider value={{ items, language, open, isOpen: activeIndex >= 0 }}>
     {children}
     {activeIndex >= 0 && createPortal(<MediaViewer items={slides} initialIndex={activeIndex} language={language} returnFocus={opener} onClose={() => setActiveId(null)} />, document.body)}
   </GalleryContext.Provider>;
