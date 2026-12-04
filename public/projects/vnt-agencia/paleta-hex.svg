@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-labelledby="title">
+  <title id="title">Paleta de VNT Agencia: #0F0A16, #271C48, #4A378D, #DFE47A, #F7F7F7</title>
+  <rect x="0" width="240" height="270" fill="#0F0A16"/>
+  <rect x="240" width="240" height="270" fill="#271C48"/>
+  <rect x="480" width="240" height="270" fill="#4A378D"/>
+  <rect x="720" width="240" height="270" fill="#DFE47A"/>
+  <rect x="960" width="240" height="270" fill="#F7F7F7"/>
+  <g font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="28" font-weight="400">
+    <text x="14" y="257" fill="#FFFBF7">#0F0A16</text>
+    <text x="254" y="257" fill="#FFFBF7">#271C48</text>
+    <text x="494" y="257" fill="#FFFBF7">#4A378D</text>
+    <text x="734" y="257" fill="#101018">#DFE47A</text>
+    <text x="974" y="257" fill="#101018">#F7F7F7</text>
+  </g>
+</svg>

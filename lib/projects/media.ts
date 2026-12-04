@@ -14,7 +14,7 @@ export type ProjectMediaItem = {
   crop?: MediaCrop;
   background?: string;
   unoptimized?: boolean;
-  slides?: Array<{ src: string; alt: string; video?: boolean; poster?: string }>;
+  slides?: Array<{ src: string; alt: string; video?: boolean; poster?: string; width?: number; height?: number; crop?: MediaCrop }>;
 };
 
 export type GallerySlide = ProjectMediaItem & { sourceId: string; pieceIndex: number; pieceCount: number; slideIndex: number; slideCount: number };
@@ -51,7 +51,14 @@ export function projectMedia(entry: ProjectEntry, language: Language): ProjectMe
         ...(mode.startsWith("posts") ? project.media.feed.map((post, index) => {
           const sources = socialPostSlides(post);
           const alt = copy.feedAlts?.[index] ?? `${project.client} / ${es ? "Publicación" : "Post"} ${index + 1}`;
-          return { id: `feed-${index}`, src: sources[0], alt, video: isVideoMedia(sources[0]), poster: project.media.videoPosters?.[sources[0]], ...(sources.length > 1 ? { slides: sources.map((src, slide) => ({ src, video: isVideoMedia(src), poster: project.media.videoPosters?.[src], alt: copy.feedSlideAlts?.[index]?.[slide] ?? `${alt} / Slide ${slide + 1} / ${sources.length}` })) } : {}) };
+          const bySource = (src: string) => {
+            const frame = project.media.feedCrops?.[src];
+            return { src, video: isVideoMedia(src), poster: project.media.videoPosters?.[src], width: frame?.width, height: frame?.height, crop: frame?.crop };
+          };
+          return {
+            id: `feed-${index}`, ...bySource(sources[0]), alt,
+            ...(sources.length > 1 ? { slides: sources.map((src, slide) => ({ ...bySource(src), alt: copy.feedSlideAlts?.[index]?.[slide] ?? `${alt} / Slide ${slide + 1} / ${sources.length}` })) } : {}),
+          };
         }) : []),
         ...(mode.includes("stories") ? project.media.stories.map((src, index) => ({ id: `story-${index}`, src, video: isVideoMedia(src), poster: project.media.videoPosters?.[src], alt: copy.storyAlts?.[index] ?? `${project.client} / ${es ? "Historia" : "Story"} ${index + 1}` })) : []),
         ...(mode.includes("reels") ? (project.media.reels ?? []).map((src, index) => ({ id: `reel-${index}`, src, alt: copy.reelAlts?.[index] ?? `${project.client} / Reel ${index + 1}`, video: true, poster: project.media.videoPosters?.[src] })) : []),

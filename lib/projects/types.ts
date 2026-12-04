@@ -96,6 +96,7 @@ export type SocialMediaProject = ProjectBase & {
     reels?: string[];
     reelGroups?: string[][];
     videoPosters?: Record<string, string>;
+    feedCrops?: Record<string, { width: number; height: number; crop: MediaCrop }>;
   };
 };
 

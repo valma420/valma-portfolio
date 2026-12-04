@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-labelledby="title">
+  <title id="title">Paleta de El Faraón: #FA6F20, #E8A374, #FFFBF7, #8A8480, #2A2622, #0F0E0D</title>
+  <rect x="0" width="200" height="270" fill="#FA6F20"/>
+  <rect x="200" width="200" height="270" fill="#E8A374"/>
+  <rect x="400" width="200" height="270" fill="#FFFBF7"/>
+  <rect x="600" width="200" height="270" fill="#8A8480"/>
+  <rect x="800" width="200" height="270" fill="#2A2622"/>
+  <rect x="1000" width="200" height="270" fill="#0F0E0D"/>
+  <g font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="28" font-weight="400">
+    <text x="14" y="257" fill="#101018">#FA6F20</text>
+    <text x="214" y="257" fill="#101018">#E8A374</text>
+    <text x="414" y="257" fill="#101018">#FFFBF7</text>
+    <text x="614" y="257" fill="#101018">#8A8480</text>
+    <text x="814" y="257" fill="#FFFBF7">#2A2622</text>
+    <text x="1014" y="257" fill="#FFFBF7">#0F0E0D</text>
+  </g>
+</svg>

@@ -45,6 +45,11 @@ const socialManifestSchema = baseManifestSchema.extend({
     reels: z.array(projectAssetSchema).optional(),
     reelGroups: z.array(z.array(projectAssetSchema).min(1).max(2)).min(1).optional(),
     videoPosters: z.record(projectAssetSchema, projectAssetSchema).optional(),
+    feedCrops: z.record(projectAssetSchema, z.object({
+      width: z.number().int().positive(),
+      height: z.number().int().positive(),
+      crop: cropSchema,
+    })).optional(),
   }).refine(({ reels, reelGroups }) => {
     if (!reelGroups) return true;
     const grouped = reelGroups.flat();

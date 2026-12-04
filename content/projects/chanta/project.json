@@ -38,7 +38,39 @@
           "/projects/chanta/chanta-p-08.webp"
         ]
       },
+      {
+        "slides": [
+          "/projects/chanta/post-111.webp",
+          "/projects/chanta/post-112.webp",
+          "/projects/chanta/post-113.webp",
+          "/projects/chanta/post-114.webp",
+          "/projects/chanta/post-115.webp"
+        ]
+      },
       "/projects/chanta/chanta-p-02.webp",
+      {
+        "slides": [
+          "/projects/chanta/post-chanta-septiembre.mp4",
+          "/projects/chanta/post-20.webp",
+          "/projects/chanta/post-21.webp",
+          "/projects/chanta/post-22.webp"
+        ]
+      },
+      {
+        "slides": [
+          "/projects/chanta/post-97.webp",
+          "/projects/chanta/post-98.webp"
+        ]
+      },
+      {
+        "slides": [
+          "/projects/chanta/post-121.mp4",
+          "/projects/chanta/post-123.webp",
+          "/projects/chanta/post-124.webp",
+          "/projects/chanta/post-125.webp",
+          "/projects/chanta/post-127.webp"
+        ]
+      },
       {
         "slides": [
           "/projects/chanta/chanta-p-10.webp",
@@ -91,7 +123,21 @@
       "/projects/chanta/chanta-v-02.mp4": "/projects/chanta/chanta-v-02.poster.webp",
       "/projects/chanta/chanta-v-03.mp4": "/projects/chanta/chanta-v-03.poster.webp",
       "/projects/chanta/chanta-v-04.mp4": "/projects/chanta/chanta-v-04.poster.webp",
-      "/projects/chanta/chanta-v-05.mp4": "/projects/chanta/chanta-v-05.poster.webp"
+      "/projects/chanta/chanta-v-05.mp4": "/projects/chanta/chanta-v-05.poster.webp",
+      "/projects/chanta/post-chanta-septiembre.mp4": "/projects/chanta/post-chanta-septiembre-poster.webp",
+      "/projects/chanta/post-121.mp4": "/projects/chanta/post-121-poster.webp"
+    },
+    "feedCrops": {
+      "/projects/chanta/chanta-p-02.webp": {
+        "width": 1080,
+        "height": 1350,
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0.006666666666666667
+        }
+      }
     }
   },
   "yearEnd": 2026

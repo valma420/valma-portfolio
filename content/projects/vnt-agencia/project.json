@@ -36,10 +36,10 @@
         "row": 1
       },
       {
-        "src": "/projects/vnt-agencia/b-vnt-12.png",
+        "src": "/projects/vnt-agencia/paleta-hex.svg",
         "fit": "contain",
-        "width": 10241,
-        "height": 1897,
+        "width": 1200,
+        "height": 270,
         "row": 2,
         "unoptimized": true,
         "background": "#f7f7f7"
