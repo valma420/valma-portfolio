@@ -68,13 +68,7 @@
           }
         }
       ],
-      "extraLink": {
-        "path": "/menu/corpo/",
-        "label": {
-          "es": "Abrir menú",
-          "en": "Open menu"
-        }
-      }
+      "mobilePath": "/menu/corpo/"
     }
   }
 }

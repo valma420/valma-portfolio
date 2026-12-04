@@ -119,7 +119,7 @@ export type UxUiProject = ProjectBase & {
     caseStudyUrl?: string;
     screens?: Array<{ desktop?: string; mobile?: string }>;
     wireframes?: string[];
-    webPreview?: { sections: WebPreviewSection[]; extraLink?: { path: string; label: Record<Language, string> }; allowForms?: true };
+    webPreview?: { sections: WebPreviewSection[]; mobilePath?: string; allowForms?: true };
   };
 };
 

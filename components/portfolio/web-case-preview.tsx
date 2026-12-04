@@ -68,50 +68,30 @@ export function WebCasePreview({ project, language, allowLive }: {
 }) {
   const isMobile = useSyncExternalStore(subscribeToViewport, getMobileViewport, serverSnapshot);
   const authorizedOrigin = useSyncExternalStore(subscribeToOrigin, getAuthorizedOrigin, serverSnapshot);
-  const [sectionIndex, setSectionIndex] = useState(0);
   const [device, setDevice] = useState<Device>("mobile");
-  const [live, setLive] = useState(false);
   const preview = project.media.webPreview;
   const siteUrl = project.externalUrl;
   if (!preview || !siteUrl) return null;
 
   const es = language === "es";
-  const canGoLive = allowLive && authorizedOrigin;
-  const showLive = canGoLive && live;
-  const section = preview.sections[sectionIndex];
-  const sectionName = section.label[language];
-  const sectionUrl = new URL(section.path, siteUrl).href;
+  // The client sites are authorized to embed only on the canonical portfolio origin.
+  const showLive = allowLive && authorizedOrigin;
+  const desktopSection = preview.sections[0];
+  const mobileSection = preview.sections.find(section => section.path === preview.mobilePath) ?? desktopSection;
+  const desktopUrl = new URL(desktopSection.path, siteUrl).href;
+  const mobileUrl = new URL(mobileSection.path, siteUrl).href;
   const desktopLabel = es ? "Escritorio" : "Desktop";
   const mobileLabel = es ? "Móvil" : "Mobile";
-  const desktopTitle = [project.client, sectionName, desktopLabel].join(" / ");
-  const mobileTitle = [project.client, sectionName, mobileLabel].join(" / ");
+  const desktopTitle = [project.client, desktopSection.label[language], desktopLabel].join(" / ");
+  const mobileTitle = [project.client, mobileSection.label[language], mobileLabel].join(" / ");
 
   return <section className={s.story} aria-label={es ? "Recorrido del sitio" : "Website walkthrough"} data-display="web-case">
     <header className={s.heading}>
-      <div><h2>{es ? "Recorré la web" : "Explore the website"}</h2>
-        <p>{showLive ? (es ? "Sitio en vivo" : "Live website") : (es ? "Capturas de diseño" : "Design screenshots")}</p></div>
-      <div className={s.actions}>
-        {canGoLive && <button className={s.primary} type="button" onClick={() => setLive(value => !value)}>
-          {showLive ? (es ? "Ver capturas" : "View screenshots") : (es ? "Probar sitio en vivo" : "Try live website")}
-        </button>}
-        <a className={canGoLive ? s.secondary : s.primary} href={sectionUrl} target="_blank" rel="noreferrer">
-          {es ? "Abrir sitio real" : "Open live website"} ↗
-        </a>
-        {preview.extraLink && preview.extraLink.path !== section.path && <a className={s.secondary}
-          href={new URL(preview.extraLink.path, siteUrl).href} target="_blank" rel="noreferrer">
-          {preview.extraLink.label[language]} ↗
-        </a>}
-      </div>
+      <h2>{showLive ? (es ? "Recorré la web" : "Explore the website") : (es ? "Vistas del sitio" : "Website views")}</h2>
     </header>
-    {(preview.sections.length > 1 || isMobile) && <div className={s.selectors}>
-      {preview.sections.length > 1 && <nav className={s.controls} aria-label={es ? "Secciones del recorrido" : "Walkthrough sections"}>
-        {preview.sections.map((item, index) => <button type="button" key={item.path}
-          aria-pressed={index === sectionIndex} onClick={() => setSectionIndex(index)}>{item.label[language]}</button>)}
-      </nav>}
-      {isMobile && <div className={s.controls} role="group" aria-label={es ? "Dispositivo" : "Device"}>
-        <button type="button" aria-pressed={device === "mobile"} onClick={() => setDevice("mobile")}>{mobileLabel}</button>
-        <button type="button" aria-pressed={device === "desktop"} onClick={() => setDevice("desktop")}>{desktopLabel}</button>
-      </div>}
+    {isMobile && <div className={s.controls} role="group" aria-label={es ? "Dispositivo" : "Device"}>
+      <button type="button" aria-pressed={device === "mobile"} onClick={() => setDevice("mobile")}>{mobileLabel}</button>
+      <button type="button" aria-pressed={device === "desktop"} onClick={() => setDevice("desktop")}>{desktopLabel}</button>
     </div>}
     <div className={s.devices} data-device-pair={!isMobile}>
       {(!isMobile || device === "desktop") && <figure className={s.computer}>
@@ -120,8 +100,8 @@ export function WebCasePreview({ project, language, allowLive }: {
           <div className={s.monitorBar} aria-hidden="true"><i /><i /><i /><span>{project.media.appDomain}</span></div>
           <div className={s.monitorScreen}>
             {showLive
-              ? <LiveViewport key={sectionUrl} url={sectionUrl} mobile={false} title={desktopTitle} allowForms={preview.allowForms} />
-              : <CaptureViewport key={section.desktop.src} shot={section.desktop} caption={desktopTitle} />}
+              ? <LiveViewport url={desktopUrl} mobile={false} title={desktopTitle} allowForms={preview.allowForms} />
+              : <CaptureViewport shot={desktopSection.desktop} caption={desktopTitle} />}
           </div>
         </div>
         <div className={s.stand} aria-hidden="true" />
@@ -132,8 +112,8 @@ export function WebCasePreview({ project, language, allowLive }: {
           <span className={s.camera} aria-hidden="true" />
           <div className={s.phoneScreen}>
             {showLive
-              ? <LiveViewport key={sectionUrl} url={sectionUrl} mobile title={mobileTitle} allowForms={preview.allowForms} />
-              : <CaptureViewport key={section.mobile.src} shot={section.mobile} caption={mobileTitle} />}
+              ? <LiveViewport url={mobileUrl} mobile title={mobileTitle} allowForms={preview.allowForms} />
+              : <CaptureViewport shot={mobileSection.mobile} caption={mobileTitle} />}
           </div>
         </div>
       </figure>}

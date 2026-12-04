@@ -75,7 +75,7 @@ const uxManifestSchema = baseManifestSchema.extend({
     wireframes: z.array(projectAssetSchema).optional(),
     webPreview: z.object({
       sections: z.array(z.object({ path: webPreviewPath, label: webPreviewLabel, desktop: webPreviewCapture, mobile: webPreviewCapture })).min(1),
-      extraLink: z.object({ path: webPreviewPath, label: webPreviewLabel }).optional(),
+      mobilePath: webPreviewPath.optional(),
       allowForms: z.literal(true).optional(),
     }).optional(),
   }),
