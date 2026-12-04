@@ -22,7 +22,7 @@
 .featured { width: 100%; flex: 1; min-height: 0; padding-bottom: 12px; display: flex; flex-direction: column; }
 .featured > h2 { margin: 0 0 clamp(4px, 1.4svh, 16px); text-align: center; font: 400 var(--section-title-size)/1.2 var(--font-display); letter-spacing: -.04em; flex-shrink: 0; text-transform: uppercase; }
 .sceneViewport { flex: 1; min-height: 0; display: grid; place-items: center; container: record-stage / size; }
-.scene { --sleeve-left: 5.5%; --sleeve-top: 17.5%; --sleeve-width: 34%; --side-left: 1.5%; --side-width: 16%; --previous-top: .5%; --next-top: 69%; --record-rest-left: 6%; --record-rest-top: 18%; --record-rest-width: 33%; --record-left: 17.5%; --record-top: 18%; --record-width: 33%; --loaded-left: 56.8167%; --loaded-top: 23.25%; --loaded-width: 27.0833%; --ejected-left: 40%; --ejected-top: 18%; --ejected-width: 33%; position: relative; width: min(100cqw, calc(100cqh * 1.846153846)); max-width: 1600px; aspect-ratio: 1440/780; overflow: hidden; container-type: inline-size; }
+.scene { --sleeve-left: 5.5%; --sleeve-top: 17.5%; --sleeve-width: 34%; --side-left: 1.5%; --side-width: 16%; --previous-top: .5%; --next-top: 69%; --record-rest-left: 6%; --record-rest-top: 18%; --record-rest-width: 33%; --record-left: 17.5%; --record-top: 18%; --record-width: 33%; --platter-x: 70.72468%; --platter-y: 49.04691%; --loaded-width: 27.0833%; --loaded-left: calc(var(--platter-x) - var(--loaded-width) / 2); --loaded-top: calc(var(--platter-y) - var(--loaded-width) * 12 / 13); --ejected-left: 40%; --ejected-top: 18%; --ejected-width: 33%; position: relative; width: min(100cqw, calc(100cqh * 1.846153846)); max-width: 1600px; aspect-ratio: 1440/780; overflow: hidden; container-type: inline-size; }
 .turntable { position: absolute; top: .5%; left: 48.8%; width: 52%; aspect-ratio: 1; pointer-events: none; z-index: 1; }
 .tonearm { z-index: 4; transform-origin: 74.4% 35.8%; filter: drop-shadow(1px 3px 2px #0008); }
 .tonearm img { transform-origin: 74.4% 35.8%; transform: translate(1.2%, -1.2%) scale(.84); }
@@ -30,8 +30,8 @@
 .record { position: absolute; z-index: 2; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: transparent; filter: drop-shadow(5px 12px 14px #0005); }
 .record img { object-fit: contain; }
 .spinningRecord { position: absolute; inset: 0; }
-.recordLabel { position: absolute; left: 35%; top: 35%; width: 30%; height: 30%; display: grid; place-items: center; padding: 4%; border-radius: 50%; background: var(--wine); color: var(--cream); font: 600 clamp(5px, .9cqw, 12px)/1.2 var(--font-code), monospace; text-align: center; text-transform: uppercase; }
-.recordLabel::after { content: ""; position: absolute; width: 4%; aspect-ratio: 1; background: var(--cement); border-radius: 50%; bottom: 18%; }
+.recordLabel { position: absolute; inset: 29.42708%; border-radius: 50%; overflow: hidden; background: var(--wine); }
+.recordSpindle { position: absolute; left: 50%; top: 50%; width: 2.08333%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #202020; box-shadow: 0 0 0 1px #f2efeb33; }
 .albumSleeve { position: absolute; aspect-ratio: 1; padding: 0; border: 0; background: var(--wine); box-shadow: 5px 12px 20px #0005; }
 .albumSleeve img, .tileCover img, .introCover img { object-fit: cover; }
 .croppedCover { position: absolute; inset: 0; overflow: hidden; }
@@ -188,7 +188,6 @@
   .scene { --sleeve-left: 12%; --sleeve-top: 11%; --sleeve-width: 51%; --side-left: 6%; --side-width: 22.5%; --previous-top: -3%; --next-top: 45.5%; --record-rest-left: 12.7%; --record-rest-top: 11.4%; --record-rest-width: 49.5%; --record-left: 34%; --record-top: 11.4%; --record-width: 49.5%; --loaded-left: 41.1117%; --loaded-top: 46.8973%; --loaded-width: 45.0629%; --ejected-left: 59%; --ejected-top: 11.4%; --ejected-width: 43%; aspect-ratio: 390/620; width: min(100cqw, calc(100cqh * .629032258)); max-width: 600px; }
   .turntable { left: 27.8%; top: 34%; width: 86.5%; }
   .record { transform-origin: center; }
-  .recordLabel { font-size: 5px; }
   .albumHitArea { width: 72%; height: 32.1%; }
   .selectedInfo { top: 89%; left: 3%; right: 3%; font-size: clamp(8px, 2.5cqw, 12px); gap: .6em; }
   .recordControls { left: 0; top: 20%; gap: 2px; }

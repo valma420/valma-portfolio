@@ -211,12 +211,12 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
       event.preventDefault();
       move(event.key === "ArrowDown" ? 1 : -1);
     }}><div className={styles.scene}>
-      <div className={styles.turntable} aria-label={es ? "Tocadiscos" : "Turntable"}>
+      <div className={styles.turntable} data-desktop-turntable aria-label={es ? "Tocadiscos" : "Turntable"}>
         <Image src="/assets/records/turntable-empty.png" alt="" fill sizes="(max-width: 600px) 87vw, 52vw" quality={90} priority />
         <motion.span className={styles.playerLight} initial={{ opacity: .15 }} animate={light} aria-hidden="true" />
       </div>
       <motion.div className={`${styles.turntable} ${styles.tonearm}`} initial={{ rotate: -41 }} animate={arm} aria-hidden="true"><Image src="/assets/records/tonearm.png" alt="" fill sizes="(max-width: 600px) 87vw, 52vw" quality={90} priority /></motion.div>
-      <motion.div className={styles.record} initial={rest} animate={record} aria-hidden="true"><motion.div className={styles.spinningRecord} animate={spin}><Image src="/assets/records/vinyl-original.png" alt="" fill sizes="(max-width: 600px) 51vw, 33vw" quality={90} priority /><span className={styles.recordLabel}>{project.client}</span></motion.div></motion.div>
+      <motion.div className={styles.record} initial={rest} animate={record} aria-hidden="true"><motion.div className={styles.spinningRecord} animate={spin}><Image src="/assets/records/vinyl-original.png" alt="" fill sizes="(max-width: 600px) 51vw, 33vw" quality={90} priority /><span className={styles.recordLabel} data-desktop-label={project.slug}><ProjectCover project={project} language={language} /></span><span className={styles.recordSpindle} data-desktop-spindle /></motion.div></motion.div>
       <div className={styles.albumRack} aria-hidden="true">
         <AnimatePresence initial={false} custom={direction}>
           {visibleSleeves.map(({ slot, item }) => <motion.div
