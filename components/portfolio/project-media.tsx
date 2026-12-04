@@ -88,7 +88,13 @@ function MediaViewer({ items, initialIndex, language, returnFocus, onClose }: { 
         if (items.length > 1) move(event.key === "ArrowLeft" ? -1 : 1);
       }
     }}>
-    <header className={s.toolbar}><p aria-live="polite">{item.pieceIndex + 1} / {item.pieceCount}{item.slideCount > 1 && <span className={s.slideCount}>SLIDE {item.slideIndex + 1} / {item.slideCount}</span>}</p><button autoFocus type="button" className={s.close} onClick={onClose} aria-label={es ? "Cerrar galería" : "Close gallery"}><span aria-hidden="true" /></button></header>
+    <header className={s.toolbar}>
+      <p aria-live="polite" aria-atomic="true">{item.slideCount > 1 ? <>
+        <span className={s.plateCount}>{es ? `Placa ${item.slideIndex + 1} de ${item.slideCount}` : `Slide ${item.slideIndex + 1} of ${item.slideCount}`}</span>
+        <span className={s.galleryCount}>{es ? `Pieza ${item.pieceIndex + 1} de ${item.pieceCount}` : `Item ${item.pieceIndex + 1} of ${item.pieceCount}`}</span>
+      </> : `${item.pieceIndex + 1} / ${item.pieceCount}`}</p>
+      <button autoFocus type="button" className={s.close} onClick={onClose} aria-label={es ? "Cerrar galería" : "Close gallery"}><span aria-hidden="true" /></button>
+    </header>
     <div className={s.stage} onTouchStart={event => { const touch = event.changedTouches[0]; start.current = { x: touch.clientX, y: touch.clientY }; }} onTouchEnd={event => {
       const touch = event.changedTouches[0];
       if (start.current && !item.video && items.length > 1 && Math.abs(touch.clientX - start.current.x) > 50 && Math.abs(touch.clientY - start.current.y) < 60) move(touch.clientX < start.current.x ? 1 : -1);

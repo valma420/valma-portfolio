@@ -6,7 +6,8 @@
 .videoExpand:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 .thumbnail:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
 .carouselBadge { position: absolute; right: 6px; top: 6px; padding: 4px 6px; border-radius: 3px; color: var(--cream); background: #171717e6; font: 8px/1.4 var(--font-code), monospace; text-transform: uppercase; }
-.slideCount { display: block; margin-top: 4px; color: var(--sky); }
+.plateCount { display: block; font-size: 14px; font-weight: 600; }
+.galleryCount { display: block; margin-top: 2px; color: var(--sky); font-size: 11px; opacity: .85; }
 .expand { position: absolute; right: 8px; bottom: 8px; padding: 5px 7px; color: var(--cream); background: #222d; font: 9px/1.4 var(--font-code), monospace; text-transform: uppercase; opacity: 0; transition: opacity 150ms ease; }
 .thumbnail:hover .expand, .thumbnail:focus-visible .expand { opacity: 1; }
 .viewer { position: fixed; inset: 0; box-sizing: border-box; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: max(12px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); border: 0; color: var(--cream); background: #171717; overflow: hidden; overscroll-behavior: contain; }
