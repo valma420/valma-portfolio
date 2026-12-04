@@ -97,7 +97,7 @@
 .brandMosaic > :last-child { grid-row: 1; }
 .brandGrid { display: grid; gap: 16px; }
 .brandRow { display: flex; gap: 16px; align-items: stretch; }
-.brandTile { position: relative; min-width: 0; }
+.brandTile { position: relative; min-width: 0; aspect-ratio: var(--artwork-ratio); }
 .brandTile .brandArtwork { height: 100%; border: 0; border-radius: 0; background: transparent; }
 .graphicCollection .brandGrid, .graphicCollection .brandRow { gap: 24px; }
 .packagingGallery .packagingArtwork { width: 100%; height: 100%; background: transparent; }
@@ -211,6 +211,9 @@
   .socialSections { gap: 56px; }
   .brandMosaic { grid-template-rows: repeat(2, 220px); gap: 12px; }
   .brandRow { display: grid; grid-template-columns: minmax(0, 1fr); }
+  /* Reserve artwork height from its width, independent of fill images and Safari's nested scroller. */
+  .brandTile { width: 100%; height: 0; padding-bottom: var(--mobile-artwork-padding); aspect-ratio: auto; }
+  .brandTile .brandArtwork { position: absolute; inset: 0; width: 100%; height: 100%; }
   .graphicCollection .brandGrid, .graphicCollection .brandRow { gap: 20px; }
   .mosaicTall { width: 280px; }
   .mosaicTile { width: 210px; }

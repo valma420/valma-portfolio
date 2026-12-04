@@ -126,7 +126,7 @@ function ArtworkRows({ items, language }: { items: ArtworkTile[]; language: Lang
           const fraction = ratio / indices.reduce((total, index) => total + mediaAspectRatio(items[index]), 0);
           const maxWidth = items[indices[0]].rowWidth ?? 1252;
           const sizes = `(max-width: 600px) calc(100vw - 40px), (max-width: 1392px) ${90 * fraction}vw, ${maxWidth * fraction}px`;
-          return <div key={item.key} className={s.brandTile} style={{ aspectRatio: ratio, flex: `${ratio} 1 0` }}>
+          return <div key={item.key} className={s.brandTile} style={{ "--artwork-ratio": ratio, "--mobile-artwork-padding": `${100 / ratio}%`, flex: `${ratio} 1 0` } as CSSProperties}>
           <MediaPlaceholder label={item.label} language={language} className={s.brandArtwork} mediaId={item.mediaId} sizes={sizes} />
           </div>;
         })}
