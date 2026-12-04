@@ -205,14 +205,13 @@
   .selectedInfo { top: 89%; left: 3%; right: 3%; font-size: clamp(8px, 2.5cqw, 12px); gap: .6em; }
   .recordControls { left: 0; top: 20%; gap: 2px; }
   .recordControls button { width: 44px; height: 44px; }
-  .categoryAccess { padding-block: 60px 115px; }
-  .categoryAccess h2 { margin-bottom: 38px; font-size: calc(6.4923cqw + 2.59692px); }
-  .wristbands { gap: 6px; }
-  .wristband { width: 81%; height: 7.7143cqw; margin-left: 7%; }
-  .wristband:nth-child(2), .wristband:nth-child(4) { margin-left: 11%; }
-  .wristband:nth-child(3) { margin-left: 7%; }
+  .categoryAccess { padding-block: 32px 28px; }
+  .categoryAccess h2 { margin-bottom: 24px; font-size: calc(6.4923cqw + 2.59692px); }
+  .wristbands { gap: 8px; }
+  .wristband, .wristband:nth-child(3) { width: 91%; height: 9cqw; margin-left: 2.5%; }
+  .wristband:nth-child(even) { margin-left: 6.5%; }
   .wristbandBody { padding-inline: 1.5%; gap: 1%; }
-  .wristbandTitle { font-size: 7.8cqw; }
+  .wristbandTitle { font-size: 8.65cqw; }
   .wristbandClosure::after { background-size: 40% 30%; }
   .catalogue { padding-top: 60px; }
   .sectionHeading h2 { font-size: 38px; }
