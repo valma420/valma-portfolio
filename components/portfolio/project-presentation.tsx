@@ -112,21 +112,36 @@ function SocialDisplay({ entry, language }: { entry: ProjectEntry; language: Lan
 
 type ArtworkTile = Pick<BrandGalleryImage, "width" | "height" | "row" | "rowWidth" | "crop"> & { key: string; mediaId: string; label: string };
 
-function ArtworkRows({ items, language }: { items: ArtworkTile[]; language: Language }) {
+// Column spans in a 24-column mobile grid. Each visual row fills the width;
+// the desktop row metadata and the artwork's reading order remain unchanged.
+const mobileArtworkSpans: Partial<Record<string, number[]>> = {
+  "akdemia-branding": [8, 5, 11, 24, 15, 9, 6, 11, 7],
+  "el-faraon-branding": [19, 5, 24, 7, 10, 7, 10, 9, 5],
+  "vnt-agencia": [15, 9, 24, 5, 11, 8, 8, 16],
+  "historias-minimas": [24, 12, 12, 12, 12],
+  "kit-esoterico": [24, 12, 12, 10, 14, 24],
+  "press-kit-milo-j": [24, 24, 8, 8, 8, 24],
+};
+
+function ArtworkRows({ items, language, slug }: { items: ArtworkTile[]; language: Language; slug: string }) {
+  const spans = mobileArtworkSpans[slug];
+  const mobileSpans = spans?.length === items.length ? spans : undefined;
   const rows = new Map<number, number[]>();
   items.forEach((item, i) => {
     const row = item.row ?? Math.floor(i / 3) + 1;
     rows.set(row, [...(rows.get(row) ?? []), i]);
   });
-  return <div className={s.brandGrid}>
+  return <div className={s.brandGrid} data-mobile-mosaic={mobileSpans ? true : undefined}>
       {[...rows].sort(([a], [b]) => a - b).map(([row, indices]) => <div className={s.brandRow} key={row} style={items[indices[0]].rowWidth ? { maxWidth: items[indices[0]].rowWidth, marginInline: "auto", width: "100%" } : undefined}>
         {indices.map(i => {
           const item = items[i];
           const ratio = mediaAspectRatio(item);
           const fraction = ratio / indices.reduce((total, index) => total + mediaAspectRatio(items[index]), 0);
           const maxWidth = items[indices[0]].rowWidth ?? 1252;
-          const sizes = `(max-width: 600px) calc(100vw - 40px), (max-width: 1392px) ${90 * fraction}vw, ${maxWidth * fraction}px`;
-          return <div key={item.key} className={s.brandTile} style={{ "--artwork-ratio": ratio, "--mobile-artwork-padding": `${100 / ratio}%`, flex: `${ratio} 1 0` } as CSSProperties}>
+          const span = mobileSpans?.[i];
+          const mobileSize = span && span < 24 ? `${Math.ceil(100 * span / 24)}vw` : "calc(100vw - 40px)";
+          const sizes = `(max-width: 600px) ${mobileSize}, (max-width: 1392px) ${90 * fraction}vw, ${maxWidth * fraction}px`;
+          return <div key={item.key} className={s.brandTile} style={{ "--artwork-ratio": ratio, "--mobile-artwork-padding": `${100 / ratio}%`, "--mobile-artwork-span": span, flex: `${ratio} 1 0` } as CSSProperties}>
           <MediaPlaceholder label={item.label} language={language} className={s.brandArtwork} mediaId={item.mediaId} sizes={sizes} />
           </div>;
         })}
@@ -136,7 +151,7 @@ function ArtworkRows({ items, language }: { items: ArtworkTile[]; language: Lang
 
 function BrandMosaic({ project, language }: { project: BrandingProject; language: Language }) {
   return <section className={s.displaySection} aria-label={language === "es" ? "Mosaico de identidad" : "Brand mosaic"} data-display="branding">
-    <ArtworkRows language={language} items={project.media.gallery.map((item, i) => ({ ...item, key: item.src, mediaId: `gallery-${i}`, label: project.translations[language].galleryAlts?.[i] ?? `${project.client} ${i + 1}` }))} />
+    <ArtworkRows language={language} slug={project.slug} items={project.media.gallery.map((item, i) => ({ ...item, key: item.src, mediaId: `gallery-${i}`, label: project.translations[language].galleryAlts?.[i] ?? `${project.client} ${i + 1}` }))} />
   </section>;
 }
 
@@ -181,7 +196,7 @@ function GraphicDisplay({ entry, language }: { entry: ProjectEntry; language: La
   const label = piece?.title ?? (es ? "PIEZA" : "PIECE");
   const project = entry.project?.category === "graphic-systems" ? entry.project : null;
   if (project && project.media.pieces.every(item => item.src && item.width && item.height)) return <section className={`${s.displaySection} ${s.graphicCollection}`} aria-label={es ? "Piezas del proyecto" : "Project artwork"} data-display="graphic">
-    <ArtworkRows language={language} items={project.media.pieces.map((item, i) => ({ ...item, key: item.id, mediaId: `piece-${i}`, label: project.translations[language].pieces?.[i]?.title ?? `${project.client} ${i + 1}` }))} />
+    <ArtworkRows language={language} slug={project.slug} items={project.media.pieces.map((item, i) => ({ ...item, key: item.id, mediaId: `piece-${i}`, label: project.translations[language].pieces?.[i]?.title ?? `${project.client} ${i + 1}` }))} />
   </section>;
   return <section className={`${s.displaySection} ${s.graphicDisplay}`} aria-label={system ? (es ? "Sistema gráfico" : "Graphic system") : (es ? "Pieza gráfica" : "Graphic piece")} data-display="graphic">
     <div className={s.displayHeading}><h2>{system ? (es ? "Sistema Gráfico" : "Graphic System") : (es ? "Pieza" : "Piece")}</h2></div>
@@ -206,10 +221,13 @@ export function ProjectPresentation({ entry, language, overlay = false }: { entr
     <header className={`${s.projectIntro} ${overlay && !details.length ? s.summaryOnly : ""}`}><div className={s.projectDetails}>
       {!overlay && <h1><FittedText>{entryTitle(entry, language)}</FittedText></h1>}
       {details.length > 0 && <dl>{details.map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{(() => {
-        const items = /^(rol|role|entregables|deliverables)$/i.test(detail.label) ? detail.value.split(/\s*·\s*/).filter(Boolean) : [];
+        const items = /^(rol|role|entregables|deliverables)$/i.test(detail.label)
+          ? detail.value.split(/\s*·\s*/).map(item => item.trim()).filter(Boolean)
+            .map(item => item.replace(/\p{L}/u, first => first.toLocaleUpperCase(language)))
+          : [];
         return items.length > 1
           ? <ul className={s.creditList} role="list">{items.map((item, i) => <li key={`${i}:${item}`}>{item}</li>)}</ul>
-          : detail.value;
+          : items[0] ?? detail.value;
       })()}</dd></div>)}</dl>}
     </div><div className={s.projectSummary}><p>{copy?.summary ?? (es ? "Espacio para presentar el proyecto, su contexto y el objetivo del trabajo." : "Space to introduce the project, its context, and its objective.")}</p></div></header>
     {packaging && <PackagingPresentation language={language} />}

@@ -73,24 +73,6 @@
         "unoptimized": true
       },
       {
-        "id": "g-press-kit-milo-j-02",
-        "src": "/projects/press-kit-milo-j/g-press-kit-milo-j-02.webp",
-        "fit": "contain",
-        "width": 1400,
-        "height": 999,
-        "row": 4,
-        "unoptimized": true
-      },
-      {
-        "id": "g-press-kit-milo-j-03",
-        "src": "/projects/press-kit-milo-j/g-press-kit-milo-j-03.webp",
-        "fit": "contain",
-        "width": 1400,
-        "height": 1198,
-        "row": 4,
-        "unoptimized": true
-      },
-      {
         "id": "g-press-kit-milo-j-04",
         "src": "/projects/press-kit-milo-j/g-press-kit-milo-j-04.webp",
         "fit": "contain",

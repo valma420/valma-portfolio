@@ -26,9 +26,11 @@
 .scroll { overflow: auto; overscroll-behavior-y: contain; }
 .scroll:focus-visible { outline: 2px solid var(--sky); outline-offset: -2px; }
 .page { display: block; width: 100%; height: auto; }
-@media (max-width: 520px) {
-  .devices { grid-template-columns: minmax(0, 2fr) minmax(82px, 1fr); gap: 10px; align-items: start; }
+@media (max-width: 600px) {
+  .devices { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .devices .phone { width: min(78%, 300px); justify-self: center; }
   .devices figcaption { font-size: 10px; }
+  .devices .phone figcaption { text-align: center; }
 }
 
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
