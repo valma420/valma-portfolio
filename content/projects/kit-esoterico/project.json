@@ -28,11 +28,12 @@
     "pieces": [
       {
         "id": "g-kit-esoterico-01",
-        "src": "/projects/kit-esoterico/g-kit-esoterico-01.webp",
+        "src": "/projects/kit-esoterico/g-kit-esoterico-01-sin-borde.svg",
         "fit": "contain",
-        "width": 2800,
-        "height": 1452,
-        "row": 1
+        "width": 2658,
+        "height": 1383,
+        "row": 1,
+        "unoptimized": true
       },
       {
         "id": "g-kit-esoterico-05",
@@ -52,11 +53,12 @@
       },
       {
         "id": "g-kit-esoterico-03",
-        "src": "/projects/kit-esoterico/g-kit-esoterico-03.webp",
+        "src": "/projects/kit-esoterico/g-kit-esoterico-03-sin-borde.svg",
         "fit": "contain",
-        "width": 2800,
-        "height": 2100,
-        "row": 3
+        "width": 2690,
+        "height": 2002,
+        "row": 3,
+        "unoptimized": true
       },
       {
         "id": "g-kit-esoterico-06",

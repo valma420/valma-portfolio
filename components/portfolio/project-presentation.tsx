@@ -118,7 +118,6 @@ const mobileArtworkSpans: Partial<Record<string, number[]>> = {
   "akdemia-branding": [8, 5, 11, 24, 15, 9, 6, 11, 7],
   "el-faraon-branding": [19, 5, 24, 7, 10, 7, 10, 9, 5],
   "vnt-agencia": [15, 9, 24, 5, 11, 8, 8, 16],
-  "historias-minimas": [24, 12, 12, 12, 12],
   "kit-esoterico": [24, 12, 12, 10, 14, 24],
   "press-kit-milo-j": [24, 24, 8, 8, 8, 24],
 };

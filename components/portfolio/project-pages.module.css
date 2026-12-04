@@ -229,6 +229,12 @@
     display: block;
     padding-bottom: var(--mobile-artwork-padding);
   }
+  /* Keep the existing width of each tile, then fill the tallest tile's row.
+     The pseudo-element still reserves space before images decode on mobile Safari. */
+  [data-display="branding"] .brandGrid[data-mobile-mosaic] { align-items: stretch; }
+  [data-display="branding"] .brandGrid[data-mobile-mosaic] .brandArtwork > img {
+    object-fit: cover !important;
+  }
   .mosaicTall { width: 280px; }
   .mosaicTile { width: 210px; }
   .brandFoundation { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 48px; }
