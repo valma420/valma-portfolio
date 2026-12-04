@@ -166,29 +166,18 @@
   .featured { position: relative; flex: none; aspect-ratio: 390 / 843.283; padding: 0; container-type: inline-size; overflow: hidden; }
   .featured > h2 { position: absolute; top: 19.48718cqw; left: 20px; right: 20px; margin: 0; font-size: 6.4923cqw; line-height: 1.2; }
   .featured .sceneViewport { display: none; }
-  .mobileFeatured {
-    --mobile-rest-left: 25.38462cqw;
-    --mobile-rest-top: 44.61538cqw;
-    --mobile-rest-width: 49.23077cqw;
-    --mobile-lift-top: 41cqw;
-    /* Center of the platter in the 390px mobile composition. */
-    --mobile-platter-x: 41.02564cqw;
-    --mobile-platter-y: 169.48718cqw;
-    --mobile-loaded-width: 57cqw;
-    --mobile-loaded-left: calc(var(--mobile-platter-x) - var(--mobile-loaded-width) / 2);
-    --mobile-loaded-top: calc(var(--mobile-platter-y) - var(--mobile-loaded-width) / 2);
-    display: block;
-    position: absolute;
-    inset: 0;
-  }
-  .mobileRecordViewport { position: absolute; top: 44.61538cqw; left: 0; width: 100%; height: 64.61538cqw; overflow: hidden; }
+  .mobileFeatured { display: block; position: absolute; inset: 0; }
+  .mobileRecordViewport { position: absolute; top: 44.61538cqw; left: 0; width: 100%; height: 64.61538cqw; }
   .mobileRecord { position: absolute; top: 0; left: calc(50% - 24.61538cqw); width: 49.23077cqw; height: 64.61538cqw; transform: translateX(calc(var(--offset) * 57.4359cqw)); transition: transform 320ms ease, opacity 320ms ease; padding: 0; border: 0; background: transparent; text-align: center; opacity: .62; }
   .mobileRecord[data-selected="true"] { opacity: 1; }
-  .mobileVinyl { position: absolute; inset: 0 0 auto; width: 100%; aspect-ratio: 1; }
-  .mobileVinyl > img, .mobilePlayingRecord .spinningRecord > img { object-fit: contain; }
-  .mobilePlayingRecord { position: absolute; aspect-ratio: 1; z-index: 2; visibility: hidden; pointer-events: none; }
-  .mobileFeatured[data-playing="true"] .mobilePlayingRecord { visibility: visible; }
-  .mobileFeatured[data-playing="true"] .mobileRecord[data-selected="true"] .mobileVinyl { visibility: hidden; }
+  .mobileFeatured[data-playing="true"] .mobileRecord[data-selected="true"] { z-index: 2; }
+  .mobileVinyl { position: absolute; inset: 0 0 auto; width: 100%; aspect-ratio: 1; pointer-events: none; }
+  .mobileVinylArt { position: absolute; inset: 0; }
+  .mobileRecord[data-selected="true"] .mobileVinyl { transform: var(--mobile-record-transform); }
+  .mobileRecord[data-selected="true"] .mobileVinylArt { transform: rotate(var(--mobile-record-angle)); }
+  .mobileVinylArt > img, .mobileVinylOutline { object-fit: contain; }
+  .mobileVinylOutline { transition: opacity 220ms ease; }
+  .mobileFeatured[data-playing="true"] .mobileRecord[data-selected="true"] .mobileVinylOutline { opacity: 0; }
   .mobileRecordLabel { position: absolute; inset: 29.42708%; border-radius: 50%; overflow: hidden; }
   .mobileSpindle { position: absolute; left: 48.95833%; top: 48.95833%; width: 2.08333%; aspect-ratio: 1; border-radius: 50%; background: var(--cement); z-index: 1; }
   .mobileRecordName, .mobileRecordDiscipline { position: absolute; width: 100%; left: 0; font: 400 2.82051cqw/4.10256cqw var(--font-code), monospace; text-transform: uppercase; }

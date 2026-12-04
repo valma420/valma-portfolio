@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "motion/react";
+import { animate, AnimatePresence, motion, useAnimationControls, useMotionTemplate, useMotionValue, useReducedMotion, type MotionStyle } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Language, PortfolioProject } from "@/lib/projects/types";
 import { disciplineNames, projectPeriod } from "@/lib/projects/catalogue";
@@ -14,17 +14,17 @@ const rest = { left: "var(--record-rest-left)", top: "var(--record-rest-top)", w
 const preview = { left: "var(--record-left)", top: "var(--record-top)", width: "var(--record-width)", opacity: 1 };
 const deck = { left: "var(--loaded-left)", top: "var(--loaded-top)", width: "var(--loaded-width)", opacity: 1 };
 
-// Mobile starts with a visible vinyl in the carousel and plays it on the deck below.
-const mobileRest = { left: "var(--mobile-rest-left)", top: "var(--mobile-rest-top)", width: "var(--mobile-rest-width)" };
-const mobileLift = { ...mobileRest, top: "var(--mobile-lift-top)" };
-const mobileDeck = { left: "var(--mobile-loaded-left)", top: "var(--mobile-loaded-top)", width: "var(--mobile-loaded-width)" };
+// Relative to the 192px vinyl in the 390px mobile composition.
+const mobileRest = "translate3d(0%, 0%, 0) scale(1)";
+const mobileLift = "translate3d(0%, -7.3%, 0) scale(1.035)";
+const mobileDeck = "translate3d(-18.22917%, 203.64583%, 0) scale(1.1578125)";
+const recordEase = [.4, 0, .2, 1] as const;
 
-function MobileVinyl({ project, language, outline = false }: { project: PortfolioProject; language: Language; outline?: boolean }) {
+function MobileVinyl({ project, language }: { project: PortfolioProject; language: Language }) {
   return <>
     <Image src="/assets/records/vinyl-original.png" alt="" fill sizes="(max-width: 600px) 57vw, 1px" quality={90} />
     <span className={styles.mobileRecordLabel}><ProjectCover project={project} language={language} /></span>
     <span className={styles.mobileSpindle} />
-    {outline && <Image src="/assets/mobile/selected.svg" alt="" fill sizes="(max-width: 600px) 50vw, 1px" />}
   </>;
 }
 
@@ -44,7 +44,9 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
   const mobileTrigger = useRef<HTMLButtonElement>(null);
   const mobileStage = useRef<HTMLDivElement>(null);
   const [playbackLayout, setPlaybackLayout] = useState<"mobile" | "desktop">("desktop");
-  const mobileRecord = useAnimationControls();
+  const mobileRecord = useMotionValue(mobileRest);
+  const mobileRotation = useMotionValue(0);
+  const mobileAngle = useMotionTemplate`${mobileRotation}deg`;
   const mobileArm = useAnimationControls();
   const record = useAnimationControls();
   const arm = useAnimationControls();
@@ -56,8 +58,8 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
 
   useEffect(() => {
     alive.current = true;
-    return () => { alive.current = false; record.stop(); arm.stop(); spin.stop(); light.stop(); mobileRecord.stop(); mobileArm.stop(); };
-  }, [record, arm, spin, light, mobileRecord, mobileArm]);
+    return () => { alive.current = false; record.stop(); arm.stop(); spin.stop(); light.stop(); mobileRecord.stop(); mobileRotation.stop(); mobileArm.stop(); };
+  }, [record, arm, spin, light, mobileRecord, mobileRotation, mobileArm]);
 
   useEffect(() => {
     if (phase === "ready" && !moving) void record.start({ ...(hover ? preview : rest), transition: { duration: reduceMotion ? 0 : .38, ease: [.22, 1, .36, 1] } });
@@ -68,15 +70,29 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
     async function returnRecord() {
       const mobile = playbackLayout === "mobile";
       const activeArm = mobile ? mobileArm : arm;
-      const activeRecord = mobile ? mobileRecord : record;
       setPhase("returning");
       setHover(false);
       if (!reduceMotion) await activeArm.start({ rotate: mobile ? -3 : -44, y: -5, scale: 1.02, transition: { duration: .25 } });
       if (!alive.current) return;
-      spin.stop();
       light.set({ opacity: .15 });
-      spin.set({ rotate: 0 });
-      await activeRecord.start({ ...(mobile ? mobileRest : rest), transition: { duration: reduceMotion ? 0 : .65, ease: [.4, 0, .2, 1] } });
+      if (mobile) {
+        mobileRotation.stop();
+        if (!reduceMotion) {
+          const recordTop = mobileTrigger.current?.getBoundingClientRect().top ?? 64;
+          if (recordTop < 64) window.scrollBy({ top: recordTop - 64, behavior: "smooth" });
+          const fullTurn = Math.ceil(mobileRotation.get() / 360) * 360;
+          await Promise.all([
+            animate(mobileRotation, fullTurn, { duration: .45, ease: "easeOut" }),
+            animate(mobileRecord, mobileRest, { duration: .85, ease: recordEase }),
+          ]);
+        }
+        mobileRotation.set(0);
+        mobileRecord.set(mobileRest);
+      } else {
+        spin.stop();
+        spin.set({ rotate: 0 });
+        await record.start({ ...rest, transition: { duration: reduceMotion ? 0 : .65, ease: [.4, 0, .2, 1] } });
+      }
       await activeArm.start({ rotate: mobile ? 0 : -41, y: 0, scale: 1, transition: { duration: reduceMotion ? 0 : .22 } });
       if (!alive.current) return;
       locked.current = false;
@@ -87,18 +103,29 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
       });
     }
     void returnRecord();
-  }, [phase, caseOpen, playbackLayout, reduceMotion, arm, record, spin, light, mobileArm, mobileRecord]);
+  }, [phase, caseOpen, playbackLayout, reduceMotion, arm, record, spin, light, mobileArm, mobileRecord, mobileRotation]);
 
   async function play(layout: "mobile" | "desktop") {
     if (!project || locked.current || moving) return;
     const mobile = layout === "mobile";
     const activeArm = mobile ? mobileArm : arm;
-    const activeRecord = mobile ? mobileRecord : record;
     setPlaybackLayout(layout);
     locked.current = true;
     setHover(false);
 
     if (!reduceMotion) {
+      setPhase("lifting");
+      await Promise.all([
+        activeArm.start({ rotate: mobile ? -3 : -44, y: -5, scale: 1.02, transition: { duration: .3 } }),
+        mobile
+          ? animate(mobileRecord, mobileLift, { duration: .3, ease: recordEase })
+          : record.start({
+              left: "var(--ejected-left)", top: "var(--ejected-top)", width: "var(--ejected-width)",
+              transition: { duration: .6, ease: recordEase },
+            }),
+      ]);
+      if (!alive.current) return;
+      setPhase("inserting");
       if (mobile && mobileStage.current) {
         // Leave the illustrated deck in view as the record travels down the page.
         const stage = mobileStage.current.getBoundingClientRect();
@@ -106,24 +133,15 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
         const scrollBy = deckBottom + 20 - window.innerHeight;
         if (scrollBy > 0) window.scrollBy({ top: scrollBy, behavior: "smooth" });
       }
-
-      setPhase("lifting");
-      await Promise.all([
-        activeArm.start({ rotate: mobile ? -3 : -44, y: -5, scale: 1.02, transition: { duration: .3 } }),
-        activeRecord.start({
-          ...(mobile ? mobileLift : { left: "var(--ejected-left)", top: "var(--ejected-top)", width: "var(--ejected-width)" }),
-          transition: { duration: mobile ? .3 : .6, ease: [.4, 0, .2, 1] },
-        }),
-      ]);
-      if (!alive.current) return;
-      setPhase("inserting");
-      await activeRecord.start({ ...(mobile ? mobileDeck : deck), transition: { duration: .7, ease: [.4, 0, .2, 1] } });
+      if (mobile) await animate(mobileRecord, mobileDeck, { duration: .95, ease: recordEase });
+      else await record.start({ ...deck, transition: { duration: .7, ease: recordEase } });
       if (!alive.current) return;
       setPhase("lowering");
       await activeArm.start({ rotate: mobile ? 41 : 0, y: 0, scale: 1, transition: { duration: .45, ease: "easeInOut" } });
       if (!alive.current) return;
       setPhase("spinning");
-      void spin.start({ rotate: [0, 360], transition: { duration: 1.8, repeat: Infinity, ease: "linear" } });
+      if (mobile) animate(mobileRotation, [0, 360], { duration: 1.8, repeat: Infinity, ease: "linear" });
+      else void spin.start({ rotate: [0, 360], transition: { duration: 1.8, repeat: Infinity, ease: "linear" } });
       await light.start({ opacity: [0, 1, .5, 1], transition: { duration: .8 } });
       if (!alive.current) return;
     }
@@ -153,7 +171,7 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
   }));
   return <section id="featured" className={styles.featured} aria-labelledby="featured-title" aria-roledescription={es ? "carrusel de proyectos" : "project carousel"} aria-busy={phase !== "ready" && phase !== "case"} data-playback={phase}>
     <h2 id="featured-title"><RevealText>{es ? "Proyectos destacados" : "Highlighted projects"}</RevealText></h2>
-    <div ref={mobileStage} className={styles.mobileFeatured} data-playing={!reduceMotion && phase !== "ready" && playbackLayout === "mobile"} onKeyDown={event => {
+    <motion.div ref={mobileStage} className={styles.mobileFeatured} style={{ "--mobile-record-transform": mobileRecord, "--mobile-record-angle": mobileAngle } as MotionStyle} data-playing={!reduceMotion && phase !== "ready" && playbackLayout === "mobile"} onKeyDown={event => {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
       moveMobile(event.key === "ArrowRight" ? 1 : -1);
@@ -164,7 +182,10 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
           if (itemIndex === index) void play("mobile");
           else setIndex(itemIndex);
         }}>
-          <span className={styles.mobileVinyl}><MobileVinyl project={item} language={language} outline /></span>
+          <span className={styles.mobileVinyl}>
+            <span className={styles.mobileVinylArt}><MobileVinyl project={item} language={language} /></span>
+            <Image className={styles.mobileVinylOutline} src="/assets/mobile/selected.svg" alt="" fill sizes="(max-width: 600px) 50vw, 1px" />
+          </span>
           <span className={styles.mobileRecordName}>{item.client}</span>
           <span className={styles.mobileRecordDiscipline}>{disciplineNames[item.category][language]} / {projectPeriod(item)}</span>
         </button>)}
@@ -184,10 +205,7 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
           </span>
         </span>
       </div>
-      <motion.div className={styles.mobilePlayingRecord} initial={mobileRest} animate={mobileRecord} aria-hidden="true">
-        <motion.div className={styles.spinningRecord} animate={spin}><MobileVinyl project={project} language={language} /></motion.div>
-      </motion.div>
-    </div>
+    </motion.div>
     <div className={styles.sceneViewport} onKeyDown={event => {
       if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
       event.preventDefault();
