@@ -1,6 +1,6 @@
 {
   "slug": "argenpel",
-  "client": "ARGENPEL",
+  "client": "ARGEN PEL",
   "year": 2026,
   "category": "ux-ui",
   "layout": "responsive-prototype",
@@ -14,12 +14,13 @@
   },
   "covers": {
     "grid": {
-      "src": "/projects/argenpel/cover-monitor-mobile.webp"
+      "src": "/projects/argenpel/cover-rolls-source.jpg",
+      "renderSrc": "/projects/argenpel/cover-rolls-logo.webp"
     }
   },
   "externalUrl": "https://argen-pel.com.ar/",
   "media": {
-    "appName": "ARGENPEL",
+    "appName": "ARGEN PEL",
     "appDomain": "argen-pel.com.ar",
     "screens": [
       {

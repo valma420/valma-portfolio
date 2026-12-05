@@ -155,7 +155,7 @@ function validateLocalizedMedia(manifest: ProjectManifestInput, copy: LocalizedP
     }
   }
 
-  if (manifest.layout === "responsive-prototype" && (!copy.screens || copy.screens.length < 2)) {
+  if (manifest.layout === "responsive-prototype" && !manifest.media.webPreview && (!copy.screens || copy.screens.length < 2)) {
     throw new Error(`${label}: screens debe contener al menos dos pantallas`);
   }
 

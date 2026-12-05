@@ -78,8 +78,11 @@ export function WebCasePreview({ project, language, allowLive }: {
   const showLive = allowLive && authorizedOrigin;
   const desktopSection = preview.sections[0];
   const mobileSection = preview.sections.find(section => section.path === preview.mobilePath) ?? desktopSection;
-  const desktopUrl = new URL(desktopSection.path, siteUrl).href;
-  const mobileUrl = new URL(mobileSection.path, siteUrl).href;
+  // VNT permits its two localized homepages to be embedded, not its internal pages.
+  const homeOnly = project.slug === "vnt-web";
+  const localizedHome = es ? "/es" : "/en";
+  const desktopUrl = new URL(homeOnly ? localizedHome : desktopSection.path, siteUrl).href;
+  const mobileUrl = new URL(homeOnly ? localizedHome : mobileSection.path, siteUrl).href;
   const desktopLabel = es ? "Escritorio" : "Desktop";
   const mobileLabel = es ? "Móvil" : "Mobile";
   const desktopTitle = [project.client, desktopSection.label[language], desktopLabel].join(" / ");
@@ -87,7 +90,7 @@ export function WebCasePreview({ project, language, allowLive }: {
 
   return <section className={s.story} aria-label={es ? "Recorrido del sitio" : "Website walkthrough"} data-display="web-case">
     <header className={s.heading}>
-      <h2>{showLive ? (es ? "Recorré la web" : "Explore the website") : (es ? "Vistas del sitio" : "Website views")}</h2>
+      <h2>{homeOnly ? (es ? "Inicio de VNT" : "VNT homepage") : showLive ? (es ? "Recorré la web" : "Explore the website") : (es ? "Vistas del sitio" : "Website views")}</h2>
       <a className={s.external} href={siteUrl} target="_blank" rel="noopener noreferrer">
         {es ? "Abrir sitio real" : "Open live website"} <span aria-hidden="true">↗</span>
       </a>

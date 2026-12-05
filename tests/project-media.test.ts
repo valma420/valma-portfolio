@@ -160,14 +160,15 @@ test("brand backgrounds and the packaging composition preserve the original artw
 });
 
 
-test("Green & Go keeps the three-phone cover separate from the case gallery", async () => {
+test("Green & Go keeps editorial grid artwork separate from the disk and case gallery", async () => {
   const project = (await projects).find(item => item.slug === "green-and-go");
   assert.ok(project?.category === "ux-ui");
   assert.equal(project.media.gallery?.length, 12);
   const manifest = projectManifestSchema.parse(project);
   const items = projectMedia({ project, slug: project.slug, category: project.category, position: 1 }, "es");
   assert.equal(items.length, 12);
-  assert.equal(project.covers?.grid.src, "/projects/green-and-go/cover-three-phones.webp");
+  assert.equal(project.covers?.grid.src, "/projects/green-and-go/cover-shopping.webp");
+  assert.equal(project.covers?.record?.src, "/projects/green-and-go/cover-record-tomatoes.webp");
   assert.equal(items[0].src, "/projects/green-and-go/fresh-selection.webp");
   assert.equal(items[0].alt, "Selección de productos orgánicos");
   assert.equal(items.filter(item => item.src.includes("/screen-")).length, 7);
@@ -176,4 +177,22 @@ test("Green & Go keeps the three-phone cover separate from the case gallery", as
   assert.ok(items.every(item => collectAssetPaths(manifest).includes(item.src)));
   assert.ok(project.media.prototypeUrl?.includes("zBer56qKSvnXfSiXmivPTV"));
   assert.equal(gallerySlides(items).length, 12);
+});
+
+test("UX/UI projects have distinct covers and the VNT website has its own case", async () => {
+  const all = await projects;
+  for (const slug of ["vnt-web", "green-and-go", "argenpel", "mat-pilates", "el-faraon-web"]) {
+    const project = all.find(item => item.slug === slug);
+    assert.equal(project?.category, "ux-ui");
+    const cover = slug === "mat-pilates" ? "mockup.webp" : slug === "el-faraon-web" ? "sign-full.webp" : slug === "argenpel" ? "rolls-source.jpg" : slug === "green-and-go" ? "shopping.webp" : "editorial-v2.webp";
+    assert.equal(project?.covers?.grid.src, `/projects/${slug}/cover-${cover}`);
+  }
+  const argen = all.find(item => item.slug === "argenpel");
+  assert.equal(argen?.client, "ARGEN PEL");
+  assert.equal(argen?.covers?.grid.renderSrc, "/projects/argenpel/cover-rolls-logo.webp");
+  const web = all.find(item => item.slug === "vnt-web");
+  assert.ok(web?.category === "ux-ui" && web.media.webPreview);
+  assert.equal(web.externalUrl, "https://vntagencia.com/");
+  assert.equal(web.media.webPreview.sections[0]?.path, "/es");
+  assert.ok(all.some(item => item.slug === "vnt-agencia" && item.category === "branding"));
 });

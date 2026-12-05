@@ -1,0 +1,35 @@
+{
+  "slug": "vnt-web",
+  "client": "VNT Agencia",
+  "year": 2026,
+  "category": "ux-ui",
+  "layout": "responsive-prototype",
+  "presentation": "responsive",
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "rail": {
+    "size": "wide",
+    "cover": "/projects/vnt-web/cover-editorial-v2.webp"
+  },
+  "covers": {
+    "grid": {
+      "src": "/projects/vnt-web/cover-editorial-v2.webp"
+    }
+  },
+  "externalUrl": "https://vntagencia.com/",
+  "media": {
+    "appName": "VNT Agencia",
+    "appDomain": "vntagencia.com",
+    "webPreview": {
+      "sections": [
+        {
+          "path": "/es",
+          "label": { "es": "Inicio", "en": "Home" },
+          "desktop": { "src": "/projects/vnt-web/home-desktop.webp", "width": 2880, "height": 1800 },
+          "mobile": { "src": "/projects/vnt-web/home-mobile.webp", "width": 780, "height": 1688 }
+        }
+      ]
+    }
+  }
+}
