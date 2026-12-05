@@ -5,7 +5,7 @@
 .backLink { display: flex; align-items: center; justify-content: center; width: 39px; height: 39px; color: var(--cream); text-decoration: none; }
 .backLink:hover, .backLink:focus-visible { color: var(--sky); }
 .projectPage { position: relative; }
-.projectPage > .backLink { position: absolute; z-index: 1; inset: 3px 0 auto auto; width: 40px; height: 30px; }
+.projectPage > .backLink { position: absolute; z-index: 1; inset: 4px auto auto 0; }
 .categoryHeading { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
 .categoryHeading h1 { margin: 0; font: 700 clamp(40px, 6.4cqw, 80px)/1 var(--font-display); letter-spacing: -.05em; text-align: right; }
 .categoryGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
@@ -35,7 +35,7 @@
 .mediaSlot { width: 100%; min-width: 0; }
 .categoryCard:hover .coverFrame, .categoryCard:focus-visible .coverFrame { outline: 1px solid var(--cream); outline-offset: 5px; }
 .presentation { min-width: 0; container-type: inline-size; }
-.discipline { margin: 0 0 11px; min-height: 30px; align-content: center; padding-inline-end: 46px; text-align: right; font: 12px/1.5 var(--font-code), monospace; text-transform: uppercase; color: var(--sky); text-box-trim: trim-both; text-box-edge: cap alphabetic; }
+.discipline { margin: 0 0 11px; min-height: 30px; align-content: center; padding-inline-start: 44px; text-align: right; font: 12px/1.5 var(--font-code), monospace; text-transform: uppercase; color: var(--sky); text-box-trim: trim-both; text-box-edge: cap alphabetic; }
 .projectIntro { display: grid; grid-template-columns: minmax(0, 616fr) minmax(0, 540fr); width: 94.444%; gap: 5.556%; padding-bottom: 12px; margin-bottom: 13px; }
 .summaryOnly { display: block; width: 100%; max-width: 72ch; }
 .projectPage:has(.presentation[data-project-category="social-media"]:not([data-presentation="posts-stories"])) > .backLink { margin-bottom: 0; }
@@ -348,9 +348,7 @@
 }
 
 
-.projectPage > .backLink .arrowIcon { width: 23px; height: 23px; }
 @media (max-width: 600px) {
-  .projectPage > .backLink { inset-block-start: 0; min-width: 44px; min-height: 44px; }
   .brandGrid[data-artwork-strip] .brandTile::before { padding-bottom: 80%; }
 }
 
@@ -374,4 +372,47 @@
   [data-display="branding"] .brandGrid[data-mobile-mosaic] .brandArtwork > img {
     object-fit: contain !important;
   }
+}
+
+/* Fit the artwork to the space left by real copy and navigation, not a fixed pixel width. */
+@media (min-width: 601px) {
+  .projectPage[data-artwork-overview] {
+    block-size: min(100%, 840px);
+    min-block-size: 570px;
+    padding-block: 10px 12px;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .projectPage[data-artwork-overview] .presentation {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    min-height: 0;
+  }
+  .projectPage[data-artwork-overview] .projectIntro {
+    width: 100%;
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+  }
+  .projectPage[data-artwork-overview] .presentation > :is([data-display="branding"], [data-display="packaging"], [data-display="graphic"]) {
+    width: 100%;
+    container-type: size;
+    display: grid;
+    align-items: center;
+  }
+  .projectPage[data-artwork-overview] :is(.brandGrid, .packagingGallery) {
+    width: min(100%, max(280px, calc((100cqh - 18px) * var(--artwork-width-per-height))));
+    margin-inline: auto;
+  }
+  .projectPage[data-artwork-overview] .packagingGallery { --artwork-width-per-height: 1.58; }
+  .projectPage[data-artwork-overview] .projectNavigation { margin-top: 8px; padding-top: 9px; }
+}
+@media (max-width: 600px) {
+  .projectPage[data-artwork-overview] [data-display="branding"] .brandTile::before {
+    padding-bottom: min(var(--mobile-artwork-padding), 81px);
+  }
+  .projectPage[data-artwork-overview] .packagingGallery {
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .projectPage[data-artwork-overview] .packagingTop { grid-column: 1 / -1; }
 }

@@ -185,7 +185,11 @@ function ArtworkRows({ items, language, slug }: { items: ArtworkTile[]; language
     const row = item.row ?? Math.floor(i / 3) + 1;
     rows.set(row, [...(rows.get(row) ?? []), i]);
   });
-  return <div className={s.brandGrid} data-mobile-mosaic={mobileSpans ? true : undefined} data-artwork-pair={slug === "mulholland-dr" ? "" : undefined} data-artwork-strip={slug === "press-kit-milo-j" ? "" : undefined}>
+  const widthPerHeight = 1 / [...rows.values()].reduce((height, indices) => {
+    const rowRatio = indices.reduce((width, i) => width + mediaAspectRatio(items[i]), 0);
+    return height + 1 / rowRatio;
+  }, 0);
+  return <div className={s.brandGrid} style={{ "--artwork-width-per-height": widthPerHeight } as CSSProperties} data-mobile-mosaic={mobileSpans ? true : undefined} data-artwork-pair={slug === "mulholland-dr" ? "" : undefined} data-artwork-strip={slug === "press-kit-milo-j" ? "" : undefined}>
       {[...rows].sort(([a], [b]) => a - b).map(([row, indices]) => <div className={s.brandRow} key={row} style={items[indices[0]].rowWidth ? { maxWidth: items[indices[0]].rowWidth, marginInline: "auto", width: "100%" } : undefined}>
         {indices.map(i => {
           const item = items[i];

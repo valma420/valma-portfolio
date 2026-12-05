@@ -59,7 +59,7 @@
         "fit": "contain",
         "width": 1400,
         "height": 983,
-        "row": 1,
+        "row": 2,
         "unoptimized": true
       },
       {
@@ -68,7 +68,7 @@
         "fit": "contain",
         "width": 1400,
         "height": 983,
-        "row": 1,
+        "row": 2,
         "unoptimized": true
       },
       {
@@ -77,7 +77,7 @@
         "fit": "contain",
         "width": 1400,
         "height": 983,
-        "row": 1,
+        "row": 2,
         "unoptimized": true
       }
     ]
