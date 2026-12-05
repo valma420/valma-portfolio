@@ -20,7 +20,7 @@ export function ProjectCover({ project, priority = false, language = "en", surfa
   // A horizontal crop displays the source wider than the visible square.
   const cropWidth = cover?.crop && !cover.renderSrc ? 1 - cover.crop.left - cover.crop.right : 1;
   const sizes = surface === "grid"
-    ? `(max-width: 900px) ${Math.ceil(50 / cropWidth)}vw, (max-width: 1440px) ${Math.ceil(33 / cropWidth)}vw, ${Math.ceil(460 / cropWidth)}px`
+    ? `(max-width: 600px) ${Math.ceil(48 / cropWidth)}vw, (max-width: 900px) ${Math.ceil(31 / cropWidth)}vw, (max-width: 1395px) ${Math.ceil(24 / cropWidth)}vw, ${Math.ceil(300 / cropWidth)}px`
     : `(max-width: 700px) ${Math.ceil(52 / cropWidth)}vw, (max-width: 1600px) ${Math.ceil(34 / cropWidth)}vw, ${Math.ceil(544 / cropWidth)}px`;
   if (cover?.renderSrc) return <Image src={cover.renderSrc} alt="" fill sizes={sizes} quality={95} style={{ objectFit: "cover" }} priority={priority} />;
   if (source && cover?.crop) {
