@@ -78,3 +78,24 @@
   :global([data-web-overview]) .monitorBar { height: 24px; }
   :global([data-web-overview]) .handset { padding: 7px; padding-top: 15px; }
 }
+
+:global([data-record-preview]) .story {
+  width: 100%;
+  gap: 8px;
+  padding-top: 8px;
+}
+:global([data-record-preview]) .heading h2 {
+  font-size: clamp(18px, 2.45cqw, 27px);
+}
+:global([data-record-preview]) .devices {
+  width: min(100%, max(240px, calc((100cqh - 67px) * 1.76)));
+  margin-inline: auto;
+  align-items: start;
+}
+@media (max-width: 600px) {
+  :global([data-record-preview]) .controls button { padding: 5px 9px; }
+  :global([data-record-preview]) .devices { width: 100%; }
+  :global([data-record-preview]) .devices .phone {
+    width: min(54%, max(112px, calc((100cqh - 124px) * .46)));
+  }
+}

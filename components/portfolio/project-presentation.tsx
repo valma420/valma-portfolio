@@ -293,7 +293,7 @@ export function ProjectPresentation({ entry, language, recordPreview = false }: 
     {packaging && <PackagingPresentation language={language} />}
     {entry.category === "social-media" && <SocialDisplay entry={entry} language={language} />}
     {entry.category === "branding" && !packaging && <BrandDisplay entry={entry} language={language} />}
-    {entry.category === "ux-ui" && (entry.project?.category === "ux-ui" && suppliedUx ? <UxCaseStudy project={entry.project} language={language} /> : entry.project?.category === "ux-ui" && suppliedWeb ? <WebCasePreview project={entry.project} language={language} allowLive={!recordPreview} /> : <UxDisplay entry={entry} language={language} />)}
+    {entry.category === "ux-ui" && (entry.project?.category === "ux-ui" && suppliedUx ? <UxCaseStudy project={entry.project} language={language} /> : entry.project?.category === "ux-ui" && suppliedWeb ? <WebCasePreview project={entry.project} language={language} allowLive={!recordPreview || entry.project.slug === "vnt-web"} /> : <UxDisplay entry={entry} language={language} />)}
     {entry.category === "graphic-systems" && <GraphicDisplay entry={entry} language={language} />}
     {!compact && !recordPreview && <section className={s.process}><h2>{es ? "Detrás del proyecto" : "Behind the project"}</h2><div>{(es ? ["Punto de partida", "Decisiones de diseño", "Resultado"] : ["Starting point", "Design decisions", "Outcome"]).map(title => <div key={title}><h3>{title}</h3><p>{es ? "Texto del caso por completar." : "Case text to complete."}</p></div>)}</div></section>}
     </ScrollReveal>

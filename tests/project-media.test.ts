@@ -193,6 +193,8 @@ test("UX/UI projects have distinct covers and the VNT website has its own case",
   const web = all.find(item => item.slug === "vnt-web");
   assert.ok(web?.category === "ux-ui" && web.media.webPreview);
   assert.equal(web.externalUrl, "https://vntagencia.com/");
+  assert.equal(web.featured, true);
+  assert.equal(web.covers?.record?.src, web.covers?.grid.src);
   assert.equal(web.media.webPreview.sections[0]?.path, "/es");
   assert.ok(all.some(item => item.slug === "vnt-agencia" && item.category === "branding"));
 });

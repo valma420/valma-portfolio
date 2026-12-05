@@ -52,3 +52,25 @@
   padding: 0;
 }
 :global([data-record-preview]) .links { gap: 9px; font-size: 10px; }
+
+/* The pop-up has horizontal room: let the editorial collage and app
+   walkthrough sit beside each other instead of shrinking a tall stack. */
+@media (min-width: 900px) {
+  :global([data-record-preview]) .caseStudy {
+    width: min(100%, max(400px, calc((100cqh - 34px) * 2.2)));
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: start;
+    align-items: start;
+    column-gap: clamp(12px, 2cqw, 24px);
+    row-gap: 8px;
+  }
+  :global([data-record-preview]) .mosaic { grid-area: 1 / 1 / span 2 / 2; }
+  :global([data-record-preview]) .screens {
+    grid-area: 1 / 2;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  :global([data-record-preview]) .screens > div { grid-column: span 2; }
+  :global([data-record-preview]) .screens > :nth-child(5) { grid-column: 2 / span 2; }
+  :global([data-record-preview]) .links { grid-area: 2 / 2; }
+}
