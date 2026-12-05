@@ -109,30 +109,32 @@ export function WebCasePreview({ project, language, allowLive }: {
       <button type="button" aria-pressed={device === "mobile"} onClick={() => setDevice("mobile")}>{mobileLabel}</button>
       <button type="button" aria-pressed={device === "desktop"} onClick={() => setDevice("desktop")}>{desktopLabel}</button>
     </div>}
-    <div className={s.devices} data-device-pair={!isMobile}>
-      {(!isMobile || device === "desktop") && <figure className={s.computer}>
-        <figcaption>{desktopLabel}</figcaption>
-        <div className={s.monitor}>
-          <div className={s.monitorBar} aria-hidden="true"><i /><i /><i /><span>{project.media.appDomain}</span></div>
-          <div className={s.monitorScreen}>
-            {showLive
-              ? <LiveViewport url={desktopUrl} mobile={false} title={desktopTitle} />
-              : <CaptureViewport key={desktopSection.path} shot={desktopSection.desktop} caption={desktopTitle} />}
+    <div className={s.deviceStage}>
+      <div className={s.devices} data-device-pair={!isMobile}>
+        {(!isMobile || device === "desktop") && <figure className={s.computer}>
+          <figcaption>{desktopLabel}</figcaption>
+          <div className={s.monitor}>
+            <div className={s.monitorBar} aria-hidden="true"><i /><i /><i /><span>{project.media.appDomain}</span></div>
+            <div className={s.monitorScreen}>
+              {showLive
+                ? <LiveViewport url={desktopUrl} mobile={false} title={desktopTitle} />
+                : <CaptureViewport key={desktopSection.path} shot={desktopSection.desktop} caption={desktopTitle} />}
+            </div>
           </div>
-        </div>
-        <div className={s.stand} aria-hidden="true" />
-      </figure>}
-      {(!isMobile || device === "mobile") && <figure className={s.phone}>
-        <figcaption>{mobileLabel}</figcaption>
-        <div className={s.handset}>
-          <span className={s.camera} aria-hidden="true" />
-          <div className={s.phoneScreen}>
-            {showLive
-              ? <LiveViewport url={mobileUrl} mobile title={mobileTitle} />
-              : <CaptureViewport key={mobileSection.path} shot={mobileSection.mobile} caption={mobileTitle} />}
+          <div className={s.stand} aria-hidden="true" />
+        </figure>}
+        {(!isMobile || device === "mobile") && <figure className={s.phone}>
+          <figcaption>{mobileLabel}</figcaption>
+          <div className={s.handset}>
+            <span className={s.camera} aria-hidden="true" />
+            <div className={s.phoneScreen}>
+              {showLive
+                ? <LiveViewport url={mobileUrl} mobile title={mobileTitle} />
+                : <CaptureViewport key={mobileSection.path} shot={mobileSection.mobile} caption={mobileTitle} />}
+            </div>
           </div>
-        </div>
-      </figure>}
+        </figure>}
+      </div>
     </div>
   </section>;
 }

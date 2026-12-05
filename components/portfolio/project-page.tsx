@@ -15,13 +15,16 @@ export function ProjectPage({ entry, entries }: { entry: PublishedProjectEntry; 
   const index = entries.findIndex(item => item.slug === entry.slug);
   const previous = entries[(index - 1 + entries.length) % entries.length];
   const next = entries[(index + 1) % entries.length];
-  return <main className={common.page} data-valma-project>
+  const webOverview = entry.project.category === "ux-ui" && !!entry.project.media.webPreview && !entry.project.media.gallery?.length;
+  return <main className={`${common.page} ${s.browsePage}`} data-valma-project>
     <SiteNavigation categoryPage language={language} onLanguageChange={toggleLanguage} />
-    <div className={s.projectPage}><Link className={s.backLink} href={`/trabajos/${entry.category}`} aria-label={`${es ? "Volver a" : "Back to"} ${disciplineNames[entry.category][language]}`}><ArrowIcon /></Link><ProjectPresentation key={entry.slug} entry={entry} language={language} />
-      {entries.length > 1 && <nav className={s.projectNavigation} aria-label={es ? "Más proyectos de esta categoría" : "More projects in this category"}>
-        <Link href={projectHref(previous.project)} aria-label={`${es ? "Proyecto anterior" : "Previous project"}: ${entryTitle(previous, language)}`}><ArrowIcon /><span>{entryTitle(previous, language)}</span></Link>
-        <Link href={projectHref(next.project)} aria-label={`${es ? "Proyecto siguiente" : "Next project"}: ${entryTitle(next, language)}`}><span>{entryTitle(next, language)}</span><ArrowIcon next /></Link>
-      </nav>}
+    <div className={s.browseScroll} key={entry.slug} onScroll={event => event.currentTarget.toggleAttribute("data-scrolled", event.currentTarget.scrollTop > 4)}>
+      <div className={s.projectPage} data-web-overview={webOverview ? "" : undefined}><Link className={s.backLink} href={`/trabajos/${entry.category}`} aria-label={`${es ? "Volver a" : "Back to"} ${disciplineNames[entry.category][language]}`}><ArrowIcon /></Link><ProjectPresentation key={entry.slug} entry={entry} language={language} />
+        {entries.length > 1 && <nav className={s.projectNavigation} aria-label={es ? "Más proyectos de esta categoría" : "More projects in this category"}>
+          <Link href={projectHref(previous.project)} aria-label={`${es ? "Proyecto anterior" : "Previous project"}: ${entryTitle(previous, language)}`}><ArrowIcon /><span>{entryTitle(previous, language)}</span></Link>
+          <Link href={projectHref(next.project)} aria-label={`${es ? "Proyecto siguiente" : "Next project"}: ${entryTitle(next, language)}`}><span>{entryTitle(next, language)}</span><ArrowIcon next /></Link>
+        </nav>}
+      </div>
     </div>
   </main>;
 }

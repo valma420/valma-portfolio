@@ -28,11 +28,13 @@
     "pieces": [
       {
         "id": "g-mulholland-drive-03",
-        "src": "/projects/mulholland-dr/g-mulholland-drive-03.webp",
+        "src": "/projects/mulholland-dr/mockup-original.jpg",
         "fit": "contain",
+        "unoptimized": true,
         "width": 1400,
         "height": 883,
         "row": 1,
+        "rowWidth": 850,
         "crop": {
           "left": 0.12928571,
           "top": 0.06002265,
@@ -46,8 +48,7 @@
         "fit": "contain",
         "width": 1401,
         "height": 1914,
-        "row": 2,
-        "rowWidth": 650,
+        "row": 1,
         "crop": {
           "left": 0.04925054,
           "top": 0.02821317,

@@ -1,7 +1,7 @@
-.story { display: grid; gap: 20px; padding-top: 25px; border-top: 1px solid currentColor; }
+.story { display: grid; gap: 10px; padding-top: 11px; border-top: 1px solid currentColor; }
 .heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
-.heading h2 { margin: 0; font-size: clamp(27px, 4cqw, 51px); line-height: 1.05; letter-spacing: -.04em; }
-.external { flex: none; font: 12px/1.5 var(--font-code), monospace; text-transform: uppercase; letter-spacing: .035em; border: 1px solid currentColor; border-radius: 4px; color: inherit; background: transparent; text-decoration: none; padding: 10px 13px; white-space: nowrap; }
+.heading h2 { margin: 0; font-size: clamp(20px, 2.7cqw, 34px); line-height: 1.05; letter-spacing: -.04em; }
+.external { flex: none; font: 12px/1.5 var(--font-code), monospace; text-transform: uppercase; letter-spacing: .035em; border: 1px solid currentColor; border-radius: 4px; color: inherit; background: transparent; text-decoration: none; padding: 6px 10px; white-space: nowrap; }
 .external:hover { background: var(--sky); color: #252222; }
 .external:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
 .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
@@ -11,7 +11,7 @@
 .controls button:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
 .devices { display: grid; grid-template-columns: minmax(0, 3.1fr) minmax(0, 1fr); gap: clamp(12px, 3cqw, 45px); align-items: center; }
 .devices figure { min-width: 0; margin: 0; }
-.devices figcaption { margin-bottom: 9px; }
+.devices figcaption { margin-bottom: 5px; }
 .monitor { overflow: hidden; padding: clamp(5px, .9cqw, 11px); border-radius: clamp(10px, 1.35cqw, 20px); background: #151414; border: 1px solid #434141; box-shadow: 0 10px 22px #0004; }
 .monitorBar { padding-inline: clamp(7px, 1.2cqw, 16px); display: flex; gap: 5px; align-items: center; height: clamp(15px, 2.45cqw, 32px); background: #1e1d1d; color: #c9d9e3; }
 .monitorBar i { width: 5px; height: 5px; border-radius: 50%; background: #c9d9e37a; }
@@ -29,9 +29,21 @@
 .scroll:focus-visible { outline: 2px solid var(--sky); outline-offset: -2px; }
 .page { display: block; width: 100%; height: auto; }
 @media (max-width: 600px) {
-  .devices { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .devices { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .devices[data-device-pair="true"] .computer { display: none; }
-  .devices .phone { width: min(78%, 300px); justify-self: center; }
+  .devices .phone { width: min(64%, 215px); justify-self: center; }
   .devices figcaption { font-size: 10px; }
   .devices .phone figcaption { text-align: center; }
+}
+
+
+@media (min-width: 601px) {
+  :global([data-web-overview]) .story { grid-template-rows: auto minmax(0, 1fr); }
+  :global([data-web-overview]) .deviceStage { container-type: size; min-width: 0; }
+  :global([data-web-overview]) .devices {
+    width: min(100%, max(280px, calc((100cqh - 29px) * 1.83)));
+    margin-inline: auto;
+    gap: clamp(10px, 2.2cqw, 28px);
+    align-items: start;
+  }
 }

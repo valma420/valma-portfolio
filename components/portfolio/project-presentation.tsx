@@ -172,6 +172,7 @@ const mobileArtworkSpans: Partial<Record<string, number[]>> = {
   "akdemia-branding": [8, 5, 11, 24, 15, 9, 6, 11, 7],
   "el-faraon-branding": [19, 5, 24, 7, 10, 7, 10, 9, 5],
   "vnt-agencia": [15, 9, 24, 5, 11, 8, 8, 16],
+  "mulholland-dr": [16, 8],
   "kit-esoterico": [24, 12, 12, 10, 14, 24],
   "press-kit-milo-j": [24, 24, 8, 8, 8, 24],
 };
@@ -184,7 +185,7 @@ function ArtworkRows({ items, language, slug }: { items: ArtworkTile[]; language
     const row = item.row ?? Math.floor(i / 3) + 1;
     rows.set(row, [...(rows.get(row) ?? []), i]);
   });
-  return <div className={s.brandGrid} data-mobile-mosaic={mobileSpans ? true : undefined}>
+  return <div className={s.brandGrid} data-mobile-mosaic={mobileSpans ? true : undefined} data-artwork-pair={slug === "mulholland-dr" ? "" : undefined}>
       {[...rows].sort(([a], [b]) => a - b).map(([row, indices]) => <div className={s.brandRow} key={row} style={items[indices[0]].rowWidth ? { maxWidth: items[indices[0]].rowWidth, marginInline: "auto", width: "100%" } : undefined}>
         {indices.map(i => {
           const item = items[i];
