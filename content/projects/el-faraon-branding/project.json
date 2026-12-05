@@ -47,7 +47,7 @@
         "fit": "contain",
         "width": 1200,
         "height": 270,
-        "row": 2,
+        "row": 1,
         "unoptimized": true,
         "background": "#fffbf7"
       },
@@ -56,7 +56,7 @@
         "fit": "contain",
         "width": 2757,
         "height": 2758,
-        "row": 3,
+        "row": 2,
         "unoptimized": true,
         "background": "#2a2622"
       },
@@ -65,35 +65,35 @@
         "fit": "contain",
         "width": 2800,
         "height": 1867,
-        "row": 3
+        "row": 2
       },
       {
         "src": "/projects/el-faraon-branding/b-el-faraon-08.webp",
         "fit": "contain",
         "width": 2800,
         "height": 2800,
-        "row": 3
+        "row": 2
       },
       {
         "src": "/projects/el-faraon-branding/b-el-faraon-09.webp",
         "fit": "contain",
         "width": 2800,
         "height": 1867,
-        "row": 4
+        "row": 2
       },
       {
         "src": "/projects/el-faraon-branding/b-el-faraon-10.webp",
         "fit": "contain",
         "width": 2800,
         "height": 1867,
-        "row": 4
+        "row": 2
       },
       {
         "src": "/projects/el-faraon-branding/b-el-faraon-11.webp",
         "fit": "contain",
         "width": 2022,
         "height": 2800,
-        "row": 4
+        "row": 2
       }
     ]
   }

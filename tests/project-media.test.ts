@@ -105,7 +105,7 @@ test("MAILO publishes stories and every video without posts, while grouped video
   }
 });
 
-test("the AKDemia branding mosaic includes nine pieces in complete rows, with matching backgrounds for the cap and bottle", async () => {
+test("the AKDemia branding mosaic includes nine pieces in two compact rows, with matching backgrounds for the cap and bottle", async () => {
   const project = (await projects).find(project => project.slug === "akdemia-branding");
   assert.ok(project?.category === "branding");
   assert.equal(project.presentation, "mosaic");
@@ -113,7 +113,7 @@ test("the AKDemia branding mosaic includes nine pieces in complete rows, with ma
   const items = projectMedia({ project, slug: project.slug, category: project.category, position: 1 }, "en");
   assert.deepEqual(items.map(item => item.src), project.media.gallery.map(item => item.src));
   assert.ok(items.every(item => !item.src.includes("p20") && !item.crop));
-  assert.deepEqual([1, 2, 3, 4].map(row => project.media.gallery.filter(item => item.row === row).length), [3, 1, 2, 3]);
+  assert.deepEqual([1, 2].map(row => project.media.gallery.filter(item => item.row === row).length), [4, 5]);
   const withBackground = items.filter(item => item.background);
   assert.deepEqual(withBackground.map(item => item.src.split("/").at(-1)), ["b-akd-03.webp", "b-akd-01.webp"]);
   assert.ok(withBackground.every(item => item.background === "#e7e7e7"));

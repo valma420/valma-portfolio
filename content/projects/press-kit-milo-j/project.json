@@ -33,8 +33,7 @@
         "width": 1400,
         "height": 2143,
         "row": 1,
-        "unoptimized": true,
-        "rowWidth": 560
+        "unoptimized": true
       },
       {
         "id": "g-press-kit-milo-j-06",
@@ -42,7 +41,7 @@
         "fit": "contain",
         "width": 1400,
         "height": 908,
-        "row": 2,
+        "row": 1,
         "unoptimized": true
       },
       {
@@ -51,7 +50,7 @@
         "fit": "contain",
         "width": 1400,
         "height": 983,
-        "row": 3,
+        "row": 1,
         "unoptimized": true
       },
       {
@@ -60,7 +59,7 @@
         "fit": "contain",
         "width": 1400,
         "height": 983,
-        "row": 3,
+        "row": 1,
         "unoptimized": true
       },
       {
@@ -69,7 +68,7 @@
         "fit": "contain",
         "width": 1400,
         "height": 983,
-        "row": 3,
+        "row": 1,
         "unoptimized": true
       },
       {
@@ -78,7 +77,7 @@
         "fit": "contain",
         "width": 1400,
         "height": 983,
-        "row": 5,
+        "row": 1,
         "unoptimized": true
       }
     ]

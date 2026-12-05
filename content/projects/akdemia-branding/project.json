@@ -46,7 +46,7 @@
         "fit": "contain",
         "width": 11206,
         "height": 2516,
-        "row": 2,
+        "row": 1,
         "unoptimized": true
       },
       {
@@ -54,28 +54,28 @@
         "fit": "contain",
         "width": 2800,
         "height": 1946,
-        "row": 3
+        "row": 2
       },
       {
         "src": "/projects/akdemia-branding/b-akd-09.webp",
         "fit": "contain",
         "width": 1080,
         "height": 1350,
-        "row": 3
+        "row": 2
       },
       {
         "src": "/projects/akdemia-branding/b-akd-04.webp",
         "fit": "contain",
         "width": 1086,
         "height": 1448,
-        "row": 4
+        "row": 2
       },
       {
         "src": "/projects/akdemia-branding/b-akd-03.webp",
         "fit": "contain",
         "width": 2800,
         "height": 2223,
-        "row": 4,
+        "row": 2,
         "background": "#e7e7e7"
       },
       {
@@ -83,7 +83,7 @@
         "fit": "contain",
         "width": 800,
         "height": 1000,
-        "row": 4,
+        "row": 2,
         "background": "#e7e7e7"
       }
     ]

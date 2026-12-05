@@ -40,7 +40,7 @@
         "fit": "contain",
         "width": 1200,
         "height": 270,
-        "row": 2,
+        "row": 1,
         "unoptimized": true,
         "background": "#f7f7f7"
       },
@@ -49,7 +49,7 @@
         "fit": "contain",
         "width": 4501,
         "height": 8001,
-        "row": 3,
+        "row": 2,
         "unoptimized": true
       },
       {
@@ -57,14 +57,14 @@
         "fit": "contain",
         "width": 2800,
         "height": 2100,
-        "row": 3
+        "row": 2
       },
       {
         "src": "/projects/vnt-agencia/b-vnt-05.png",
         "fit": "contain",
         "width": 1080,
         "height": 1080,
-        "row": 3,
+        "row": 2,
         "unoptimized": true
       },
       {
@@ -72,14 +72,14 @@
         "fit": "contain",
         "width": 1866,
         "height": 2800,
-        "row": 4
+        "row": 2
       },
       {
         "src": "/projects/vnt-agencia/b-vnt-07.webp",
         "fit": "contain",
         "width": 2800,
         "height": 2100,
-        "row": 4
+        "row": 2
       }
     ]
   }
