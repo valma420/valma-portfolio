@@ -14,8 +14,10 @@ const inquiry = {
 const submissionId = "d7fedd0d-862d-4462-b37b-4b09b70519a4";
 const previousKey = process.env.RESEND_API_KEY;
 const previousDomain = process.env.RESEND_EMAIL_DOMAIN;
+const previousVercelEnv = process.env.VERCEL_ENV;
 const originalFetch = globalThis.fetch;
 let deliveries: Request[];
+let verifyBot: () => Promise<{ isBot: boolean }>;
 
 function mockResend(reply: () => Response) {
   globalThis.fetch = async (input, options) => {
@@ -28,6 +30,7 @@ beforeEach(() => {
   process.env.RESEND_API_KEY = "local-test-key";
   process.env.RESEND_EMAIL_DOMAIN = "valmagraphic.com";
   deliveries = [];
+  verifyBot = async () => ({ isBot: false });
   mockResend(() => Response.json({ id: "cc1b9744-3540-44f4-b04a-e0978ff44b15" }));
 });
 
@@ -37,6 +40,8 @@ afterEach(() => {
   else process.env.RESEND_API_KEY = previousKey;
   if (previousDomain === undefined) delete process.env.RESEND_EMAIL_DOMAIN;
   else process.env.RESEND_EMAIL_DOMAIN = previousDomain;
+  if (previousVercelEnv === undefined) delete process.env.VERCEL_ENV;
+  else process.env.VERCEL_ENV = previousVercelEnv;
 });
 
 function submit(fields: Record<string, string> = {}, headers: Record<string, string> = {}) {
@@ -44,7 +49,7 @@ function submit(fields: Record<string, string> = {}, headers: Record<string, str
     method: "POST",
     headers: { origin, accept: "application/json", ...headers },
     body: new URLSearchParams({ ...inquiry, ...fields }),
-  }));
+  }), verifyBot);
 }
 
 test("routes a plain-text inquiry to Valentina and replies to the visitor", async () => {
@@ -61,6 +66,28 @@ test("routes a plain-text inquiry to Valentina and replies to the visitor", asyn
   assert.equal(mail.reply_to, inquiry.email);
   assert.ok(mail.text.includes(inquiry.message));
   assert.equal(mail.html, undefined);
+});
+
+test("BotID blocks automation and verification errors before Resend", async () => {
+  verifyBot = async () => ({ isBot: true });
+  const blocked = await submit({ submissionId });
+  assert.equal(blocked.status, 403);
+  assert.deepEqual(await blocked.json(), { ok: false, code: "blocked" });
+  verifyBot = async () => { throw new Error("BotID unavailable"); };
+  const failed = await submit({ submissionId });
+  assert.equal(failed.status, 503);
+  assert.deepEqual(await failed.json(), { ok: false, code: "blocked" });
+  assert.equal(deliveries.length, 0);
+});
+
+test("Preview isolates only the recipient and keeps sender and Reply-To", async () => {
+  process.env.VERCEL_ENV = "preview";
+  assert.equal((await submit({ submissionId })).status, 200);
+  assert.equal(deliveries.length, 1);
+  const mail = await deliveries[0].json();
+  assert.deepEqual(mail.to, ["delivered@resend.dev"]);
+  assert.match(mail.from, /web@valmagraphic\.com/);
+  assert.equal(mail.reply_to, inquiry.email);
 });
 
 test("retries reuse the provider key for the same submission, including native forms", async () => {
@@ -118,7 +145,7 @@ test("accepts the browser's public origin behind the Next reverse proxy", async 
     method: "POST",
     headers: { host: "valmagraphic.com", origin, "x-forwarded-proto": "https", accept: "application/json" },
     body: new URLSearchParams(inquiry),
-  }));
+  }), verifyBot);
   assert.equal(response.status, 200);
   assert.equal(deliveries.length, 1);
 });

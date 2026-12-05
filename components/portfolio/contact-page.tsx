@@ -7,7 +7,7 @@ import common from "./records.module.css";
 import s from "./contact-page.module.css";
 
 const email = "vm.valentinamasso@gmail.com";
-type SubmissionStatus = "idle" | "sending" | "sent" | "invalid" | "limited" | "uncertain" | "unavailable";
+type SubmissionStatus = "idle" | "sending" | "sent" | "invalid" | "blocked" | "limited" | "uncertain" | "unavailable";
 
 export function ContactPage() {
   const { language, toggleLanguage } = useLanguage();
@@ -56,6 +56,8 @@ export function ContactPage() {
         setStatus("sent");
       } else if (response.status === 429) {
         setStatus("limited");
+      } else if (response.status === 403 || (response.status === 503 && (await response.json().catch(() => null))?.code === "blocked")) {
+        setStatus("blocked");
       } else if ([400, 413, 415].includes(response.status)) {
         setStatus("invalid");
       } else if (response.status >= 500 && response.status !== 503) {
@@ -76,6 +78,7 @@ export function ContactPage() {
     sending: es ? "Enviando mensaje…" : "Sending message…",
     sent: es ? "Mensaje enviado. ¡Gracias por escribir!" : "Message sent. Thanks for getting in touch!",
     invalid: es ? "Revisá los datos del formulario e intentá de nuevo." : "Check the form details and try again.",
+    blocked: es ? "No pudimos verificar el envío. Tus datos siguen acá: reintentá o escribinos por email." : "We could not verify the submission. Your details are still here: retry or contact us by email.",
     limited: es ? "Hubo demasiados intentos. Esperá unos minutos y volvé a enviar." : "Too many attempts. Wait a few minutes and try again.",
     uncertain: es ? "No pudimos confirmar el envío. Tus datos siguen acá para que puedas reintentar." : "We could not confirm delivery. Your details are still here so you can retry.",
     unavailable: es ? "El envío está temporalmente fuera de servicio. Reintentá más tarde o escribinos por correo." : "Sending is temporarily unavailable. Try again later or contact us by email.",
@@ -106,6 +109,7 @@ export function ContactPage() {
           <label className={s.messageField}>{es ? "Mensaje" : "Message"}<textarea name="message" rows={4} required maxLength={2000} readOnly={sending} /></label>
           <div className={s.formAction}><button type="submit" disabled={sending}>{sending ? (es ? "ENVIANDO…" : "SENDING…") : (es ? "ENVIAR" : "SEND")}</button></div>
           <div role="status" aria-live="polite" aria-atomic="true" hidden={status === "idle"}>{feedback}</div>
+          <noscript><p>{es ? "Para contactarnos, escribí a " : "To contact us, email "}<a href={`mailto:${email}`}>{email}</a>.</p></noscript>
         </form>
       </div>
     </section>
