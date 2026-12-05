@@ -76,8 +76,7 @@ const uxManifestSchema = baseManifestSchema.extend({
     webPreview: z.object({
       sections: z.array(z.object({ path: webPreviewPath, label: webPreviewLabel, desktop: webPreviewCapture, mobile: webPreviewCapture })).min(1),
       mobilePath: webPreviewPath.optional(),
-      contactPath: webPreviewPath.optional(),
-    }).refine(preview => !preview.contactPath || preview.sections.some(section => section.path === preview.contactPath), { message: "el recorrido de contacto necesita sus propias capturas" }).optional(),
+    }).optional(),
   }),
 }).refine(project => !project.media.webPreview || project.externalUrl === `https://${project.media.appDomain}/`, {
   path: ["externalUrl"],

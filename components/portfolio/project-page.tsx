@@ -15,7 +15,7 @@ export function ProjectPage({ entry, entries }: { entry: PublishedProjectEntry; 
   const index = entries.findIndex(item => item.slug === entry.slug);
   const previous = entries[(index - 1 + entries.length) % entries.length];
   const next = entries[(index + 1) % entries.length];
-  return <main className={common.page}>
+  return <main className={common.page} data-valma-project>
     <SiteNavigation categoryPage language={language} onLanguageChange={toggleLanguage} />
     <div className={s.projectPage}><Link className={s.backLink} href={`/trabajos/${entry.category}`} aria-label={`${es ? "Volver a" : "Back to"} ${disciplineNames[entry.category][language]}`}><ArrowIcon /></Link><ProjectPresentation key={entry.slug} entry={entry} language={language} />
       {entries.length > 1 && <nav className={s.projectNavigation} aria-label={es ? "Más proyectos de esta categoría" : "More projects in this category"}>

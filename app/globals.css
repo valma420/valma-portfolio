@@ -107,3 +107,14 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Keep the project page scrollable, with a quieter visual track. */
+html:has([data-valma-project]) {
+  scrollbar-width: thin;
+  scrollbar-color: #6c6468 transparent;
+}
+html:has([data-valma-project])::-webkit-scrollbar { width: 6px; }
+html:has([data-valma-project])::-webkit-scrollbar-thumb {
+  background: #6c6468;
+  border-radius: 999px;
+}

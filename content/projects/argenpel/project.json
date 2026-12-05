@@ -33,7 +33,6 @@
       }
     ],
     "webPreview": {
-      "contactPath": "/contacto",
       "sections": [
         {
           "path": "/",
