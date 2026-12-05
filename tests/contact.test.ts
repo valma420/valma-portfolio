@@ -17,7 +17,7 @@ const previousDomain = process.env.RESEND_EMAIL_DOMAIN;
 const previousVercelEnv = process.env.VERCEL_ENV;
 const originalFetch = globalThis.fetch;
 let deliveries: Request[];
-let verifyBot: () => Promise<{ isBot: boolean }>;
+let verifyBot: () => Promise<unknown>;
 
 function mockResend(reply: () => Response) {
   globalThis.fetch = async (input, options) => {
@@ -53,6 +53,8 @@ function submit(fields: Record<string, string> = {}, headers: Record<string, str
 }
 
 test("routes a plain-text inquiry to Valentina and replies to the visitor", async () => {
+  process.env.VERCEL_ENV = "production";
+  verifyBot = async () => ({ isBot: false });
   const response = await submit({ submissionId, lastName: "" });
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { ok: true, code: "sent" });
@@ -68,17 +70,44 @@ test("routes a plain-text inquiry to Valentina and replies to the visitor", asyn
   assert.equal(mail.html, undefined);
 });
 
-test("BotID blocks automation and verification errors before Resend", async () => {
+test("BotID returns 403 for a detected bot and makes no Resend calls", async () => {
   verifyBot = async () => ({ isBot: true });
   const blocked = await submit({ submissionId });
   assert.equal(blocked.status, 403);
   assert.deepEqual(await blocked.json(), { ok: false, code: "blocked" });
+  assert.equal(deliveries.length, 0);
+});
+
+test("BotID returns 503 after a verification exception and makes no Resend calls", async () => {
   verifyBot = async () => { throw new Error("BotID unavailable"); };
   const failed = await submit({ submissionId });
   assert.equal(failed.status, 503);
   assert.deepEqual(await failed.json(), { ok: false, code: "blocked" });
   assert.equal(deliveries.length, 0);
 });
+
+test("BotID verdict without isBot returns 503 and makes no Resend calls", async () => {
+  verifyBot = async () => ({});
+  const response = await submit({ submissionId, website: "" });
+  assert.deepEqual(
+    { status: response.status, body: await response.json(), resendCalls: deliveries.length },
+    { status: 503, body: { ok: false, code: "blocked" }, resendCalls: 0 },
+  );
+});
+
+for (const [description, verdict] of [
+  ["a null verdict", null],
+  ["a falsy non-boolean isBot", { isBot: 0 }],
+  ["a truthy non-boolean isBot", { isBot: "false" }],
+] as const) {
+  test(`BotID returns 503 for ${description} and makes no Resend calls`, async () => {
+    verifyBot = async () => verdict;
+    const response = await submit({ submissionId });
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), { ok: false, code: "blocked" });
+    assert.equal(deliveries.length, 0);
+  });
+}
 
 test("Preview isolates only the recipient and keeps sender and Reply-To", async () => {
   process.env.VERCEL_ENV = "preview";
