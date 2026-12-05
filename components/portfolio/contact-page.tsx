@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { SiteNavigation } from "./site-navigation";
+import { RevealText, useScrollReveal } from "./scroll-reveal";
 import { useLanguage, usePageMetadata } from "./language-provider";
 import common from "./records.module.css";
 import s from "./contact-page.module.css";
@@ -16,6 +17,8 @@ export function ContactPage() {
   const inFlight = useRef(false);
   const attempt = useRef<{ payload: string; id: string } | null>(null);
   const sending = status === "sending";
+  const details = useScrollReveal<HTMLElement>(s.details, 90);
+  const contactForm = useScrollReveal<HTMLFormElement>(s.form, 150);
   usePageMetadata(es ? "Contacto — VALMA" : "Contact — VALMA", es ? "Contactá a Valentina Massó para conversar sobre tu proyecto de diseño." : "Contact Valentina Massó to discuss your design project.");
 
   async function submitMessage(event: FormEvent<HTMLFormElement>) {
@@ -87,9 +90,9 @@ export function ContactPage() {
   return <main className={common.page}>
     <SiteNavigation categoryPage contactPage language={language} onLanguageChange={toggleLanguage} />
     <section className={s.contact} aria-labelledby="contact-heading">
-      <h1 id="contact-heading">{es ? "Hablemos." : "Contact me."}</h1>
+      <h1 id="contact-heading"><RevealText>{es ? "Hablemos." : "Contact me."}</RevealText></h1>
       <div className={s.columns}>
-        <aside className={s.details}>
+        <aside {...details}>
           <a className={s.mail} href={`mailto:${email}`}>{email}</a>
           <p>Buenos Aires, Argentina</p>
           <nav aria-label={es ? "Redes sociales" : "Social links"}>
@@ -98,7 +101,7 @@ export function ContactPage() {
             <a href="https://www.linkedin.com/in/valentina-masso/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
           </nav>
         </aside>
-        <form className={s.form} action="/api/contact" method="post" onSubmit={submitMessage} aria-busy={sending}>
+        <form {...contactForm} action="/api/contact" method="post" onSubmit={submitMessage} aria-busy={sending}>
           <input type="hidden" name="language" value={language} />
           <div hidden aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
           <fieldset className={s.nameFields}><legend>{es ? "Nombre" : "Name"}</legend>

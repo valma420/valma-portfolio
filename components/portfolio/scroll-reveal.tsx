@@ -1,12 +1,12 @@
 "use client";
 
 import { useInView } from "motion/react";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import s from "./scroll-reveal.module.css";
 
-function useReveal<T extends HTMLElement>() {
+export function useScrollReveal<T extends HTMLElement>(className = "", delay?: number) {
   const ref = useRef<T>(null);
-  const visible = useInView(ref, { once: true, amount: .1, margin: "0px 0px -12px 0px" });
+  const visible = useInView(ref, { once: true, amount: "some", margin: "0px 0px -8px 0px" });
 
   useEffect(() => {
     const node = ref.current;
@@ -16,15 +16,15 @@ function useReveal<T extends HTMLElement>() {
     }
   }, []);
 
-  return { ref, "data-reveal-visible": visible };
+  return { ref, "data-reveal-visible": visible, className: `${s.reveal} ${className}`, style: delay === undefined ? undefined : { "--reveal-delay": `${delay}ms` } as CSSProperties };
 }
 
-export function ScrollReveal({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const reveal = useReveal<HTMLDivElement>();
-  return <div {...reveal} className={`${s.reveal} ${className}`}>{children}</div>;
+export function ScrollReveal({ children, className = "", delay }: { children: ReactNode; className?: string; delay?: number }) {
+  const reveal = useScrollReveal<HTMLDivElement>(className, delay);
+  return <div {...reveal}>{children}</div>;
 }
 
-export function RevealText({ children }: { children: ReactNode }) {
-  const reveal = useReveal<HTMLSpanElement>();
-  return <span className={s.textMask}><span {...reveal} className={`${s.reveal} ${s.text}`}>{children}</span></span>;
+export function RevealText({ children, block = false }: { children: ReactNode; block?: boolean }) {
+  const reveal = useScrollReveal<HTMLSpanElement>(s.text);
+  return <span className={s.textMask} data-block={block || undefined}><span {...reveal}>{children}</span></span>;
 }

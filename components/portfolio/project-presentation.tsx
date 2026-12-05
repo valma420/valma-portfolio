@@ -11,6 +11,7 @@ import { FittedText } from "./fitted-text";
 import { PackagingPresentation } from "./packaging-presentation";
 import { UxCaseStudy } from "./ux-case-study";
 import { WebCasePreview } from "./web-case-preview";
+import { RevealText, ScrollReveal, useScrollReveal } from "./scroll-reveal";
 import s from "./project-pages.module.css";
 
 export function ArrowIcon({ next = false }: { next?: boolean }) {
@@ -261,20 +262,22 @@ function GraphicDisplay({ entry, language }: { entry: ProjectEntry; language: La
   </section>;
 }
 
-export function ProjectPresentation({ entry, language, overlay = false }: { entry: ProjectEntry; language: Language; overlay?: boolean }) {
+export function ProjectPresentation({ entry, language }: { entry: ProjectEntry; language: Language }) {
   const es = language === "es";
   const copy = entry.project?.translations[language];
   const details = copy?.details ?? [];
+  const credits = useScrollReveal<HTMLDListElement>("", 90);
+  const summary = useScrollReveal<HTMLDivElement>(s.projectSummary, 115);
   const packaging = entry.project?.category === "branding" && entry.project.presentation === "packaging" ? entry.project : null;
   const suppliedUx = entry.project?.category === "ux-ui" && Boolean(entry.project.media.gallery?.length);
   const suppliedWeb = entry.project?.category === "ux-ui" && Boolean(entry.project.media.webPreview);
   const suppliedGraphic = entry.project?.category === "graphic-systems" && entry.project.media.pieces.every(item => item.src && item.width && item.height);
   const compact = entry.category === "social-media" || entryPresentation(entry) === "mosaic" || Boolean(packaging) || suppliedGraphic || suppliedUx || suppliedWeb;
-  return <ProjectMediaGallery items={projectMedia(entry, language)} language={language}><article className={`${s.presentation} ${overlay ? s.overlayPresentation : ""}`} data-project-category={entry.category} data-presentation={entryPresentation(entry)}>
+  return <ProjectMediaGallery items={projectMedia(entry, language)} language={language}><article className={s.presentation} data-project-category={entry.category} data-presentation={entryPresentation(entry)}>
     <p className={s.discipline}>{disciplineNames[entry.category][language]}{entry.project ? ` / ${projectPeriod(entry.project)}` : ""}</p>
-    <header className={`${s.projectIntro} ${overlay && !details.length ? s.summaryOnly : ""}`}><div className={s.projectDetails}>
-      {!overlay && <h1><FittedText>{entryTitle(entry, language)}</FittedText></h1>}
-      {details.length > 0 && <dl>{details.map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{(() => {
+    <header className={s.projectIntro}><div className={s.projectDetails}>
+      <h1><RevealText block><FittedText>{entryTitle(entry, language)}</FittedText></RevealText></h1>
+      {details.length > 0 && <dl {...credits}>{details.map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{(() => {
         const items = /^(rol|role|entregables|deliverables)$/i.test(detail.label)
           ? detail.value.split(/\s*·\s*/).map(item => item.trim()).filter(Boolean)
             .map(item => item.replace(/\p{L}/u, first => first.toLocaleUpperCase(language)))
@@ -283,12 +286,14 @@ export function ProjectPresentation({ entry, language, overlay = false }: { entr
           ? <ul className={s.creditList} role="list">{items.map((item, i) => <li key={`${i}:${item}`}>{item}</li>)}</ul>
           : items[0] ?? detail.value;
       })()}</dd></div>)}</dl>}
-    </div><div className={s.projectSummary}><p>{copy?.summary ?? (es ? "Espacio para presentar el proyecto, su contexto y el objetivo del trabajo." : "Space to introduce the project, its context, and its objective.")}</p></div></header>
+    </div><div {...summary}><p>{copy?.summary ?? (es ? "Espacio para presentar el proyecto, su contexto y el objetivo del trabajo." : "Space to introduce the project, its context, and its objective.")}</p></div></header>
+    <ScrollReveal className={s.projectWorks} delay={165}>
     {packaging && <PackagingPresentation language={language} />}
     {entry.category === "social-media" && <SocialDisplay entry={entry} language={language} />}
     {entry.category === "branding" && !packaging && <BrandDisplay entry={entry} language={language} />}
-    {entry.category === "ux-ui" && (entry.project?.category === "ux-ui" && suppliedUx ? <UxCaseStudy project={entry.project} language={language} /> : entry.project?.category === "ux-ui" && suppliedWeb ? <WebCasePreview project={entry.project} language={language} allowLive={!overlay} /> : <UxDisplay entry={entry} language={language} />)}
+    {entry.category === "ux-ui" && (entry.project?.category === "ux-ui" && suppliedUx ? <UxCaseStudy project={entry.project} language={language} /> : entry.project?.category === "ux-ui" && suppliedWeb ? <WebCasePreview project={entry.project} language={language} allowLive /> : <UxDisplay entry={entry} language={language} />)}
     {entry.category === "graphic-systems" && <GraphicDisplay entry={entry} language={language} />}
     {!compact && <section className={s.process}><h2>{es ? "Detrás del proyecto" : "Behind the project"}</h2><div>{(es ? ["Punto de partida", "Decisiones de diseño", "Resultado"] : ["Starting point", "Design decisions", "Outcome"]).map(title => <div key={title}><h3>{title}</h3><p>{es ? "Texto del caso por completar." : "Case text to complete."}</p></div>)}</div></section>}
+    </ScrollReveal>
   </article></ProjectMediaGallery>;
 }

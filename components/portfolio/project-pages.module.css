@@ -38,7 +38,6 @@
 .presentation { min-width: 0; container-type: inline-size; }
 .discipline { margin: 0 0 11px; min-height: 30px; align-content: center; padding-inline-start: 44px; text-align: right; font: 12px/1.5 var(--font-code), monospace; text-transform: uppercase; color: var(--sky); text-box-trim: trim-both; text-box-edge: cap alphabetic; }
 .projectIntro { display: grid; grid-template-columns: minmax(0, 616fr) minmax(0, 540fr); width: 94.444%; gap: 5.556%; padding-bottom: 12px; margin-bottom: 13px; }
-.summaryOnly { display: block; width: 100%; max-width: 72ch; }
 .projectPage:has(.presentation[data-project-category="social-media"]:not([data-presentation="posts-stories"])) > .backLink { margin-bottom: 0; }
 .presentation[data-project-category="social-media"]:not([data-presentation="posts-stories"]) .discipline { margin-bottom: 13px; }
 .presentation[data-project-category="social-media"]:not([data-presentation="posts-stories"]) .projectIntro { margin-bottom: 0; }
@@ -155,8 +154,6 @@
 .projectNavigation a:last-child { text-align: right; }
 .projectNavigation span:not(.arrowIcon) { font: 500 15px/1.35 var(--font-code), monospace; text-transform: uppercase; overflow-wrap: normal; word-break: normal; }
 .projectNavigation a:hover { color: var(--sky); }
-.overlayPresentation .projectIntro { margin-bottom: 30px; }
-.overlayPresentation .projectSummary > p { font-size: 19px; }
 @media (max-width: 900px) {
   .categoryReveal:nth-child(n) { --reveal-delay: 0ms; }
   .categoryReveal:nth-child(even) { --reveal-delay: 70ms; }
@@ -191,7 +188,7 @@
   .projectDetails dt { font-size: 11px; }
   .projectDetails dd { font-size: 14px; }
   .projectDetails { gap: 11px; }
-  .projectSummary > p, .overlayPresentation .projectSummary > p { font-size: 15px; }
+  .projectSummary > p { font-size: 15px; }
   .displayHeading { margin-bottom: 28px; }
   .displayHeading h2, .process h2 { font-size: 30px; }
   .socialDisplay { flex-direction: column; gap: 24px; align-items: center; }
@@ -335,7 +332,7 @@
 
 
 @media (min-width: 601px) {
-  .presentation > [data-display="graphic"] {
+  .projectWorks > [data-display="graphic"] {
     width: 100%;
     margin-inline: auto;
     container-type: inline-size;
@@ -357,7 +354,7 @@
 }
 
 
-.presentation > :is([data-display="branding"], [data-display="packaging"]) {
+.projectWorks > :is([data-display="branding"], [data-display="packaging"]) {
   width: 100%;
   min-width: 0;
   container-type: inline-size;
@@ -398,4 +395,14 @@
 @media (min-width: 601px) {
   .presentation[data-project-category="branding"] .brandGrid,
   .presentation[data-project-category="branding"] .brandRow { gap: 12px; }
+}
+
+
+.projectWorks { min-width: 0; }
+@media (min-width: 601px) {
+  .projectPage[data-web-overview] .projectWorks {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+  }
 }
