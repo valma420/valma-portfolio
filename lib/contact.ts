@@ -1,7 +1,9 @@
 import { createHmac } from "node:crypto";
+import { checkBotId } from "botid/server";
 import { z } from "zod";
 
 const recipient = "vm.valentinamasso@gmail.com";
+const previewRecipient = "delivered@resend.dev";
 const bodyLimit = 32 * 1024;
 const singleLine = /^[^\u0000-\u001f\u007f]*$/;
 const contactSchema = z.object({
@@ -14,7 +16,7 @@ const contactSchema = z.object({
   submissionId: z.uuid().optional(),
 });
 
-type ResultCode = "sent" | "invalid" | "forbidden" | "too_large" | "unsupported" | "limited" | "unavailable" | "uncertain";
+type ResultCode = "sent" | "invalid" | "forbidden" | "blocked" | "too_large" | "unsupported" | "limited" | "unavailable" | "uncertain";
 type Language = "es" | "en";
 
 const messages: Record<Language, Record<ResultCode, string>> = {
@@ -22,6 +24,7 @@ const messages: Record<Language, Record<ResultCode, string>> = {
     sent: "Tu mensaje fue enviado. Gracias por escribir.",
     invalid: "Revisá los campos del formulario e intentá nuevamente.",
     forbidden: "Abrí el formulario desde este sitio para enviar tu mensaje.",
+    blocked: "No pudimos verificar este envío. Tus datos siguen en el formulario para reintentar, o podés escribir por email.",
     too_large: "El mensaje supera el tamaño permitido. Acortalo e intentá nuevamente.",
     unsupported: "Usá el formulario de contacto para enviar tu mensaje.",
     limited: "Se alcanzó el límite de envíos. Esperá un minuto e intentá nuevamente.",
@@ -32,6 +35,7 @@ const messages: Record<Language, Record<ResultCode, string>> = {
     sent: "Your message has been sent. Thank you for getting in touch.",
     invalid: "Check the form fields and try again.",
     forbidden: "Open the contact form on this website to send your message.",
+    blocked: "We could not verify this submission. Your details remain in the form to retry, or you can email us.",
     too_large: "The message exceeds the size limit. Shorten it and try again.",
     unsupported: "Use the contact form to send your message.",
     limited: "The sending limit has been reached. Wait a minute and try again.",
@@ -110,7 +114,7 @@ function sameOrigin(request: Request) {
   }
 }
 
-export async function handleContact(request: Request) {
+export async function handleContact(request: Request, verifyBot: () => Promise<{ isBot: boolean }> = () => checkBotId({ advancedOptions: { checkLevel: "basic" } })) {
   if (!sameOrigin(request)) return result(request, 403, "forbidden");
   const mediaType = request.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase();
   if (mediaType !== "application/x-www-form-urlencoded") return result(request, 415, "unsupported");
@@ -137,6 +141,11 @@ export async function handleContact(request: Request) {
   });
   if (!parsed.success) return result(request, 400, "invalid", language);
   const data = parsed.data;
+  try {
+    if ((await verifyBot()).isBot) return result(request, 403, "blocked", language);
+  } catch {
+    return result(request, 503, "blocked", language);
+  }
   if (data.website.trim()) return result(request, 200, "sent", language);
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -147,7 +156,7 @@ export async function handleContact(request: Request) {
   const name = [data.firstName, data.lastName].filter(Boolean).join(" ");
   const mail = {
     from: `VALMA <web@${domain}>`,
-    to: [recipient],
+    to: [process.env.VERCEL_ENV === "preview" ? previewRecipient : recipient],
     reply_to: data.email,
     subject: "Consulta de diseño / VALMA",
     text: `Consulta desde valmagraphic.com\n\nNombre: ${name}\nEmail: ${data.email}\n\nMensaje:\n${data.message}`,
