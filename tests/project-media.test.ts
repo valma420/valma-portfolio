@@ -196,3 +196,13 @@ test("UX/UI projects have distinct covers and the VNT website has its own case",
   assert.equal(web.media.webPreview.sections[0]?.path, "/es");
   assert.ok(all.some(item => item.slug === "vnt-agencia" && item.category === "branding"));
 });
+
+test("Argen Pel contact is a read-only web preview with two screenshots", async () => {
+  const argen = (await projects).find(item => item.slug === "argenpel");
+  assert.ok(argen?.category === "ux-ui" && argen.media.webPreview);
+  const web = argen.media.webPreview;
+  assert.equal(web.contactPath, "/contacto");
+  const capture = web.sections.find(section => section.path === web.contactPath);
+  assert.equal(capture?.desktop.src, "/projects/argenpel/tour-contact-desktop.webp");
+  assert.equal(capture?.mobile.src, "/projects/argenpel/tour-contact.webp");
+});

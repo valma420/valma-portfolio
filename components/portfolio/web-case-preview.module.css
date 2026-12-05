@@ -4,11 +4,13 @@
 .external { flex: none; font: 12px/1.5 var(--font-code), monospace; text-transform: uppercase; letter-spacing: .035em; border: 1px solid currentColor; border-radius: 4px; color: inherit; background: transparent; text-decoration: none; padding: 10px 13px; white-space: nowrap; }
 .external:hover { background: var(--sky); color: #252222; }
 .external:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+.previewControls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.previewControls p { font-size: 13px; margin: 0; }
 .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.controls button, .devices figcaption { font: 12px/1.5 var(--font-code), monospace; text-transform: uppercase; letter-spacing: .035em; }
-.controls button { border: 1px solid currentColor; border-radius: 4px; color: inherit; background: transparent; text-decoration: none; padding: 10px 13px; cursor: pointer; }
-.controls button[aria-pressed="true"] { background: var(--sky); color: #252222; }
-.controls button:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+:is(.controls, .previewControls) button, .devices figcaption { font: 12px/1.5 var(--font-code), monospace; text-transform: uppercase; letter-spacing: .035em; }
+:is(.controls, .previewControls) button { border: 1px solid currentColor; border-radius: 4px; color: inherit; background: transparent; text-decoration: none; padding: 10px 13px; cursor: pointer; }
+:is(.controls, .previewControls) button[aria-pressed="true"] { background: var(--sky); color: #252222; }
+:is(.controls, .previewControls) button:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
 .devices { display: grid; grid-template-columns: minmax(0, 3.1fr) minmax(0, 1fr); gap: clamp(12px, 3cqw, 45px); align-items: center; }
 .devices figure { min-width: 0; margin: 0; }
 .devices figcaption { margin-bottom: 9px; }
