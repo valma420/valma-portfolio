@@ -173,7 +173,7 @@ const mobileArtworkSpans: Partial<Record<string, number[]>> = {
   "el-faraon-branding": [16, 8, 15, 9, 5, 5, 5, 5, 4],
   "vnt-agencia": [14, 10, 17, 7, 7, 6, 4, 7],
   "mulholland-dr": [16, 8],
-  "kit-esoterico": [24, 12, 12, 10, 14, 24],
+  "kit-esoterico": [12, 12, 12, 12, 12, 12],
   "press-kit-milo-j": [8, 8, 8, 8, 8, 8],
 };
 
@@ -185,11 +185,7 @@ function ArtworkRows({ items, language, slug }: { items: ArtworkTile[]; language
     const row = item.row ?? Math.floor(i / 3) + 1;
     rows.set(row, [...(rows.get(row) ?? []), i]);
   });
-  const widthPerHeight = 1 / [...rows.values()].reduce((height, indices) => {
-    const rowRatio = indices.reduce((width, i) => width + mediaAspectRatio(items[i]), 0);
-    return height + 1 / rowRatio;
-  }, 0);
-  return <div className={s.brandGrid} style={{ "--artwork-width-per-height": widthPerHeight } as CSSProperties} data-mobile-mosaic={mobileSpans ? true : undefined} data-artwork-pair={slug === "mulholland-dr" ? "" : undefined} data-artwork-strip={slug === "press-kit-milo-j" ? "" : undefined}>
+  return <div className={s.brandGrid} data-mobile-mosaic={mobileSpans ? true : undefined} data-artwork-pair={slug === "mulholland-dr" ? "" : undefined}>
       {[...rows].sort(([a], [b]) => a - b).map(([row, indices]) => <div className={s.brandRow} key={row} style={items[indices[0]].rowWidth ? { maxWidth: items[indices[0]].rowWidth, marginInline: "auto", width: "100%" } : undefined}>
         {indices.map(i => {
           const item = items[i];
