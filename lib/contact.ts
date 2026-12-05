@@ -114,7 +114,10 @@ function sameOrigin(request: Request) {
   }
 }
 
-export async function handleContact(request: Request, verifyBot: () => Promise<{ isBot: boolean }> = () => checkBotId({ advancedOptions: { checkLevel: "basic" } })) {
+export async function handleContact(
+  request: Request,
+  verifyBot: () => Promise<unknown> = () => checkBotId({ advancedOptions: { checkLevel: "basic" } }),
+) {
   if (!sameOrigin(request)) return result(request, 403, "forbidden");
   const mediaType = request.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase();
   if (mediaType !== "application/x-www-form-urlencoded") return result(request, 415, "unsupported");
@@ -142,7 +145,12 @@ export async function handleContact(request: Request, verifyBot: () => Promise<{
   if (!parsed.success) return result(request, 400, "invalid", language);
   const data = parsed.data;
   try {
-    if ((await verifyBot()).isBot) return result(request, 403, "blocked", language);
+    const verdict = await verifyBot();
+    const isBot = typeof verdict === "object" && verdict !== null && "isBot" in verdict
+      ? verdict.isBot
+      : undefined;
+    if (isBot === true) return result(request, 403, "blocked", language);
+    if (isBot !== false) return result(request, 503, "blocked", language);
   } catch {
     return result(request, 503, "blocked", language);
   }
