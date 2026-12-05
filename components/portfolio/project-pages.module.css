@@ -406,3 +406,67 @@
     min-height: 0;
   }
 }
+
+/* The record dialog uses the project’s own composition at a smaller scale. */
+.presentation[data-record-preview] {
+  display: grid;
+  grid-template-rows: auto minmax(165px, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+.presentation[data-record-preview] .projectIntro {
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  width: 100%;
+  gap: 16px;
+  padding: 0;
+  margin: 0 0 9px;
+}
+.presentation[data-record-preview] .projectIntro .projectSummary > p { font-size: 14px; }
+.presentation[data-record-preview] .projectDetails dd { font-size: 12px; }
+.presentation[data-record-preview] .projectDetails dt { font-size: 10px; }
+.presentation[data-record-preview] .projectDetails dl { gap: 8px; }
+.presentation[data-record-preview] .projectWorks {
+  container-type: size;
+  display: grid;
+  align-items: center;
+  min-height: 0;
+}
+.presentation[data-record-preview] .projectWorks > :is([data-display="social"], [data-display="branding"], [data-display="graphic"]) { width: 100%; }
+.presentation[data-record-preview] .socialDisplay[data-paired="true"] {
+  flex-direction: row;
+  align-items: start;
+  gap: clamp(8px, 3cqw, 30px);
+}
+.presentation[data-record-preview] .displayHeading { margin: 0 0 8px; }
+.presentation[data-record-preview] .displayHeading h2 { font-size: clamp(17px, 2.4cqw, 27px); }
+.presentation[data-record-preview] .feed { width: min(62cqw, max(114px, calc((100cqh - 44px) * .79))); }
+.presentation[data-record-preview] .storyColumn { width: min(32cqw, max(75px, calc((100cqh - 94px) * .53))); }
+.presentation[data-record-preview] .phone.socialPhone { padding-block: 15px; }
+.presentation[data-record-preview] .phoneNotch { top: 4px; height: 5px; }
+.presentation[data-record-preview] .controls { margin-top: 6px; gap: 7px; }
+.presentation[data-record-preview] .controls button { min-width: 32px; min-height: 32px; }
+.presentation[data-record-preview] .brandGrid {
+  width: min(100%, max(160px, calc((100cqh - 18px) * var(--record-sheet-ratio))));
+  margin-inline: auto;
+}
+.presentation[data-record-preview] .brandGrid, .presentation[data-record-preview] .brandRow { gap: clamp(5px, 1cqw, 14px); }
+@media (max-width: 600px) {
+  .presentation[data-record-preview] .projectWorks { align-items: start; }
+
+  .presentation[data-record-preview] .projectIntro { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .presentation[data-record-preview] .projectIntro .projectSummary > p { font-size: 12px; }
+  .presentation[data-record-preview] .projectDetails dl > div { padding-block: 2px; }
+  .presentation[data-record-preview] .projectDetails { gap: 0; }
+  .presentation[data-record-preview] .brandGrid[data-mobile-mosaic] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .presentation[data-record-preview] .brandGrid .brandRow { display: flex; }
+  .presentation[data-record-preview] .brandGrid .brandTile {
+    height: auto;
+    margin: 0;
+    padding-bottom: 0;
+    aspect-ratio: var(--artwork-ratio);
+  }
+  .presentation[data-record-preview] .brandGrid .brandTile::before { display: none; }
+}

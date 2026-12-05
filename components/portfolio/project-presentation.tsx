@@ -186,7 +186,9 @@ function ArtworkRows({ items, language, slug }: { items: ArtworkTile[]; language
     const row = item.row ?? Math.floor(i / 3) + 1;
     rows.set(row, [...(rows.get(row) ?? []), i]);
   });
-  return <div className={s.brandGrid} data-mobile-mosaic={mobileSpans ? true : undefined} data-artwork-pair={slug === "mulholland-dr" ? "" : undefined}>
+  const sheetRatio = 1 / [...rows.values()].reduce((height, indices) =>
+    height + 1 / indices.reduce((sum, i) => sum + mediaAspectRatio(items[i]), 0), 0);
+  return <div className={s.brandGrid} style={{ "--record-sheet-ratio": sheetRatio } as CSSProperties} data-mobile-mosaic={mobileSpans ? true : undefined} data-artwork-pair={slug === "mulholland-dr" ? "" : undefined}>
       {[...rows].sort(([a], [b]) => a - b).map(([row, indices]) => <div className={s.brandRow} key={row} style={items[indices[0]].rowWidth ? { maxWidth: items[indices[0]].rowWidth, marginInline: "auto", width: "100%" } : undefined}>
         {indices.map(i => {
           const item = items[i];
@@ -262,7 +264,7 @@ function GraphicDisplay({ entry, language }: { entry: ProjectEntry; language: La
   </section>;
 }
 
-export function ProjectPresentation({ entry, language }: { entry: ProjectEntry; language: Language }) {
+export function ProjectPresentation({ entry, language, recordPreview = false }: { entry: ProjectEntry; language: Language; recordPreview?: boolean }) {
   const es = language === "es";
   const copy = entry.project?.translations[language];
   const details = copy?.details ?? [];
@@ -273,10 +275,10 @@ export function ProjectPresentation({ entry, language }: { entry: ProjectEntry; 
   const suppliedWeb = entry.project?.category === "ux-ui" && Boolean(entry.project.media.webPreview);
   const suppliedGraphic = entry.project?.category === "graphic-systems" && entry.project.media.pieces.every(item => item.src && item.width && item.height);
   const compact = entry.category === "social-media" || entryPresentation(entry) === "mosaic" || Boolean(packaging) || suppliedGraphic || suppliedUx || suppliedWeb;
-  return <ProjectMediaGallery items={projectMedia(entry, language)} language={language}><article className={s.presentation} data-project-category={entry.category} data-presentation={entryPresentation(entry)}>
-    <p className={s.discipline}>{disciplineNames[entry.category][language]}{entry.project ? ` / ${projectPeriod(entry.project)}` : ""}</p>
+  return <ProjectMediaGallery items={projectMedia(entry, language)} language={language}><article className={s.presentation} data-record-preview={recordPreview ? "" : undefined} data-project-category={entry.category} data-presentation={entryPresentation(entry)}>
+    {!recordPreview && <p className={s.discipline}>{disciplineNames[entry.category][language]}{entry.project ? ` / ${projectPeriod(entry.project)}` : ""}</p>}
     <header className={s.projectIntro}><div className={s.projectDetails}>
-      <h1><RevealText block><FittedText>{entryTitle(entry, language)}</FittedText></RevealText></h1>
+      {!recordPreview && <h1><RevealText block><FittedText>{entryTitle(entry, language)}</FittedText></RevealText></h1>}
       {details.length > 0 && <dl {...credits}>{details.map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{(() => {
         const items = /^(rol|role|entregables|deliverables)$/i.test(detail.label)
           ? detail.value.split(/\s*·\s*/).map(item => item.trim()).filter(Boolean)
@@ -291,9 +293,9 @@ export function ProjectPresentation({ entry, language }: { entry: ProjectEntry; 
     {packaging && <PackagingPresentation language={language} />}
     {entry.category === "social-media" && <SocialDisplay entry={entry} language={language} />}
     {entry.category === "branding" && !packaging && <BrandDisplay entry={entry} language={language} />}
-    {entry.category === "ux-ui" && (entry.project?.category === "ux-ui" && suppliedUx ? <UxCaseStudy project={entry.project} language={language} /> : entry.project?.category === "ux-ui" && suppliedWeb ? <WebCasePreview project={entry.project} language={language} allowLive /> : <UxDisplay entry={entry} language={language} />)}
+    {entry.category === "ux-ui" && (entry.project?.category === "ux-ui" && suppliedUx ? <UxCaseStudy project={entry.project} language={language} /> : entry.project?.category === "ux-ui" && suppliedWeb ? <WebCasePreview project={entry.project} language={language} allowLive={!recordPreview} /> : <UxDisplay entry={entry} language={language} />)}
     {entry.category === "graphic-systems" && <GraphicDisplay entry={entry} language={language} />}
-    {!compact && <section className={s.process}><h2>{es ? "Detrás del proyecto" : "Behind the project"}</h2><div>{(es ? ["Punto de partida", "Decisiones de diseño", "Resultado"] : ["Starting point", "Design decisions", "Outcome"]).map(title => <div key={title}><h3>{title}</h3><p>{es ? "Texto del caso por completar." : "Case text to complete."}</p></div>)}</div></section>}
+    {!compact && !recordPreview && <section className={s.process}><h2>{es ? "Detrás del proyecto" : "Behind the project"}</h2><div>{(es ? ["Punto de partida", "Decisiones de diseño", "Resultado"] : ["Starting point", "Design decisions", "Outcome"]).map(title => <div key={title}><h3>{title}</h3><p>{es ? "Texto del caso por completar." : "Case text to complete."}</p></div>)}</div></section>}
     </ScrollReveal>
   </article></ProjectMediaGallery>;
 }
