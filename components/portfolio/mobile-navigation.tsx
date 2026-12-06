@@ -69,7 +69,10 @@ export function MobileNavigation({ language, onLanguageChange, homePage }: { lan
     <details className={s.menu} ref={menu} onToggle={event => { if (event.currentTarget.open) setShowHint(false); }}>
       <summary aria-label={es ? "Abrir menú de navegación" : "Open navigation menu"}><Image src="/assets/mobile/menu.svg" width={18} height={12} alt="" /></summary>
       <nav className={s.panel} aria-label={es ? "Navegación mobile" : "Mobile navigation"}>
-        {(Object.keys(disciplineNames) as ProjectCategory[]).map(category => <Link className={s.discipline} key={category} href={`/trabajos/${category}`} onClick={close}>{disciplineNames[category][language]}</Link>)}
+        <div className={s.workGroup} role="group" aria-labelledby="mobile-work-heading">
+          <p className={s.workHeading} id="mobile-work-heading">{es ? "Mis trabajos" : "My Work"}</p>
+          {(Object.keys(disciplineNames) as ProjectCategory[]).map(category => <Link className={s.discipline} key={category} href={`/trabajos/${category}`} onClick={close}>{disciplineNames[category][language]}</Link>)}
+        </div>
         <Link href="/#about" onClick={close}>The Designer</Link>
         <Link href="/contacto" onClick={close}>{es ? "Contacto" : "Contact"}</Link>
         <button type="button" onClick={() => { onLanguageChange(); close(); }} aria-label={es ? "Cambiar el idioma a inglés" : "Switch language to Spanish"}>{es ? "English" : "Español"}</button>

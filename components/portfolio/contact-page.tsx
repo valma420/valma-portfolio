@@ -1,5 +1,6 @@
 "use client";
 
+import { DiagonalArrow } from "./diagonal-arrow";
 import { useRef, useState, type FormEvent } from "react";
 import { SiteNavigation } from "./site-navigation";
 import { RevealText, useScrollReveal } from "./scroll-reveal";
@@ -96,9 +97,9 @@ export function ContactPage() {
           <a className={s.mail} href={`mailto:${email}`}>{email}</a>
           <p>Buenos Aires, Argentina</p>
           <nav aria-label={es ? "Redes sociales" : "Social links"}>
-            <a href="https://www.instagram.com/_vm.diseno_/" target="_blank" rel="noreferrer">Instagram ↗</a>
-            <a href="https://www.behance.net/valentinamasso1" target="_blank" rel="noreferrer">Behance ↗</a>
-            <a href="https://www.linkedin.com/in/valentina-masso/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://www.instagram.com/_vm.diseno_/" target="_blank" rel="noreferrer">Instagram <DiagonalArrow /></a>
+            <a href="https://www.behance.net/valentinamasso1" target="_blank" rel="noreferrer">Behance <DiagonalArrow /></a>
+            <a href="https://www.linkedin.com/in/valentina-masso/" target="_blank" rel="noreferrer">LinkedIn <DiagonalArrow /></a>
           </nav>
         </aside>
         <form {...contactForm} action="/api/contact" method="post" onSubmit={submitMessage} aria-busy={sending}>

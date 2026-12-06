@@ -17,6 +17,8 @@
   }
   .panel { position: fixed; top: 66px; right: 20px; width: min(350px, calc(100vw - 40px)); max-height: calc(100svh - 86px); overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding: 20px; background: var(--cement); border: 1px solid #f2efeb44; box-shadow: 0 12px 30px #0006; font: 14px/1.5 var(--font-code), monospace; text-transform: uppercase; }
   .panel a, .panel button { display: block; padding: 10px 0; color: var(--cream); text-decoration: none; text-align: left; }
+  .workHeading { margin: 0 0 3px; color: var(--cream); }
+  .workGroup { margin-bottom: 3px; }
   .panel .discipline { padding: 6px 0 6px 16px; color: var(--sky); font-size: 12px; }
   .panel button { margin-top: 8px; border: 0; border-top: 1px solid #f2efeb44; background: transparent; cursor: pointer; font: inherit; text-transform: inherit; }
   .panel a:hover, .panel button:hover { color: var(--sky); }

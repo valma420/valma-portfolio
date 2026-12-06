@@ -1,5 +1,6 @@
 "use client";
 
+import { DiagonalArrow } from "./diagonal-arrow";
 import Image, { type ImageProps } from "next/image";
 import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
@@ -32,7 +33,7 @@ export function ProjectMedia({ item, className = "", tabIndex, onAspectRatio, in
   const es = gallery?.language === "es";
   if (item.video && inlinePlayback) return <div className={`${s.thumbnail} ${s.inlineVideo} ${className}`}>
     <video key={item.src} src={item.src} poster={item.poster} controls playsInline preload="metadata" aria-label={item.alt} onLoadedMetadata={event => { const video = event.currentTarget; if (video.videoWidth && video.videoHeight) onAspectRatio?.(video.videoWidth / video.videoHeight); }} />
-    <button type="button" className={s.videoExpand} onClick={() => gallery?.open(item.id)} aria-label={`${es ? "Ampliar" : "Enlarge"}: ${item.alt}`}><span aria-hidden="true">↗</span></button>
+    <button type="button" className={s.videoExpand} onClick={() => gallery?.open(item.id)} aria-label={`${es ? "Ampliar" : "Enlarge"}: ${item.alt}`}><DiagonalArrow size={15} /></button>
   </div>;
   return <button type="button" tabIndex={tabIndex} className={`${s.thumbnail} ${className}`} style={item.background ? { backgroundColor: item.background } : undefined} onClick={() => gallery?.open(item.id)} aria-label={`${es ? "Ampliar" : "Enlarge"}: ${item.alt}`}>
     {item.video && !item.poster ? <video src={item.src} preload="metadata" muted playsInline aria-label={item.alt} onLoadedMetadata={event => { const video = event.currentTarget; if (video.videoWidth && video.videoHeight) onAspectRatio?.(video.videoWidth / video.videoHeight); }} /> : <CroppableImage src={item.video ? item.poster! : item.src} alt={item.alt} sizes={sizes} quality={90} unoptimized={item.unoptimized} crop={item.crop} fit={item.fit} onLoad={event => { const image = event.currentTarget; if (image.naturalWidth && image.naturalHeight) onAspectRatio?.(image.naturalWidth / image.naturalHeight); }} />}

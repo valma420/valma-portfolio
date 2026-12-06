@@ -170,12 +170,17 @@ type ArtworkTile = Pick<BrandGalleryImage, "width" | "height" | "row" | "rowWidt
 // Column spans in a 24-column mobile grid. Each visual row fills the width;
 // the desktop row metadata and the artwork's reading order remain unchanged.
 const mobileArtworkSpans: Partial<Record<string, number[]>> = {
-  "akdemia-branding": [8, 4, 12, 16, 8, 6, 5, 7, 6],
-  "el-faraon-branding": [16, 8, 15, 9, 5, 5, 5, 5, 4],
-  "vnt-agencia": [14, 10, 17, 7, 7, 6, 4, 7],
   "mulholland-dr": [16, 8],
   "kit-esoterico": [12, 12, 12, 12, 12, 12],
   "press-kit-milo-j": [8, 8, 8, 8, 8, 8],
+};
+
+// Keep the mobile pairings, but derive each tile's width from its native aspect
+// ratio so every image in the row can meet the same height without cropping.
+const mobileBrandRowCounts: Partial<Record<string, number[]>> = {
+  "akdemia-branding": [3, 2, 4],
+  "el-faraon-branding": [2, 2, 5],
+  "vnt-agencia": [2, 2, 4],
 };
 
 function ArtworkRows({ items, language, slug }: { items: ArtworkTile[]; language: Language; slug: string }) {
@@ -186,9 +191,35 @@ function ArtworkRows({ items, language, slug }: { items: ArtworkTile[]; language
     const row = item.row ?? Math.floor(i / 3) + 1;
     rows.set(row, [...(rows.get(row) ?? []), i]);
   });
+  const counts = mobileBrandRowCounts[slug];
+  const mobileRows: ArtworkTile[][] = [];
+  if (counts?.reduce((sum, count) => sum + count, 0) === items.length) {
+    let offset = 0;
+    for (const count of counts) {
+      mobileRows.push(items.slice(offset, offset + count));
+      offset += count;
+    }
+  }
   const sheetRatio = 1 / [...rows.values()].reduce((height, indices) =>
     height + 1 / indices.reduce((sum, i) => sum + mediaAspectRatio(items[i]), 0), 0);
-  return <div className={s.brandGrid} style={{ "--record-sheet-ratio": sheetRatio } as CSSProperties} data-mobile-mosaic={mobileSpans ? true : undefined} data-artwork-pair={slug === "mulholland-dr" ? "" : undefined}>
+  return <>
+    {mobileRows.length > 0 && <div className={s.mobileBrandGrid}>
+      {mobileRows.map(row => {
+        const total = row.reduce((sum, item) => sum + mediaAspectRatio(item), 0);
+        return <div className={s.mobileBrandRow} key={row[0].key} style={{
+          "--mobile-row-ratio": total,
+          "--mobile-row-gaps": `${(row.length - 1) * 8}px`,
+        } as CSSProperties}>
+          {row.map(item => {
+            const ratio = mediaAspectRatio(item);
+            return <div key={item.key} className={s.mobileBrandTile} style={{ flex: `${ratio} 1 0` }}>
+              <MediaPlaceholder label={item.label} language={language} className={s.brandArtwork} mediaId={item.mediaId} sizes={`${Math.ceil(100 * ratio / total)}vw`} />
+            </div>;
+          })}
+        </div>;
+      })}
+    </div>}
+    <div className={s.brandGrid} data-has-mobile-brand-grid={mobileRows.length > 0 || undefined} style={{ "--record-sheet-ratio": sheetRatio } as CSSProperties} data-mobile-mosaic={mobileSpans ? true : undefined} data-artwork-pair={slug === "mulholland-dr" ? "" : undefined}>
       {[...rows].sort(([a], [b]) => a - b).map(([row, indices]) => <div className={s.brandRow} key={row} style={items[indices[0]].rowWidth ? { maxWidth: items[indices[0]].rowWidth, marginInline: "auto", width: "100%" } : undefined}>
         {indices.map(i => {
           const item = items[i];
@@ -203,7 +234,8 @@ function ArtworkRows({ items, language, slug }: { items: ArtworkTile[]; language
           </div>;
         })}
       </div>)}
-    </div>;
+    </div>
+  </>;
 }
 
 function BrandMosaic({ project, language }: { project: BrandingProject; language: Language }) {

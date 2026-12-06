@@ -1,5 +1,6 @@
 "use client";
 
+import { DiagonalArrow } from "./diagonal-arrow";
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Language, UxUiProject, WebPreviewSection } from "@/lib/projects/types";
@@ -102,7 +103,7 @@ export function WebCasePreview({ project, language, allowLive }: {
     <header className={s.heading}>
       <h2>{showLive ? (es ? "Recorré la web" : "Explore the website") : (es ? "Vistas del sitio" : "Website views")}</h2>
       <a className={s.external} href={siteUrl} target="_blank" rel="noopener noreferrer">
-        {es ? "Abrir sitio real" : "Open live website"} <span aria-hidden="true">↗</span>
+        {es ? "Abrir sitio real" : "Open live website"} <span aria-hidden="true"><DiagonalArrow /></span>
       </a>
     </header>
     {isMobile && <div className={s.controls} role="group" aria-label={es ? "Dispositivo" : "Device"}>

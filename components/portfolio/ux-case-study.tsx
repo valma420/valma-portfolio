@@ -1,5 +1,6 @@
 "use client";
 
+import { DiagonalArrow } from "./diagonal-arrow";
 import type { Language, UxUiProject } from "@/lib/projects/types";
 import { ProjectMedia, useProjectMedia } from "./project-media";
 import s from "./ux-case-study.module.css";
@@ -24,8 +25,8 @@ export function UxCaseStudy({ project, language }: { project: UxUiProject; langu
       {gallery.slice(5).map((item, index) => <div key={item.src} style={{ aspectRatio: `${item.width} / ${item.height}` }}><Artwork index={index + 5} sizes="(max-width: 600px) 43vw, 170px" /></div>)}
     </div>
     <nav className={s.links} aria-label={es ? "Enlaces del proyecto" : "Project links"}>
-      {project.media.caseStudyUrl && <a href={project.media.caseStudyUrl} target="_blank" rel="noreferrer">{es ? "Ver proyecto completo" : "View full project"} ↗</a>}
-      {project.media.prototypeUrl && <a href={project.media.prototypeUrl} target="_blank" rel="noreferrer">{es ? "Abrir prototipo" : "Open prototype"} ↗</a>}
+      {project.media.caseStudyUrl && <a href={project.media.caseStudyUrl} target="_blank" rel="noreferrer">{es ? "Ver proyecto completo" : "View full project"} <DiagonalArrow /></a>}
+      {project.media.prototypeUrl && <a href={project.media.prototypeUrl} target="_blank" rel="noreferrer">{es ? "Abrir prototipo" : "Open prototype"} <DiagonalArrow /></a>}
     </nav>
   </section>;
 }

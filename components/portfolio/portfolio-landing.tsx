@@ -1,5 +1,6 @@
 "use client";
 
+import { DiagonalArrow } from "./diagonal-arrow";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
@@ -277,7 +278,7 @@ function SocialFeed({ project, onOpen }: { project: SocialMediaProject; onOpen: 
       <div className={styles.feedTrack}>
         {[0, 1].map((sequence) => (
           <div className={styles.feedSequence} aria-hidden={sequence === 1} key={sequence}>
-            {feed.map((src, index) => <button className={styles.feedPost} type="button" tabIndex={sequence === 1 ? -1 : 0} onClick={() => openPost(index)} aria-label={`${isSpanish ? "Ampliar posteo" : "Open post"} ${index + 1} ${isSpanish ? "de" : "by"} ${project.client}`} key={`${sequence}-${src}`}><Image src={src} fill sizes="(max-width: 700px) 31vw, 230px" alt={sequence === 0 ? copy.feedAlts?.[index] ?? "" : ""} /><span aria-hidden="true">↗</span></button>)}
+            {feed.map((src, index) => <button className={styles.feedPost} type="button" tabIndex={sequence === 1 ? -1 : 0} onClick={() => openPost(index)} aria-label={`${isSpanish ? "Ampliar posteo" : "Open post"} ${index + 1} ${isSpanish ? "de" : "by"} ${project.client}`} key={`${sequence}-${src}`}><Image src={src} fill sizes="(max-width: 700px) 31vw, 230px" alt={sequence === 0 ? copy.feedAlts?.[index] ?? "" : ""} /><span aria-hidden="true"><DiagonalArrow /></span></button>)}
           </div>
         ))}
       </div>
@@ -343,7 +344,7 @@ function ProductPrototype({ project }: { project: UxUiProject }) {
   return (
     <div className={styles.prototypeArea}>
       <div className={styles.prototypeHeading}>
-        {project.externalUrl ? <a className={styles.fullProjectLink} href={project.externalUrl} target="_blank" rel="noreferrer">{isSpanish ? "VER PROYECTO COMPLETO" : "VIEW FULL PROJECT"} ↗</a> : null}
+        {project.externalUrl ? <a className={styles.fullProjectLink} href={project.externalUrl} target="_blank" rel="noreferrer">{isSpanish ? "VER PROYECTO COMPLETO" : "VIEW FULL PROJECT"} <DiagonalArrow /></a> : null}
       </div>
       <div className={styles.devicePair}>
         <div className={styles.desktopComputer}><PrototypeDevice project={project} screen={screen} onNext={() => move(1)} /></div>
@@ -399,7 +400,7 @@ function BrandingSection({ project, projects, onSelect }: { project: BrandingPro
         </div>
         <div className={styles.brandMosaicViewport} aria-label={`${isSpanish ? "Piezas de la identidad visual de" : "Visual identity pieces by"} ${project.client}`}>
           <div className={styles.brandMosaic}>
-            {project.media.gallery.map((slide, index) => <button className={`${styles.brandTile} ${slide.fit === "contain" ? styles.brandTileContain : ""}`} type="button" onClick={() => setLightboxIndex(index)} aria-label={`${isSpanish ? "Ampliar" : "Open"} ${galleryAlts[index]}`} key={slide.src}><Image src={slide.src} fill sizes="(max-width: 700px) 88vw, 760px" alt={galleryAlts[index] ?? ""} /><span aria-hidden="true">↗</span></button>)}
+            {project.media.gallery.map((slide, index) => <button className={`${styles.brandTile} ${slide.fit === "contain" ? styles.brandTileContain : ""}`} type="button" onClick={() => setLightboxIndex(index)} aria-label={`${isSpanish ? "Ampliar" : "Open"} ${galleryAlts[index]}`} key={slide.src}><Image src={slide.src} fill sizes="(max-width: 700px) 88vw, 760px" alt={galleryAlts[index] ?? ""} /><span aria-hidden="true"><DiagonalArrow /></span></button>)}
           </div>
         </div>
       </article>
@@ -610,7 +611,7 @@ export function PortfolioLanding({ projects }: { projects: PortfolioProject[] })
           </div>
           <div className={styles.contactAction}>
             <p>{isSpanish ? "Contame sobre tu proyecto, tus objetivos y qué necesitás comunicar. Pensemos juntos una solución visual con identidad." : "Tell me about your project, your goals and what you need to communicate. Let’s shape a visual solution with a clear identity."}</p>
-            <a className={styles.contactCta} href="mailto:vm.valentinamasso@gmail.com?subject=Nuevo%20proyecto%20para%20VALMA">{isSpanish ? "HABLEMOS" : "LET’S TALK"}<span aria-hidden="true">↗</span></a>
+            <a className={styles.contactCta} href="mailto:vm.valentinamasso@gmail.com?subject=Nuevo%20proyecto%20para%20VALMA">{isSpanish ? "HABLEMOS" : "LET’S TALK"}<span aria-hidden="true"><DiagonalArrow /></span></a>
           </div>
         </div>
         <footer className={styles.contactFooter}>

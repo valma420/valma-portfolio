@@ -1,5 +1,6 @@
 "use client";
 
+import { DiagonalArrow } from "./diagonal-arrow";
 import Link from "next/link";
 import { useState } from "react";
 import type { PortfolioProject, ProjectCategory } from "@/lib/projects/types";
@@ -45,7 +46,7 @@ export function RecordPortfolio({ projects }: { projects: PortfolioProject[] }) 
         <div className={styles.footerIntro}><p>{es ? "¿Tenés una idea en mente?" : "Have an idea in mind?"}</p></div>
         <h2 id="contact-title"><Link className={styles.email} href="/contacto"><RevealText>{es ? "Hablemos" : "Let’s talk"}</RevealText><span className={styles.contactArrow} aria-hidden="true" /></Link></h2>
         <div className={styles.footerSpacer} aria-hidden="true" />
-        <div className={styles.footerLinks}><a className={styles.footerMail} href="mailto:vm.valentinamasso@gmail.com">vm.valentinamasso@gmail.com</a><nav aria-label={es ? "Redes sociales" : "Social links"}><a href="https://www.instagram.com/_vm.diseno_/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://www.behance.net/valentinamasso1" target="_blank" rel="noreferrer">Behance ↗</a><a href="https://www.linkedin.com/in/valentina-masso/" target="_blank" rel="noreferrer">LinkedIn ↗</a></nav></div>
+        <div className={styles.footerLinks}><a className={styles.footerMail} href="mailto:vm.valentinamasso@gmail.com">vm.valentinamasso@gmail.com</a><nav aria-label={es ? "Redes sociales" : "Social links"}><a href="https://www.instagram.com/_vm.diseno_/" target="_blank" rel="noreferrer">Instagram <DiagonalArrow /></a><a href="https://www.behance.net/valentinamasso1" target="_blank" rel="noreferrer">Behance <DiagonalArrow /></a><a href="https://www.linkedin.com/in/valentina-masso/" target="_blank" rel="noreferrer">LinkedIn <DiagonalArrow /></a></nav></div>
       </footer>
       {openProject && <ProjectCase key={openProject.slug} project={openProject} language={language} onClose={() => setOpenProject(null)} />}
     </main>

@@ -224,12 +224,6 @@
     display: block;
     padding-bottom: var(--mobile-artwork-padding);
   }
-  /* Keep the existing width of each tile, then fill the tallest tile's row.
-     The pseudo-element still reserves space before images decode on mobile Safari. */
-  [data-display="branding"] .brandGrid[data-mobile-mosaic] { align-items: stretch; }
-  [data-display="branding"] .brandGrid[data-mobile-mosaic] .brandArtwork > img {
-    object-fit: cover !important;
-  }
   .mosaicTall { width: 280px; }
   .mosaicTile { width: 210px; }
   .brandFoundation { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 48px; }
@@ -367,14 +361,6 @@
   .packagingTop { grid-column: 1; grid-row: 1 / span 2; }
   .packagingShots, .packagingLineup { grid-column: 2; }
 }
-@media (max-width: 600px) {
-  [data-display="branding"] .brandGrid[data-mobile-mosaic] .brandTile::before {
-    padding-bottom: min(var(--mobile-artwork-padding), 100px);
-  }
-  [data-display="branding"] .brandGrid[data-mobile-mosaic] .brandArtwork > img {
-    object-fit: contain !important;
-  }
-}
 
 
 @media (max-width: 600px) {
@@ -469,4 +455,54 @@
     aspect-ratio: var(--artwork-ratio);
   }
   .presentation[data-record-preview] .brandGrid .brandTile::before { display: none; }
+}
+
+
+.mobileBrandGrid { display: none; }
+@media (max-width: 600px) {
+  /* Keep Slow Kale's editorial grouping: the stack acts as one column,
+     the three photos share a row, and the lineup gets the whole width. */
+  .presentation:not([data-record-preview]) .packagingGallery {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .presentation:not([data-record-preview]) .packagingTop {
+    --stack-ratio: .84441;
+    --top-ratio: 2.39909;
+    --top-height: calc((100cqw - 16px + 8px * var(--stack-ratio)) / var(--top-ratio));
+    grid-template-columns: calc((var(--top-height) - 8px) * var(--stack-ratio)) .62776fr .92631fr;
+    height: var(--top-height);
+    gap: 8px;
+    aspect-ratio: auto;
+  }
+  .presentation:not([data-record-preview]) .packagingStack {
+    grid-template-rows: 284fr 950fr;
+    gap: 8px;
+  }
+  .presentation:not([data-record-preview]) .packagingShots {
+    grid-template-columns: minmax(0, .77995fr) minmax(0, .48546fr) minmax(0, .75916fr);
+    height: calc((100cqw - 16px) / 2.02457);
+    gap: 8px;
+    aspect-ratio: auto;
+  }
+  .presentation:not([data-record-preview]) .brandGrid[data-has-mobile-brand-grid] { display: none; }
+  .presentation:not([data-record-preview]) .mobileBrandGrid {
+    display: grid;
+    container-type: inline-size;
+    width: 100%;
+    gap: 8px;
+  }
+  .mobileBrandRow {
+    display: flex;
+    gap: 8px;
+    height: calc((100cqw - var(--mobile-row-gaps)) / var(--mobile-row-ratio));
+  }
+  .mobileBrandTile { min-width: 0; }
+  .mobileBrandTile .brandArtwork {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
 }

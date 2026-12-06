@@ -1,5 +1,6 @@
 "use client";
 
+import { DiagonalArrow } from "./diagonal-arrow";
 import Image from "next/image";
 import Link from "next/link";
 import { ProjectPresentation } from "./project-presentation";
@@ -52,6 +53,6 @@ export function ProjectCase({ project, onClose, language = "en" }: { project: Po
     <div className={`${styles.caseContent} ${styles.caseOverview}`}>
       <ProjectPresentation entry={{ slug: project.slug, category: project.category, position: 1, project }} language={language} recordPreview />
     </div>
-    <footer className={styles.caseControls}><Link href={`/trabajos/${project.category}/${project.slug}`}>{es ? "Abrir página del proyecto" : "Open project page"} ↗</Link></footer>
+    <footer className={styles.caseControls}><Link href={`/trabajos/${project.category}/${project.slug}`}>{es ? "Abrir página del proyecto" : "Open project page"} <DiagonalArrow /></Link></footer>
   </dialog>;
 }
