@@ -506,3 +506,20 @@
     background: transparent;
   }
 }
+
+/* Short reel rows keep the visual size of the same shared four-column layout. */
+.presentation[data-project-category="social-media"] .phoneRow[data-centered-reels] {
+  width: min(100%, calc((100% + 1.616cqw) * var(--reel-count) / 4 - 1.616cqw));
+  margin-inline: auto;
+}
+.presentation[data-project-category="social-media"] .phoneRow[data-centered-reels]:not(.mixedReelRow) {
+  grid-template-columns: repeat(var(--reel-count), minmax(0, 1fr));
+}
+@media (max-width: 600px) {
+  .presentation[data-project-category="social-media"] .phoneRow[data-centered-reels] {
+    width: min(100%, calc(180px * var(--reel-count) + 16px * (var(--reel-count) - 1)));
+  }
+  .presentation[data-project-category="social-media"] .phoneRow.mixedReelRow[data-centered-reels] {
+    grid-template-columns: var(--reel-columns);
+  }
+}

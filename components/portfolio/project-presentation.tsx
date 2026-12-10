@@ -84,16 +84,20 @@ function PhoneGallery({ labels, language, video = false, ux = false, mediaPrefix
   const autoAdvancing = useStoryPlayback(galleryRef, mediaPrefix === "story" && lastIndex > 0, index, advance, videoPlaying);
   const shown = columns.slice(index, index + visible);
   const stacked = columns.some(group => group.length > 1);
-  const rowStyle = stacked ? {
+  const centeredReels = mediaPrefix === "reel" && labels.length < 4;
+  const rowStyle = stacked || centeredReels ? {
+    ...(centeredReels ? { "--reel-count": shown.length } : {}),
+    ...(stacked ? {
     "--reel-columns": shown.map(group => group.length > 1 ? "minmax(0, 1.65fr)" : "minmax(0, 1fr)").join(" "),
     "--reel-mobile-columns": shown.map(group => group.length > 1 ? "minmax(264px, 1.65fr)" : "minmax(160px, 1fr)").join(" "),
+    } : {}),
   } as CSSProperties : undefined;
   const move = (by: number) => {
     setVideoPlaying(false);
     setIndex(value => Math.min(lastIndex, Math.max(0, value + by)));
   };
   return <div className={s.phoneGallery} ref={galleryRef} onPlayCapture={mediaPrefix === "story" ? () => setVideoPlaying(true) : undefined} onPauseCapture={mediaPrefix === "story" ? () => setVideoPlaying(false) : undefined} onEndedCapture={mediaPrefix === "story" ? () => setVideoPlaying(false) : undefined}>
-    <div className={`${s.phoneRow} ${ux ? s.uxPhoneRow : ""} ${stacked ? s.mixedReelRow : ""}`} style={rowStyle} aria-live={autoAdvancing ? "off" : "polite"}>{shown.map(group => group.length > 1
+    <div className={`${s.phoneRow} ${ux ? s.uxPhoneRow : ""} ${stacked ? s.mixedReelRow : ""}`} style={rowStyle} data-centered-reels={centeredReels || undefined} aria-live={autoAdvancing ? "off" : "polite"}>{shown.map(group => group.length > 1
       ? <div key={group.join("-")} className={s.reelStack} data-reel-stack>{group.map(i => <MediaPlaceholder key={i} label={labels[i]} language={language} video mediaId={`${mediaPrefix}-${i}`} inlinePlayback className={s.stackedReel} />)}</div>
       : <PhoneFrame key={mediaPrefix ? `${mediaPrefix}-${group[0]}` : labels[group[0]]} label={labels[group[0]]} language={language} video={video} ux={ux} mediaId={mediaPrefix ? `${mediaPrefix}-${group[0]}` : undefined} />)}</div>
     {lastIndex > 0 && <Controls onMove={move} spread previous={es ? "Pantallas anteriores" : "Previous screens"} next={es ? "Pantallas siguientes" : "Next screens"} previousDisabled={index === 0} nextDisabled={index === lastIndex} autoAdvancing={autoAdvancing} />}

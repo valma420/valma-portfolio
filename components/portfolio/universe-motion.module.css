@@ -1,5 +1,19 @@
-.hero { padding-top: calc(var(--site-nav-top) + 40px + clamp(38px, 5.76vw, 83px)); padding-bottom: clamp(24px, 3vw, 42px); background: transparent; }
-.viewport { width: min(1330px, calc(100% - 2 * clamp(20px, 3.818vw, 55px))); margin-inline: auto; container: universe / inline-size; }
+.hero {
+  /* Fit the entire composition below the fixed navigation, even in short windows. */
+  --hero-top: calc(var(--site-nav-top) + 48px + clamp(12px, 5.2svh, 83px));
+  --hero-bottom: clamp(10px, 2.8svh, 42px);
+  --art-height: max(0px, calc(100svh - var(--hero-top) - var(--hero-bottom)));
+  min-block-size: 100svh;
+  padding-block: var(--hero-top) var(--hero-bottom);
+  display: grid;
+  align-items: center;
+  background: transparent;
+}
+.viewport {
+  width: min(1330px, calc(100% - 2 * clamp(20px, 3.818vw, 55px)), calc(var(--art-height) * 1330 / 611.431));
+  margin-inline: auto;
+  container: universe / inline-size;
+}
 .scene { position: relative; aspect-ratio: 1330 / 611.431; }
 .artwork { position: absolute; inset: 0; overflow: hidden; }
 .metadata { position: absolute; z-index: 4; left: 2.07%; right: 2.94%; top: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--cream); font: 400 clamp(8px, .966cqw, 12.85px)/1.15 var(--font-code), monospace; letter-spacing: .5px; text-transform: uppercase; white-space: nowrap; }
@@ -19,10 +33,10 @@
 .starCrop img { position: absolute; width: 375.36%; height: 312.05%; max-width: none; left: -255.07%; top: -53.01%; pointer-events: none; }
 @media (hover: hover) { .star:hover .starRotate { transform: rotate(5deg); } }
 @media (max-width: 600px) {
-  .hero { padding: 82px 0 4px; background: transparent; }
-  .viewport { width: var(--site-width); }
+  .hero { --hero-top: calc(var(--site-nav-top) + 40px + clamp(8px, 3svh, 30px)); }
+  .viewport { width: min(var(--site-width), calc(var(--art-height) * 349.545 / 574)); }
   .scene { aspect-ratio: 349.545 / 574; }
-  .metadata { top: 2.96167%; left: 2.28869%; width: 97.27%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; font-size: clamp(8px, 3.147cqw, 14px); line-height: 1.3; letter-spacing: .2918px; }
+  .metadata { top: 2.96167%; left: 2.28869%; width: 97.27%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; font-size: clamp(8px, 3.147cqw, 14px); line-height: 1.3; letter-spacing: .2918px; white-space: normal; }
   .metadata p:nth-child(even) { text-align: right; }
   .metadata p:last-child { font-size: inherit; letter-spacing: .2918px; }
   .desktopArtwork { display: none; }

@@ -1,0 +1,71 @@
+{
+  "slug": "aleatur",
+  "client": "Aleatur Perfumería",
+  "year": 2026,
+  "category": "social-media",
+  "layout": "feed-and-stories",
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "rail": {
+    "size": "wide",
+    "cover": "/projects/aleatur/cover.webp"
+  },
+  "presentation": "posts-stories-reels",
+  "covers": {
+    "grid": {
+      "src": "/projects/aleatur/cover.webp"
+    }
+  },
+  "media": {
+    "feed": [
+      "/projects/aleatur/post-01.webp",
+      "/projects/aleatur/post-02.webp",
+      "/projects/aleatur/post-03.webp",
+      "/projects/aleatur/post-04.webp",
+      "/projects/aleatur/post-05.webp",
+      "/projects/aleatur/post-06.webp",
+      "/projects/aleatur/post-07.webp",
+      "/projects/aleatur/post-08.webp",
+      "/projects/aleatur/post-09.webp",
+      "/projects/aleatur/post-10.webp",
+      "/projects/aleatur/post-11.webp",
+      "/projects/aleatur/post-12.webp",
+      "/projects/aleatur/post-13.webp",
+      "/projects/aleatur/post-14.webp",
+      "/projects/aleatur/post-15.webp"
+    ],
+    "stories": [
+      "/projects/aleatur/historia-04.webp",
+      "/projects/aleatur/historia-05.webp",
+      "/projects/aleatur/historia-06.webp",
+      "/projects/aleatur/historia-10.webp",
+      "/projects/aleatur/historia-12.webp",
+      "/projects/aleatur/historia-16.webp",
+      "/projects/aleatur/historia-19.webp",
+      "/projects/aleatur/historia-20.webp",
+      "/projects/aleatur/historia-25.webp",
+      "/projects/aleatur/historia-28.webp",
+      "/projects/aleatur/historia-31.webp",
+      "/projects/aleatur/historia-33.webp",
+      "/projects/aleatur/historia-37.webp",
+      "/projects/aleatur/historia-40.webp",
+      "/projects/aleatur/historia-41.webp",
+      "/projects/aleatur/historia-42.webp",
+      "/projects/aleatur/historia-50.webp",
+      "/projects/aleatur/historia-51.webp",
+      "/projects/aleatur/historia-53.webp",
+      "/projects/aleatur/historia-57.webp",
+      "/projects/aleatur/historia-59.webp",
+      "/projects/aleatur/historia-64.webp"
+    ],
+    "reels": [
+      "/projects/aleatur/reel-khamrah.mp4",
+      "/projects/aleatur/reel-erba-pura.mp4"
+    ],
+    "videoPosters": {
+      "/projects/aleatur/reel-khamrah.mp4": "/projects/aleatur/reel-khamrah-portada.webp",
+      "/projects/aleatur/reel-erba-pura.mp4": "/projects/aleatur/reel-erba-pura-portada.webp"
+    }
+  }
+}
