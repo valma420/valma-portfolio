@@ -11,9 +11,28 @@ const firaCode = Fira_Code({
 
 const mobileCoverFont = Inter({ subsets: ["latin"], variable: "--font-cover-mobile", display: "swap", preload: false });
 
+const portfolioTitle = "VALMA — Graphic Design Portfolio";
+const portfolioDescription = "Valentina Massó’s graphic design portfolio.";
+const shareCover = "/assets/share/valma-portfolio.png";
+const shareCoverAlt = "Portfolio de VALMA sobre un fondo negro texturado.";
+
 export const metadata: Metadata = {
-  title: "VALMA — Graphic Design Portfolio",
-  description: "Valentina Massó’s graphic design portfolio.",
+  metadataBase: new URL("https://valmagraphic.com"),
+  title: portfolioTitle,
+  description: portfolioDescription,
+  openGraph: {
+    type: "website",
+    siteName: "VALMA",
+    title: portfolioTitle,
+    description: portfolioDescription,
+    images: [{ url: shareCover, width: 1200, height: 630, alt: shareCoverAlt }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: portfolioTitle,
+    description: portfolioDescription,
+    images: [{ url: shareCover, alt: shareCoverAlt }],
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
