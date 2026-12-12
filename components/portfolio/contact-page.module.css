@@ -1,17 +1,17 @@
 .contact { width: var(--site-width); margin-inline: auto; padding-block: calc(var(--site-nav-top) + 68px) 32px; container-type: inline-size; }
-.contact h1 { margin: 0 0 clamp(24px, 4svh, 40px); font: 700 clamp(64px, min(10.5cqw, 18svh), 132px)/1.05 var(--font-display); letter-spacing: -.065em; }
+.contact h1 { margin: 0 0 clamp(24px, 4svh, 40px); font: var(--type-display); letter-spacing: var(--track-display); }
 .columns { display: grid; grid-template-columns: minmax(0, 38.5802%) minmax(0, 47.5309%); justify-content: space-between; align-items: start; }
-.details { display: flex; align-items: flex-start; flex-direction: column; gap: 20px; font: 400 clamp(12px, 1.25cqw, 16px)/1.5 var(--font-code), monospace; text-transform: uppercase; }
+.details { display: flex; align-items: flex-start; flex-direction: column; gap: 20px; font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; }
 .mail { overflow-wrap: anywhere; text-decoration: none; }
 .details p { margin: 0; color: var(--sky); }
 .details nav { display: flex; flex-direction: column; gap: 14.908px; }
 .details nav a { text-decoration: none; }
 .details a:hover { color: var(--sky); }
 .form { display: flex; flex-direction: column; gap: clamp(16px, 2.5svh, 24px); min-width: 0; }
-.form label { display: flex; flex-direction: column; height: 64px; min-width: 0; font: 400 clamp(12px, 1.1111cqw, 14px)/1.5 var(--font-code), monospace; text-transform: uppercase; }
+.form label { display: flex; flex-direction: column; height: 64px; min-width: 0; font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; }
 .nameFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 0; margin: 0; border: 0; min-width: 0; }
 .nameFields legend { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
-.form input, .form textarea { flex: 1; width: 100%; min-height: 0; border: 0; border-bottom: 1px solid var(--cream); border-radius: 0; background: transparent; color: var(--cream); font: 400 18px/1.5 var(--font-display); padding: 6px 0; text-transform: none; }
+.form input, .form textarea { flex: 1; width: 100%; min-height: 0; border: 0; border-bottom: 1px solid var(--cream); border-radius: 0; background: transparent; color: var(--cream); font: var(--type-body); letter-spacing: var(--track-body); padding: 6px 0; text-transform: none; }
 .form .messageField { height: clamp(96px, 16svh, 132px); }
 .form textarea { resize: none; }
 .form input:focus-visible, .form textarea:focus-visible { outline: 0; border-bottom-color: var(--sky); box-shadow: 0 2px 0 var(--sky); }
@@ -20,12 +20,10 @@
 .formAction button:hover { background: var(--sky); }
 @media (max-width: 700px) {
   .contact { padding-block: 96px 48px; }
-  .contact h1 { font-size: clamp(56px, 14vw, 98px); margin-bottom: 44px; }
+  .contact h1 { margin-bottom: 44px; }
   .columns { grid-template-columns: minmax(0, 1fr); gap: 44px; }
-  .details { gap: 22px; font-size: 14px; }
+  .details { gap: 22px; }
   .nameFields { gap: 16px; }
   .form { gap: 16px; }
   .form .messageField { height: 132px; }
-  .form label { font-size: 14px; }
-  .form input, .form textarea { font-size: 16px; }
 }

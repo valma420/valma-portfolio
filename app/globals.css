@@ -8,6 +8,20 @@
   --charcoal: var(--cement);
   --lavender: var(--sky);
   --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Shared editorial roles; the cover artwork and compact previews keep their own fit. */
+  --type-display: 700 clamp(2.625rem, 10vw, 7.5rem)/1.05 var(--font-display);
+  --track-display: -.065em;
+  --type-project-title: 700 clamp(1.875rem, 5.2vw, 4rem)/1.05 var(--font-display);
+  --track-project-title: -.05em;
+  --type-section: 500 clamp(1.375rem, 3vw, 2.125rem)/1.2 var(--font-display);
+  --track-section: -.025em;
+  --type-subtitle: 500 clamp(1.25rem, 1.76vw, 1.375rem)/1.25 var(--font-display);
+  --track-subtitle: -.012em;
+  --type-body: 400 1.125rem/1.45 var(--font-display);
+  --track-body: .005em;
+  --type-credit: 400 1rem/1.45 var(--font-display);
+  --type-label: 400 .875rem/1.5 var(--font-code), monospace;
+  --track-label: .035em;
   /* Shared content grid: wide screens add outer space, never larger content. */
   --site-max-width: 1252px;
   --site-gutter: clamp(20px, 5vw, 72px);
@@ -42,7 +56,7 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background: url("/assets/backgrounds/stone-wall.webp") center top / cover no-repeat;
-  opacity: 0.4;
+  opacity: 0.2;
 }
 
 button,

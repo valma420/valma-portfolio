@@ -25,6 +25,8 @@ export function categoryProjectEntries(projects: PortfolioProject[], category: P
 }
 
 export function entryTitle(entry: ProjectEntry, language: Language) {
+  // This academic piece uses a translated title; brand and client names stay intact.
+  if (entry.project?.slug === "kit-esoterico") return entry.project.translations[language].title;
   return entry.project?.client ?? `${language === "es" ? "Proyecto por sumar" : "Project to add"} ${String(entry.position).padStart(2, "0")}`;
 }
 
