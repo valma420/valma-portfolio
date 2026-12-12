@@ -11,7 +11,7 @@ const tools = [
 
 export function DesignerSection({ language }: { language: Language }) {
   const es = language === "es";
-  const photo = useScrollReveal<HTMLDivElement>(s.photo, 60);
+  const photo = useScrollReveal<HTMLDivElement>(s.photo, 60, "media");
   const biography = useScrollReveal<HTMLDivElement>(s.biography, 120);
   const details = useScrollReveal<HTMLDivElement>(s.details, 180);
   return <section className={s.designer} id="about" aria-labelledby="about-title">

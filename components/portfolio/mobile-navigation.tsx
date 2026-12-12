@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { rememberPortfolioPosition, scrollToHomeSection } from "./portfolio-return";
 import { HomeLink } from "./home-link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { disciplineNames } from "@/lib/projects/catalogue";
@@ -71,9 +72,9 @@ export function MobileNavigation({ language, onLanguageChange, homePage }: { lan
       <nav className={s.panel} aria-label={es ? "Navegación mobile" : "Mobile navigation"}>
         <div className={s.workGroup} role="group" aria-labelledby="mobile-work-heading">
           <p className={s.workHeading} id="mobile-work-heading">{es ? "Mis trabajos" : "My Work"}</p>
-          {(Object.keys(disciplineNames) as ProjectCategory[]).map(category => <Link className={s.discipline} key={category} href={`/trabajos/${category}`} onClick={close}>{disciplineNames[category][language]}</Link>)}
+          {(Object.keys(disciplineNames) as ProjectCategory[]).map(category => <Link className={s.discipline} key={category} href={`/trabajos/${category}`} onNavigate={() => { if (homePage) rememberPortfolioPosition("/", window.scrollY); }} onClick={close}>{disciplineNames[category][language]}</Link>)}
         </div>
-        <Link href="/#about" onClick={close}>The Designer</Link>
+        <Link href="/#about" onNavigate={event => scrollToHomeSection(event, "about")} onClick={close}>The Designer</Link>
         <Link href="/contacto" onClick={close}>{es ? "Contacto" : "Contact"}</Link>
         <button type="button" onClick={() => { onLanguageChange(); close(); }} aria-label={es ? "Cambiar el idioma a inglés" : "Switch language to Spanish"}>{es ? "English" : "Español"}</button>
       </nav>

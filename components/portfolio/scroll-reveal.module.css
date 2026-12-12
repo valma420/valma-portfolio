@@ -1,13 +1,19 @@
 .reveal { min-width: 0; }
 .reveal[data-reveal-pending="true"][data-reveal-visible="false"] { opacity: 0; }
-.reveal[data-reveal-visible="true"] { animation: reveal 560ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms) both; }
+.reveal[data-reveal-visible="true"] { animation: reveal 660ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms) both; }
 .textMask { display: inline-block; overflow: clip; vertical-align: bottom; padding: .12em; margin: -.12em; }
 .textMask[data-block] { display: block; }
 .text { display: block; }
-.text[data-reveal-visible="true"] { animation-name: revealText; animation-duration: 650ms; }
-.reveal:focus-within { opacity: 1 !important; animation: none; }
-@keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.text[data-reveal-visible="true"] { animation-name: revealText; animation-duration: 720ms; }
+.reveal[data-reveal-variant="media"][data-reveal-visible="true"] { animation-name: revealMedia; animation-duration: 740ms; }
+.reveal[data-reveal-variant="group"][data-reveal-visible="true"] { animation: none; }
+@keyframes revealMedia {
+  from { opacity: .14; transform: translateY(24px) scale(.975); }
+  to { opacity: 1; transform: none; }
+}
+.reveal:focus-within { opacity: 1 !important; animation: none !important; }
+@keyframes reveal { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @keyframes revealText { from { opacity: 0; transform: translateY(105%); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .reveal[data-reveal-pending], .reveal[data-reveal-visible] { opacity: 1 !important; animation: none; }
+  .reveal[data-reveal-pending], .reveal[data-reveal-visible] { opacity: 1 !important; animation: none !important; }
 }

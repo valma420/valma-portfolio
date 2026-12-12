@@ -28,7 +28,7 @@ export function CroppableImage({ alt, crop, fit = "contain", ...props }: Omit<Im
   </span>;
 }
 
-export function ProjectMedia({ item, className = "", tabIndex, onAspectRatio, inlinePlayback = false, sizes = "(max-width: 600px) 100vw, 800px" }: { item: ProjectMediaItem; className?: string; tabIndex?: number; onAspectRatio?: (ratio: number) => void; inlinePlayback?: boolean; sizes?: string }) {
+export function ProjectMedia({ item, className = "", tabIndex, onAspectRatio, inlinePlayback = false, original = false, sizes = "(max-width: 600px) 100vw, 800px" }: { item: ProjectMediaItem; className?: string; tabIndex?: number; onAspectRatio?: (ratio: number) => void; inlinePlayback?: boolean; original?: boolean; sizes?: string }) {
   const gallery = useContext(GalleryContext);
   const es = gallery?.language === "es";
   if (item.video && inlinePlayback) return <div className={`${s.thumbnail} ${s.inlineVideo} ${className}`}>
@@ -36,7 +36,7 @@ export function ProjectMedia({ item, className = "", tabIndex, onAspectRatio, in
     <button type="button" className={s.videoExpand} onClick={() => gallery?.open(item.id)} aria-label={`${es ? "Ampliar" : "Enlarge"}: ${item.alt}`}><DiagonalArrow size={15} /></button>
   </div>;
   return <button type="button" tabIndex={tabIndex} className={`${s.thumbnail} ${className}`} style={item.background ? { backgroundColor: item.background } : undefined} onClick={() => gallery?.open(item.id)} aria-label={`${es ? "Ampliar" : "Enlarge"}: ${item.alt}`}>
-    {item.video && !item.poster ? <video src={item.src} preload="metadata" muted playsInline aria-label={item.alt} onLoadedMetadata={event => { const video = event.currentTarget; if (video.videoWidth && video.videoHeight) onAspectRatio?.(video.videoWidth / video.videoHeight); }} /> : <CroppableImage src={item.video ? item.poster! : item.src} alt={item.alt} sizes={sizes} quality={90} unoptimized={item.unoptimized} crop={item.crop} fit={item.fit} onLoad={event => { const image = event.currentTarget; if (image.naturalWidth && image.naturalHeight) onAspectRatio?.(image.naturalWidth / image.naturalHeight); }} />}
+    {item.video && !item.poster ? <video src={item.src} preload="metadata" muted playsInline aria-label={item.alt} onLoadedMetadata={event => { const video = event.currentTarget; if (video.videoWidth && video.videoHeight) onAspectRatio?.(video.videoWidth / video.videoHeight); }} /> : <CroppableImage src={item.video ? item.poster! : item.src} alt={item.alt} sizes={sizes} quality={90} unoptimized={original || item.unoptimized} crop={item.crop} fit={item.fit} onLoad={event => { const image = event.currentTarget; if (image.naturalWidth && image.naturalHeight) onAspectRatio?.(image.naturalWidth / image.naturalHeight); }} />}
     <span className={s.expand} aria-hidden="true">{item.video ? (es ? "VER VIDEO" : "PLAY VIDEO") : (es ? "AMPLIAR" : "ENLARGE")}</span>
     {item.slides && <span className={s.carouselBadge}> {es ? "CARRUSEL" : "CAROUSEL"} · {item.slides.length}</span>}
   </button>;

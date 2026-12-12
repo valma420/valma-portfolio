@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 import { animate, AnimatePresence, motion, useAnimationControls, useMotionTemplate, useMotionValue, useReducedMotion, type MotionStyle } from "motion/react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Language, PortfolioProject } from "@/lib/projects/types";
 import { disciplineNames, projectPeriod } from "@/lib/projects/catalogue";
 import { ProjectCover } from "./project-case";
 import { RevealText } from "./scroll-reveal";
 import styles from "./records.module.css";
 
-type Phase = "ready" | "lifting" | "inserting" | "lowering" | "spinning" | "case" | "returning";
+type Phase = "ready" | "framing" | "lifting" | "inserting" | "lowering" | "spinning" | "case" | "returning";
 const rest = { left: "var(--record-rest-left)", top: "var(--record-rest-top)", width: "var(--record-rest-width)", opacity: 1 };
 const preview = { left: "var(--record-left)", top: "var(--record-top)", width: "var(--record-width)", opacity: 1 };
 const deck = { left: "var(--loaded-left)", top: "var(--loaded-top)", width: "var(--loaded-width)", opacity: 1 };
@@ -32,7 +32,7 @@ function Arrow({ up = false }: { up?: boolean }) {
   return <svg viewBox="0 0 48 48" aria-hidden="true" style={up ? { transform: "rotate(180deg)" } : undefined}><path d="M24 9v29M13 27l11 11 11-11" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>;
 }
 
-export function FeaturedRecords({ records, language, caseOpen, onOpen }: { records: PortfolioProject[]; language: Language; caseOpen: boolean; onOpen: (project: PortfolioProject) => void }) {
+export function FeaturedRecords({ records, language, caseOpen, onOpen }: { records: PortfolioProject[]; language: Language; caseOpen: boolean; onOpen: (project: PortfolioProject, position: { x: number; y: number }) => void }) {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [moving, setMoving] = useState(false);
@@ -40,6 +40,7 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
   const [phase, setPhase] = useState<Phase>("ready");
   const alive = useRef(true);
   const locked = useRef(false);
+  const focusAfterReturn = useRef(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const mobileTrigger = useRef<HTMLButtonElement>(null);
   const mobileStage = useRef<HTMLDivElement>(null);
@@ -55,6 +56,37 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
   const reduceMotion = useReducedMotion();
   const es = language === "es";
   const project = records[index];
+  const featuredSection = useRef<HTMLElement>(null);
+  const desktopViewport = useRef<HTMLDivElement>(null);
+  const desktopArtwork = useRef<HTMLDivElement>(null);
+  const mobileArtwork = useRef<HTMLDivElement>(null);
+  const mobileDeckArtwork = useRef<HTMLDivElement>(null);
+  const [desktopInView, setDesktopInView] = useState(false);
+  const [mobileInView, setMobileInView] = useState(false);
+
+  useEffect(() => {
+    const section = featuredSection.current;
+    if (!section || typeof IntersectionObserver === "undefined") return;
+    section.dataset.stageArmed = "true";
+    const watch = (target: HTMLElement | null, amount: number, reveal: () => void) => {
+      if (!target) return;
+      const observer = new IntersectionObserver(([entry]) => {
+        // Intersecting can be true even when only an edge is on screen.
+        if (!entry?.isIntersecting || entry.intersectionRatio < amount) return;
+        reveal();
+        observer.disconnect();
+      }, { threshold: amount });
+      observer.observe(target);
+      return observer;
+    };
+    const desktopObserver = watch(desktopArtwork.current, .52, () => setDesktopInView(true));
+    const mobileObserver = watch(mobileArtwork.current, .62, () => setMobileInView(true));
+    return () => {
+      desktopObserver?.disconnect();
+      mobileObserver?.disconnect();
+      delete section.dataset.stageArmed;
+    };
+  }, []);
 
   useEffect(() => {
     alive.current = true;
@@ -64,6 +96,53 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
   useEffect(() => {
     if (phase === "ready" && !moving) void record.start({ ...(hover ? preview : rest), transition: { duration: reduceMotion ? 0 : .38, ease: [.22, 1, .36, 1] } });
   }, [hover, phase, moving, record, reduceMotion]);
+
+  const framePlayback = useCallback(async (mobile: boolean) => {
+    // Once interacted with, the stage stays at its final entrance pose, even
+    // when a temporarily unavailable control loses focus.
+    const stage = mobile ? mobileStage.current : desktopViewport.current;
+    stage?.setAttribute("data-stage-settled", "");
+    const bounds = (mobile ? mobileArtwork.current : desktopArtwork.current)?.getBoundingClientRect();
+    if (!bounds) return;
+    const deckBounds = mobile ? mobileDeckArtwork.current?.getBoundingClientRect() : undefined;
+    const stageBounds = mobile ? mobileStage.current?.getBoundingClientRect() : undefined;
+    const bottom = deckBounds ? Math.min(deckBounds.bottom, stageBounds?.bottom ?? deckBounds.bottom) : bounds.bottom;
+    const viewport = window.innerHeight;
+    const safeTop = mobile ? 68 : 92;
+    const safeBottom = viewport - 16;
+    const center = (bounds.top + bottom) / 2;
+    const delta = center - (safeTop + safeBottom) / 2;
+    if (Math.abs(delta) < 8) return;
+    const top = window.scrollY;
+    const end = Math.max(0, Math.min(document.documentElement.scrollHeight - viewport, top + delta));
+    if (reduceMotion) {
+      window.scrollTo({ top: end, behavior: "instant" });
+      return;
+    }
+    await animate(top, end, {
+      duration: Math.min(.72, .48 + Math.abs(end - top) / 1400),
+      ease: [.42, 0, .4, 1],
+      onUpdate: y => window.scrollTo({ top: y, behavior: "instant" }),
+    });
+  }, [reduceMotion]);
+
+  const shiftRecord = useCallback((step: number, mobile: boolean) => {
+    if (records.length < 2 || !step) return;
+    if (!mobile) {
+      setMoving(!reduceMotion);
+      record.stop();
+      record.set(rest);
+      setDirection(step > 0 ? 1 : -1);
+    }
+    setIndex(current => (current + step + records.length) % records.length);
+  }, [record, records.length, reduceMotion]);
+
+  useEffect(() => {
+    if (phase !== "ready" || moving || !focusAfterReturn.current) return;
+    focusAfterReturn.current = false;
+    const target = mobileTrigger.current?.getClientRects().length ? mobileTrigger.current : trigger.current;
+    target?.focus({ preventScroll: true });
+  }, [phase, index, moving]);
 
   useEffect(() => {
     if (phase !== "case" || caseOpen) return;
@@ -78,8 +157,6 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
       if (mobile) {
         mobileRotation.stop();
         if (!reduceMotion) {
-          const recordTop = mobileTrigger.current?.getBoundingClientRect().top ?? 64;
-          if (recordTop < 64) window.scrollBy({ top: recordTop - 64, behavior: "smooth" });
           const fullTurn = Math.ceil(mobileRotation.get() / 360) * 360;
           await Promise.all([
             animate(mobileRotation, fullTurn, { duration: .45, ease: "easeOut" }),
@@ -95,15 +172,15 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
       }
       await activeArm.start({ rotate: mobile ? 0 : -41, y: 0, scale: 1, transition: { duration: reduceMotion ? 0 : .22 } });
       if (!alive.current) return;
+      await framePlayback(mobile);
+      if (!alive.current) return;
+      focusAfterReturn.current = true;
+      shiftRecord(1, mobile);
       locked.current = false;
       setPhase("ready");
-      requestAnimationFrame(() => {
-        const target = mobileTrigger.current?.getClientRects().length ? mobileTrigger.current : trigger.current;
-        target?.focus({ preventScroll: true });
-      });
     }
     void returnRecord();
-  }, [phase, caseOpen, playbackLayout, reduceMotion, arm, record, spin, light, mobileArm, mobileRecord, mobileRotation]);
+  }, [phase, caseOpen, playbackLayout, reduceMotion, arm, record, spin, light, mobileArm, mobileRecord, mobileRotation, framePlayback, shiftRecord]);
 
   async function play(layout: "mobile" | "desktop") {
     if (!project || locked.current || moving) return;
@@ -112,6 +189,9 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
     setPlaybackLayout(layout);
     locked.current = true;
     setHover(false);
+    setPhase("framing");
+    await framePlayback(mobile);
+    if (!alive.current) return;
 
     if (!reduceMotion) {
       setPhase("lifting");
@@ -126,13 +206,6 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
       ]);
       if (!alive.current) return;
       setPhase("inserting");
-      if (mobile && mobileStage.current) {
-        // Leave the illustrated deck in view as the record travels down the page.
-        const stage = mobileStage.current.getBoundingClientRect();
-        const deckBottom = stage.top + stage.width * 2.03;
-        const scrollBy = deckBottom + 20 - window.innerHeight;
-        if (scrollBy > 0) window.scrollBy({ top: scrollBy, behavior: "smooth" });
-      }
       if (mobile) await animate(mobileRecord, mobileDeck, { duration: .95, ease: recordEase });
       else await record.start({ ...deck, transition: { duration: .7, ease: recordEase } });
       if (!alive.current) return;
@@ -146,22 +219,20 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
       if (!alive.current) return;
     }
     setPhase("case");
-    onOpen(project);
+    // Restore the framed turntable, not the page position before it centered.
+    onOpen(project, { x: window.scrollX, y: window.scrollY });
   }
 
-  function move(value: number) {
-    if (locked.current || phase !== "ready" || moving || records.length < 2) return;
+  async function move(step: number, mobile: boolean) {
+    if (locked.current || phase !== "ready" || moving || records.length < 2 || !step) return;
+    locked.current = true;
     setHover(false);
-    setMoving(true);
-    record.stop();
-    record.set({ ...rest, opacity: 0 });
-    setDirection(value);
-    setIndex(current => (current + value + records.length) % records.length);
-  }
-
-  function moveMobile(value: number) {
-    if (locked.current) return;
-    setIndex(current => Math.max(0, Math.min(records.length - 1, current + value)));
+    setPhase("framing");
+    await framePlayback(mobile);
+    if (!alive.current) return;
+    shiftRecord(step, mobile);
+    locked.current = false;
+    setPhase("ready");
   }
 
   if (!project) return null;
@@ -169,18 +240,18 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
     slot,
     item: records[(index + slot + records.length) % records.length],
   }));
-  return <section id="featured" className={styles.featured} aria-labelledby="featured-title" aria-roledescription={es ? "carrusel de proyectos" : "project carousel"} aria-busy={phase !== "ready" && phase !== "case"} data-playback={phase}>
+  return <section id="featured" ref={featuredSection} className={styles.featured} aria-labelledby="featured-title" aria-roledescription={es ? "carrusel de proyectos" : "project carousel"} aria-busy={phase !== "ready" && phase !== "case"} data-playback={phase}>
     <h2 id="featured-title"><RevealText>{es ? "Proyectos destacados" : "Highlighted projects"}</RevealText></h2>
-    <motion.div ref={mobileStage} className={styles.mobileFeatured} style={{ "--mobile-record-transform": mobileRecord, "--mobile-record-angle": mobileAngle } as MotionStyle} data-playing={!reduceMotion && phase !== "ready" && playbackLayout === "mobile"} onKeyDown={event => {
+    <motion.div ref={mobileStage} className={styles.mobileFeatured} data-stage-visible={mobileInView} onAnimationEnd={event => { if (event.target === event.currentTarget) event.currentTarget.setAttribute("data-stage-settled", ""); }} style={{ "--mobile-record-transform": mobileRecord, "--mobile-record-angle": mobileAngle } as MotionStyle} data-playing={!reduceMotion && phase !== "ready" && phase !== "framing" && playbackLayout === "mobile"} onKeyDown={event => {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
-      moveMobile(event.key === "ArrowRight" ? 1 : -1);
+      void move(event.key === "ArrowRight" ? 1 : -1, true);
     }}>
-      <div className={styles.mobileRecordViewport}>
+      <div ref={mobileArtwork} className={styles.mobileRecordViewport}>
         {records.map((item, itemIndex) => <button type="button" key={item.slug} className={styles.mobileRecord} style={{ "--offset": itemIndex - index } as CSSProperties} data-selected={itemIndex === index} ref={itemIndex === index ? mobileTrigger : undefined} disabled={phase !== "ready"} tabIndex={itemIndex === index ? 0 : -1} aria-hidden={itemIndex !== index} aria-label={es ? `Ver el caso completo de ${item.client}` : `View the full ${item.client} case`} onClick={() => {
           if (locked.current) return;
           if (itemIndex === index) void play("mobile");
-          else setIndex(itemIndex);
+          else void move(itemIndex - index, true);
         }}>
           <span className={styles.mobileVinyl}>
             <span className={styles.mobileVinylArt}><MobileVinyl project={item} language={language} /></span>
@@ -191,10 +262,10 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
         </button>)}
       </div>
       <div className={styles.mobileRecordControls}>
-        <button type="button" disabled={phase !== "ready" || index === 0} onClick={() => moveMobile(-1)} aria-label={es ? "Proyecto destacado anterior" : "Previous highlighted project"}><Image src="/assets/mobile/previous.svg" width={48} height={48} alt="" /></button>
-        <button type="button" disabled={phase !== "ready" || index === records.length - 1} onClick={() => moveMobile(1)} aria-label={es ? "Proyecto destacado siguiente" : "Next highlighted project"}><Image src="/assets/mobile/next.svg" width={48} height={48} alt="" /></button>
+        <button type="button" aria-disabled={phase !== "ready" || records.length < 2} onClick={() => void move(-1, true)} aria-label={es ? "Proyecto destacado anterior" : "Previous highlighted project"}><Image src="/assets/mobile/previous.svg" width={48} height={48} alt="" /></button>
+        <button type="button" aria-disabled={phase !== "ready" || records.length < 2} onClick={() => void move(1, true)} aria-label={es ? "Proyecto destacado siguiente" : "Next highlighted project"}><Image src="/assets/mobile/next.svg" width={48} height={48} alt="" /></button>
       </div>
-      <div className={styles.mobileDeck} aria-hidden="true">
+      <div ref={mobileDeckArtwork} className={styles.mobileDeck} aria-hidden="true">
         <Image src="/assets/records/turntable-empty.png" alt="" fill sizes="(max-width: 600px) 112vw, 1px" quality={90} />
         <motion.span className={styles.mobileDeckLight} initial={{ opacity: .15 }} animate={light} />
         <span className={styles.mobileDeckArmWrapper}>
@@ -206,17 +277,17 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
         </span>
       </div>
     </motion.div>
-    <div className={styles.sceneViewport} onKeyDown={event => {
+    <div ref={desktopViewport} className={styles.sceneViewport} data-stage-visible={desktopInView} onAnimationEnd={event => { if (event.target === event.currentTarget) event.currentTarget.setAttribute("data-stage-settled", ""); }} onKeyDown={event => {
       if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
       event.preventDefault();
-      move(event.key === "ArrowDown" ? 1 : -1);
-    }}><div className={styles.scene}>
+      void move(event.key === "ArrowDown" ? 1 : -1, false);
+    }}><div ref={desktopArtwork} className={styles.scene}>
       <div className={styles.turntable} data-desktop-turntable aria-label={es ? "Tocadiscos" : "Turntable"}>
         <Image src="/assets/records/turntable-empty.png" alt="" fill sizes="(max-width: 600px) 87vw, 52vw" quality={90} priority />
         <motion.span className={styles.playerLight} initial={{ opacity: .15 }} animate={light} aria-hidden="true" />
       </div>
       <motion.div className={`${styles.turntable} ${styles.tonearm}`} initial={{ rotate: -41 }} animate={arm} aria-hidden="true"><Image src="/assets/records/tonearm.png" alt="" fill sizes="(max-width: 600px) 87vw, 52vw" quality={90} priority /></motion.div>
-      <motion.div className={styles.record} initial={rest} animate={record} aria-hidden="true"><motion.div className={styles.spinningRecord} animate={spin}><Image src="/assets/records/vinyl-original.png" alt="" fill sizes="(max-width: 600px) 51vw, 33vw" quality={90} priority /><span className={styles.recordLabel} data-desktop-label={project.slug}><ProjectCover project={project} language={language} /></span><span className={styles.recordSpindle} data-desktop-spindle /></motion.div></motion.div>
+      <motion.div className={styles.record} data-rack-sliding={moving || undefined} initial={rest} animate={record} aria-hidden="true"><motion.div className={styles.spinningRecord} animate={spin}><Image src="/assets/records/vinyl-original.png" alt="" fill sizes="(max-width: 600px) 51vw, 33vw" quality={90} priority /><span className={styles.recordLabel} data-desktop-label={project.slug}><ProjectCover project={project} language={language} /></span><span className={styles.recordSpindle} data-desktop-spindle /></motion.div></motion.div>
       <div className={styles.albumRack} aria-hidden="true">
         <AnimatePresence initial={false} custom={direction}>
           {visibleSleeves.map(({ slot, item }) => <motion.div
@@ -224,16 +295,16 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
             key={item.slug}
             data-sleeve={item.slug}
             data-slot={slot}
-            initial={{ left: "var(--side-left)", top: direction > 0 ? "108%" : "-30%", width: "var(--side-width)", opacity: 0, rotate: direction > 0 ? 6 : -6 }}
+            initial={{ left: "var(--side-left)", top: direction > 0 ? "108%" : "-30%", width: "var(--side-width)", filter: "brightness(.72)", rotate: direction > 0 ? 6 : -6 }}
             animate={{
               left: slot === 0 ? "var(--sleeve-left)" : "var(--side-left)",
               top: slot === 0 ? "var(--sleeve-top)" : slot < 0 ? "var(--previous-top)" : "var(--next-top)",
               width: slot === 0 ? "var(--sleeve-width)" : "var(--side-width)",
-              opacity: slot === 0 ? 1 : .55,
+              filter: slot === 0 ? "brightness(1)" : "brightness(.72)",
               rotate: slot === 0 ? 0 : slot < 0 ? -5 : 5,
             }}
             exit="leave"
-            variants={{ leave: (value: number) => ({ top: value > 0 ? "-30%" : "108%", opacity: 0, transition: { duration: reduceMotion ? 0 : .55, ease: [.4, 0, .2, 1] } }) }}
+            variants={{ leave: (value: number) => ({ top: value > 0 ? "-30%" : "108%", transition: { duration: reduceMotion ? 0 : .55, ease: [.4, 0, .2, 1] } }) }}
             transition={{ duration: reduceMotion ? 0 : .82, delay: reduceMotion ? 0 : slot === 0 ? .12 : slot === direction ? .22 : 0, ease: [.22, 1, .36, 1] }}
             style={{ zIndex: slot === 0 ? 3 : 1 }}
             onAnimationComplete={() => { if (slot === 0) setMoving(false); }}
@@ -241,7 +312,7 @@ export function FeaturedRecords({ records, language, caseOpen, onOpen }: { recor
         </AnimatePresence>
       </div>
       <button ref={trigger} className={styles.albumHitArea} type="button" aria-label={es ? `Ver el caso completo de ${project.client}` : `View the full ${project.client} case`} onPointerEnter={event => { if (event.pointerType === "mouse" && phase === "ready" && !moving) setHover(true); }} onPointerLeave={() => setHover(false)} onFocus={event => { if (phase === "ready" && !moving && event.currentTarget.matches(":focus-visible")) setHover(true); }} onBlur={() => setHover(false)} onClick={() => void play("desktop")} disabled={phase !== "ready" || moving} />
-      {records.length > 1 && <div className={styles.recordControls}><button type="button" onClick={() => move(-1)} disabled={phase !== "ready" || moving} aria-label={es ? "Proyecto destacado anterior" : "Previous highlighted project"}><Arrow up /></button><button type="button" onClick={() => move(1)} disabled={phase !== "ready" || moving} aria-label={es ? "Proyecto destacado siguiente" : "Next highlighted project"}><Arrow /></button></div>}
+      {records.length > 1 && <div className={styles.recordControls}><button type="button" onClick={() => void move(-1, false)} aria-disabled={phase !== "ready" || moving} aria-label={es ? "Proyecto destacado anterior" : "Previous highlighted project"}><Arrow up /></button><button type="button" onClick={() => void move(1, false)} aria-disabled={phase !== "ready" || moving} aria-label={es ? "Proyecto destacado siguiente" : "Next highlighted project"}><Arrow /></button></div>}
       <p className={styles.selectedInfo} aria-live="polite" aria-atomic="true"><span>{project.client}</span><span aria-hidden="true">/</span><span>{disciplineNames[project.category][language]} {projectPeriod(project)}</span></p>
     </div></div>
   </section>;

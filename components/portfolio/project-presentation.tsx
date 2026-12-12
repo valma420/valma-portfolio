@@ -18,9 +18,9 @@ export function ArrowIcon({ next = false }: { next?: boolean }) {
   return <span className={`${s.arrowIcon} ${next ? s.arrowNext : ""}`} aria-hidden="true" />;
 }
 
-export function MediaPlaceholder({ label, className = "", language = "en", video = false, mediaId, tabIndex, onAspectRatio, inlinePlayback, sizes }: { label: string; className?: string; language?: Language; video?: boolean; mediaId?: string; tabIndex?: number; onAspectRatio?: (ratio: number) => void; inlinePlayback?: boolean; sizes?: string }) {
+export function MediaPlaceholder({ label, className = "", language = "en", video = false, mediaId, tabIndex, onAspectRatio, inlinePlayback, sizes, original }: { label: string; className?: string; language?: Language; video?: boolean; mediaId?: string; tabIndex?: number; onAspectRatio?: (ratio: number) => void; inlinePlayback?: boolean; sizes?: string; original?: boolean }) {
   const item = useProjectMedia(mediaId);
-  if (item) return <ProjectMedia item={item} className={`${s.mediaSlot} ${className}`} tabIndex={tabIndex} onAspectRatio={onAspectRatio} inlinePlayback={inlinePlayback} sizes={sizes} />;
+  if (item) return <ProjectMedia item={item} className={`${s.mediaSlot} ${className}`} tabIndex={tabIndex} onAspectRatio={onAspectRatio} inlinePlayback={inlinePlayback} sizes={sizes} original={original} />;
   const hint = video ? (language === "es" ? "Video por sumar" : "Video to add") : (language === "es" ? "Imagen por sumar" : "Image to add");
   return <div className={`${s.placeholder} ${className}`} data-placeholder="media"><span>{label}</span><small>{hint}</small><i aria-hidden="true" /></div>;
 }
@@ -187,7 +187,7 @@ const mobileBrandRowCounts: Partial<Record<string, number[]>> = {
   "vnt-agencia": [2, 2, 4],
 };
 
-function ArtworkRows({ items, language, slug }: { items: ArtworkTile[]; language: Language; slug: string }) {
+function ArtworkRows({ items, language, slug, recordPreview }: { items: ArtworkTile[]; language: Language; slug: string; recordPreview?: boolean }) {
   const spans = mobileArtworkSpans[slug];
   const mobileSpans = spans?.length === items.length ? spans : undefined;
   const rows = new Map<number, number[]>();
@@ -217,14 +217,14 @@ function ArtworkRows({ items, language, slug }: { items: ArtworkTile[]; language
           {row.map(item => {
             const ratio = mediaAspectRatio(item);
             return <div key={item.key} className={s.mobileBrandTile} style={{ flex: `${ratio} 1 0` }}>
-              <MediaPlaceholder label={item.label} language={language} className={s.brandArtwork} mediaId={item.mediaId} sizes={`${Math.ceil(100 * ratio / total)}vw`} />
+              <MediaPlaceholder label={item.label} language={language} className={s.brandArtwork} mediaId={item.mediaId} sizes={`${Math.ceil(100 * ratio / total)}vw`} original={recordPreview && slug === "vnt-agencia"} />
             </div>;
           })}
         </div>;
       })}
     </div>}
     <div className={s.brandGrid} data-has-mobile-brand-grid={mobileRows.length > 0 || undefined} style={{ "--record-sheet-ratio": sheetRatio } as CSSProperties} data-mobile-mosaic={mobileSpans ? true : undefined} data-artwork-pair={slug === "mulholland-dr" ? "" : undefined}>
-      {[...rows].sort(([a], [b]) => a - b).map(([row, indices]) => <div className={s.brandRow} key={row} style={items[indices[0]].rowWidth ? { maxWidth: items[indices[0]].rowWidth, marginInline: "auto", width: "100%" } : undefined}>
+      {[...rows].sort(([a], [b]) => a - b).map(([row, indices]) => <div className={s.brandRow} key={row} style={items[indices[0]].rowWidth ? { maxWidth: recordPreview ? undefined : items[indices[0]].rowWidth, marginInline: "auto", width: "100%" } : undefined}>
         {indices.map(i => {
           const item = items[i];
           const ratio = mediaAspectRatio(item);
@@ -233,8 +233,8 @@ function ArtworkRows({ items, language, slug }: { items: ArtworkTile[]; language
           const span = mobileSpans?.[i];
           const mobileSize = span && span < 24 ? `${Math.ceil(100 * span / 24)}vw` : "calc(100vw - 40px)";
           const sizes = `(max-width: 600px) ${mobileSize}, (max-width: 1392px) ${90 * fraction}vw, ${maxWidth * fraction}px`;
-          return <div key={item.key} className={s.brandTile} style={{ "--artwork-ratio": ratio, "--mobile-artwork-padding": `${100 / ratio}%`, "--mobile-artwork-span": span, flex: `${ratio} 1 0` } as CSSProperties}>
-          <MediaPlaceholder label={item.label} language={language} className={s.brandArtwork} mediaId={item.mediaId} sizes={sizes} />
+          return <div key={item.key} className={s.brandTile} data-artwork-index={i} style={{ "--artwork-ratio": ratio, "--mobile-artwork-padding": `${100 / ratio}%`, "--mobile-artwork-span": span, flex: `${ratio} 1 0` } as CSSProperties}>
+          <MediaPlaceholder label={item.label} language={language} className={s.brandArtwork} mediaId={item.mediaId} sizes={sizes} original={recordPreview && (slug === "vnt-agencia" || slug === "mulholland-dr")} />
           </div>;
         })}
       </div>)}
@@ -242,19 +242,19 @@ function ArtworkRows({ items, language, slug }: { items: ArtworkTile[]; language
   </>;
 }
 
-function BrandMosaic({ project, language }: { project: BrandingProject; language: Language }) {
+function BrandMosaic({ project, language, recordPreview }: { project: BrandingProject; language: Language; recordPreview?: boolean }) {
   return <section className={s.displaySection} aria-label={language === "es" ? "Mosaico de identidad" : "Brand mosaic"} data-display="branding">
-    <ArtworkRows language={language} slug={project.slug} items={project.media.gallery.map((item, i) => ({ ...item, key: item.src, mediaId: `gallery-${i}`, label: project.translations[language].galleryAlts?.[i] ?? `${project.client} ${i + 1}` }))} />
+    <ArtworkRows language={language} slug={project.slug} recordPreview={recordPreview} items={project.media.gallery.map((item, i) => ({ ...item, key: item.src, mediaId: `gallery-${i}`, label: project.translations[language].galleryAlts?.[i] ?? `${project.client} ${i + 1}` }))} />
   </section>;
 }
 
-function BrandDisplay({ entry, language }: { entry: ProjectEntry; language: Language }) {
+function BrandDisplay({ entry, language, recordPreview }: { entry: ProjectEntry; language: Language; recordPreview?: boolean }) {
   const viewport = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const es = language === "es";
   const labels = es ? ["Logotipo", "Isotipo", "Sistema gráfico", "Aplicación principal", "Papelería", "Empaque / objeto", "Manual de identidad"] : ["Logotype", "Brand mark", "Graphic system", "Main application", "Stationery", "Packaging / object", "Brand guidelines"];
   const move = (by: number) => viewport.current?.scrollBy({ left: by * viewport.current.clientWidth * .75, behavior: reduce ? "auto" : "smooth" });
-  if (entry.project?.category === "branding" && entry.project.presentation === "mosaic") return <BrandMosaic project={entry.project} language={language} />;
+  if (entry.project?.category === "branding" && entry.project.presentation === "mosaic") return <BrandMosaic project={entry.project} language={language} recordPreview={recordPreview} />;
   return <section className={s.displaySection} aria-label={es ? "Mosaico de identidad" : "Brand mosaic"} data-display="branding">
     <div className={s.mosaicViewport} ref={viewport} tabIndex={0} role="region" aria-label={es ? "Aplicaciones de la identidad" : "Brand applications"}><div className={s.brandMosaic}>{labels.map((label, i) => <MediaPlaceholder key={label} label={label} className={i === 0 || i === 3 ? s.mosaicTall : s.mosaicTile} mediaId={`gallery-${i}`} language={language} />)}</div></div>
     <Controls spread onMove={move} previous={es ? "Aplicaciones anteriores" : "Previous applications"} next={es ? "Aplicaciones siguientes" : "Next applications"} />
@@ -282,14 +282,14 @@ function UxDisplay({ entry, language }: { entry: ProjectEntry; language: Languag
   </section>;
 }
 
-function GraphicDisplay({ entry, language }: { entry: ProjectEntry; language: Language }) {
+function GraphicDisplay({ entry, language, recordPreview }: { entry: ProjectEntry; language: Language; recordPreview?: boolean }) {
   const es = language === "es";
   const system = entryPresentation(entry) === "system";
   const piece = entry.project?.translations[language].pieces?.[0];
   const label = piece?.title ?? (es ? "PIEZA" : "PIECE");
   const project = entry.project?.category === "graphic-systems" ? entry.project : null;
   if (project && project.media.pieces.every(item => item.src && item.width && item.height)) return <section className={`${s.displaySection} ${s.graphicCollection}`} aria-label={es ? "Piezas del proyecto" : "Project artwork"} data-display="graphic">
-    <ArtworkRows language={language} slug={project.slug} items={project.media.pieces.map((item, i) => ({ ...item, key: item.id, mediaId: `piece-${i}`, label: project.translations[language].pieces?.[i]?.title ?? `${project.client} ${i + 1}` }))} />
+    <ArtworkRows language={language} slug={project.slug} recordPreview={recordPreview} items={project.media.pieces.map((item, i) => ({ ...item, key: item.id, mediaId: `piece-${i}`, label: project.translations[language].pieces?.[i]?.title ?? `${project.client} ${i + 1}` }))} />
   </section>;
   return <section className={`${s.displaySection} ${s.graphicDisplay}`} aria-label={system ? (es ? "Sistema gráfico" : "Graphic system") : (es ? "Pieza gráfica" : "Graphic piece")} data-display="graphic">
     <div className={s.displayHeading}><h2>{system ? (es ? "Sistema Gráfico" : "Graphic System") : (es ? "Pieza" : "Piece")}</h2></div>
@@ -311,9 +311,7 @@ export function ProjectPresentation({ entry, language, recordPreview = false }: 
   const suppliedWeb = entry.project?.category === "ux-ui" && Boolean(entry.project.media.webPreview);
   const suppliedGraphic = entry.project?.category === "graphic-systems" && entry.project.media.pieces.every(item => item.src && item.width && item.height);
   const compact = entry.category === "social-media" || entryPresentation(entry) === "mosaic" || Boolean(packaging) || suppliedGraphic || suppliedUx || suppliedWeb;
-  return <ProjectMediaGallery items={projectMedia(entry, language)} language={language}><article className={s.presentation} data-record-preview={recordPreview ? "" : undefined} data-project-category={entry.category} data-presentation={entryPresentation(entry)}>
-    {!recordPreview && <p className={s.discipline}>{disciplineNames[entry.category][language]}{entry.project ? ` / ${projectPeriod(entry.project)}` : ""}</p>}
-    <header className={s.projectIntro}><div className={s.projectDetails}>
+  const intro = <header className={s.projectIntro} data-record-details={recordPreview ? "" : undefined}><div className={s.projectDetails}>
       {!recordPreview && <h1><RevealText block><FittedText>{entryTitle(entry, language)}</FittedText></RevealText></h1>}
       {details.length > 0 && <dl {...credits}>{details.map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{(() => {
         const items = /^(rol|role|entregables|deliverables)$/i.test(detail.label)
@@ -324,14 +322,21 @@ export function ProjectPresentation({ entry, language, recordPreview = false }: 
           ? <ul className={s.creditList} role="list">{items.map((item, i) => <li key={`${i}:${item}`}>{item}</li>)}</ul>
           : items[0] ?? detail.value;
       })()}</dd></div>)}</dl>}
-    </div><div {...summary}><p>{copy?.summary ?? (es ? "Espacio para presentar el proyecto, su contexto y el objetivo del trabajo." : "Space to introduce the project, its context, and its objective.")}</p></div></header>
-    <ScrollReveal className={s.projectWorks} delay={165}>
+    </div><div {...summary}><p>{copy?.summary ?? (es ? "Espacio para presentar el proyecto, su contexto y el objetivo del trabajo." : "Space to introduce the project, its context, and its objective.")}</p></div></header>;
+  const artwork = <>
     {packaging && <PackagingPresentation language={language} />}
     {entry.category === "social-media" && <SocialDisplay entry={entry} language={language} />}
-    {entry.category === "branding" && !packaging && <BrandDisplay entry={entry} language={language} />}
-    {entry.category === "ux-ui" && (entry.project?.category === "ux-ui" && suppliedUx ? <UxCaseStudy project={entry.project} language={language} /> : entry.project?.category === "ux-ui" && suppliedWeb ? <WebCasePreview project={entry.project} language={language} allowLive={!recordPreview || entry.project.slug === "vnt-web"} /> : <UxDisplay entry={entry} language={language} />)}
-    {entry.category === "graphic-systems" && <GraphicDisplay entry={entry} language={language} />}
+    {entry.category === "branding" && !packaging && <BrandDisplay entry={entry} language={language} recordPreview={recordPreview} />}
+    {entry.category === "ux-ui" && (entry.project?.category === "ux-ui" && suppliedUx ? <UxCaseStudy project={entry.project} language={language} recordPreview={recordPreview} /> : entry.project?.category === "ux-ui" && suppliedWeb ? <WebCasePreview project={entry.project} language={language} allowLive={!recordPreview || entry.project.slug === "vnt-web"} /> : <UxDisplay entry={entry} language={language} />)}
+    {entry.category === "graphic-systems" && <GraphicDisplay entry={entry} language={language} recordPreview={recordPreview} />}
     {!compact && !recordPreview && <section className={s.process}><h2>{es ? "Detrás del proyecto" : "Behind the project"}</h2><div>{(es ? ["Punto de partida", "Decisiones de diseño", "Resultado"] : ["Starting point", "Design decisions", "Outcome"]).map(title => <div key={title}><h3>{title}</h3><p>{es ? "Texto del caso por completar." : "Case text to complete."}</p></div>)}</div></section>}
+  </>;
+  return <ProjectMediaGallery items={projectMedia(entry, language)} language={language}><article className={s.presentation} data-record-preview={recordPreview ? "" : undefined} data-project-slug={recordPreview ? entry.project?.slug : undefined} data-project-category={entry.category} data-presentation={entryPresentation(entry)}>
+    {!recordPreview && <p className={s.discipline}>{disciplineNames[entry.category][language]}{entry.project ? ` / ${projectPeriod(entry.project)}` : ""}</p>}
+    {!recordPreview && intro}
+    <ScrollReveal className={s.projectWorks} delay={recordPreview ? 55 : 120} variant="media">
+      {recordPreview ? <div data-record-artwork className={s.recordArtwork}>{artwork}</div> : artwork}
     </ScrollReveal>
+    {recordPreview && <div className={s.recordDetails}>{intro}</div>}
   </article></ProjectMediaGallery>;
 }

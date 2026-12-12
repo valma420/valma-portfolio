@@ -9,10 +9,16 @@
 .categoryHeading { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
 .categoryHeading h1 { margin: 0; font: var(--type-project-title); letter-spacing: var(--track-project-title); text-align: right; }
 .categoryGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
-.categoryReveal { --reveal-delay: 0ms; }
-.categoryReveal:nth-child(4n + 2) { --reveal-delay: 55ms; }
-.categoryReveal:nth-child(4n + 3) { --reveal-delay: 110ms; }
-.categoryReveal:nth-child(4n) { --reveal-delay: 165ms; }
+@media (prefers-reduced-motion: no-preference) {
+  .categoryGrid[data-cards-armed] > .categoryReveal:not([data-card-in]):not(:focus-within) { opacity: 0; }
+  .categoryReveal[data-card-in]:not(:focus-within) {
+    animation: category-card-enter 670ms cubic-bezier(.24, .68, .29, 1) var(--card-delay, 0ms) both;
+  }
+}
+@keyframes category-card-enter {
+  from { opacity: 0; translate: 0 32px; }
+  to { opacity: 1; translate: none; }
+}
 .categoryCard { display: block; min-width: 0; text-decoration: none; }
 .coverFrame { display: block; overflow: clip; }
 .projectCover { display: block; position: relative; aspect-ratio: 1; overflow: hidden; background: var(--wine); }
@@ -154,8 +160,6 @@
 .projectNavigation span:not(.arrowIcon) { font: 500 15px/1.35 var(--font-code), monospace; text-transform: uppercase; overflow-wrap: normal; word-break: normal; }
 .projectNavigation a:hover { color: var(--sky); }
 @media (max-width: 900px) {
-  .categoryReveal:nth-child(n) { --reveal-delay: 0ms; }
-  .categoryReveal:nth-child(even) { --reveal-delay: 70ms; }
   .categoryGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cardCaption h2 { font-size: 17px; }
   .projectDetails { gap: 16px; }
@@ -381,49 +385,56 @@
   }
 }
 
-/* The record dialog uses the project’s own composition at a smaller scale. */
+/* Scale only as far as needed to keep artwork and information on one screen. */
+.presentation[data-record-preview] > .projectWorks { min-height: 0; }
+.presentation[data-record-preview] .recordArtwork {
+  transform: translateY(var(--fit-artwork-top, 0px)) scale(var(--fit-artwork, 1));
+  transform-origin: center top;
+}
+.presentation[data-record-preview] .recordDetails { height: var(--fit-details-height, auto); }
+.presentation[data-record-preview] [data-record-details] {
+  transform: scale(var(--fit-details, 1));
+  transform-origin: center top;
+}
+/* Gallery rhythm follows the artwork, rather than reserving a fixed-height stage. */
 .presentation[data-record-preview] {
-  display: grid;
-  grid-template-rows: auto minmax(165px, 1fr);
+  --record-art-height: var(--fit-artwork-room, 430px);
   height: 100%;
-  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--fit-gap, 14px);
 }
 .presentation[data-record-preview] .projectIntro {
-  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
   width: 100%;
-  gap: 16px;
+  gap: clamp(20px, 4vw, 52px);
   padding: 0;
-  margin: 0 0 9px;
+  margin: 0;
 }
-.presentation[data-record-preview] .projectDetails dl { gap: 8px; }
-.presentation[data-record-preview] .projectWorks {
-  container-type: size;
-  display: grid;
-  align-items: center;
-  min-height: 0;
-}
-.presentation[data-record-preview] .projectWorks > :is([data-display="social"], [data-display="branding"], [data-display="graphic"]) { width: 100%; }
+.presentation[data-record-preview] .projectDetails dl { gap: 8px 18px; }
+.presentation[data-record-preview] .recordArtwork > :is([data-display="social"], [data-display="branding"], [data-display="graphic"]) { width: 100%; }
+.presentation[data-record-preview] .socialSections { gap: clamp(16px, 2.6cqw, 32px); }
 .presentation[data-record-preview] .socialDisplay[data-paired="true"] {
   flex-direction: row;
   align-items: start;
   gap: clamp(8px, 3cqw, 30px);
 }
 .presentation[data-record-preview] .displayHeading { margin: 0 0 8px; }
-.presentation[data-record-preview] .feed { width: min(62cqw, max(114px, calc((100cqh - 44px) * .79))); }
-.presentation[data-record-preview] .storyColumn { width: min(32cqw, max(75px, calc((100cqh - 94px) * .53))); }
+.presentation[data-record-preview] .displayHeading h2 { font-size: clamp(14px, 1.8cqw, 21px); }
+.presentation[data-record-preview] .feed { width: min(63cqw, calc((var(--record-art-height) - 34px) * .8)); }
+.presentation[data-record-preview] .storyColumn { width: min(31cqw, calc((var(--record-art-height) - 72px) * .5)); }
 .presentation[data-record-preview] .phone.socialPhone { padding-block: 15px; }
 .presentation[data-record-preview] .phoneNotch { top: 4px; height: 5px; }
 .presentation[data-record-preview] .controls { margin-top: 6px; gap: 7px; }
-.presentation[data-record-preview] .controls button { min-width: 32px; min-height: 32px; }
-.presentation[data-record-preview] .brandGrid {
-  width: min(100%, max(160px, calc((100cqh - 18px) * var(--record-sheet-ratio))));
-  margin-inline: auto;
-}
-.presentation[data-record-preview] .brandGrid, .presentation[data-record-preview] .brandRow { gap: clamp(5px, 1cqw, 14px); }
+.presentation[data-record-preview] .controls button { min-width: 36px; min-height: 36px; }
+.presentation[data-record-preview] .brandGrid,
+.presentation[data-record-preview] .brandRow { gap: clamp(6px, 1cqw, 14px); }
+.presentation[data-record-preview] .posterStage,
+.presentation[data-record-preview] .graphicSystem { padding-block: 10px; margin-top: 6px; }
+.presentation[data-record-preview] .poster { width: min(100%, calc(var(--record-art-height) * .667)); }
 @media (max-width: 600px) {
-  .presentation[data-record-preview] .projectWorks { align-items: start; }
-
-  .presentation[data-record-preview] .projectIntro { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .presentation[data-record-preview] .projectIntro { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .presentation[data-record-preview] .projectDetails dl > div { padding-block: 2px; }
   .presentation[data-record-preview] .projectDetails { gap: 0; }
   .presentation[data-record-preview] .brandGrid[data-mobile-mosaic] {
@@ -504,5 +515,52 @@
   }
   .presentation[data-project-category="social-media"] .phoneRow.mixedReelRow[data-centered-reels] {
     grid-template-columns: var(--reel-columns);
+  }
+}
+
+.presentation[data-record-preview] :is(.projectWorks, [data-record-details] dl, .projectSummary)[data-reveal-variant] {
+  opacity: 1;
+  animation: none;
+}
+@media (max-width: 600px) {
+  .presentation[data-record-preview] .projectSummary p { font-size: 16px; line-height: 1.38; }
+  .presentation[data-record-preview] .projectDetails dd { font-size: 14px; }
+}
+
+@container (min-width: 760px) {
+  .presentation[data-project-slug="vnt-agencia"] .brandGrid {
+    height: var(--record-art-height);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, .94fr) minmax(0, 1.08fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, .78fr);
+    grid-template-areas: "logo logo stickers tote" "sign sign symbol tote" "pattern stationery palette palette";
+  }
+  .presentation[data-project-slug="vnt-agencia"] .brandGrid .brandRow { display: contents; }
+  .presentation[data-project-slug="vnt-agencia"] .brandTile {
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .presentation[data-project-slug="vnt-agencia"] [data-artwork-index="0"] { grid-area: logo; background: #0f0a16; }
+  .presentation[data-project-slug="vnt-agencia"] [data-artwork-index="1"] { grid-area: stickers; }
+  .presentation[data-project-slug="vnt-agencia"] [data-artwork-index="2"] { grid-area: palette; align-self: end; aspect-ratio: 1200 / 270; max-height: 100%; }
+  .presentation[data-project-slug="vnt-agencia"] [data-artwork-index="3"] { grid-area: pattern; }
+  .presentation[data-project-slug="vnt-agencia"] [data-artwork-index="4"] { grid-area: sign; }
+  .presentation[data-project-slug="vnt-agencia"] [data-artwork-index="5"] { grid-area: symbol; background: #271c48; }
+  .presentation[data-project-slug="vnt-agencia"] [data-artwork-index="6"] { grid-area: tote; }
+  .presentation[data-project-slug="vnt-agencia"] [data-artwork-index="7"] { grid-area: stationery; }
+  .presentation[data-project-slug="vnt-agencia"] [data-artwork-index]:not([data-artwork-index="0"], [data-artwork-index="2"], [data-artwork-index="5"]) img {
+    object-fit: cover !important;
+  }
+  .presentation[data-project-slug="vnt-agencia"] [data-artwork-index="3"] img { object-position: center 64%; }
+  .presentation[data-project-slug="vnt-agencia"] [data-artwork-index="4"] img { object-position: center 67%; }
+}
+
+@container (min-width: 760px) {
+  .presentation[data-project-slug="mulholland-dr"] .projectIntro {
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+    gap: 24px;
+  }
+  .presentation[data-project-slug="mulholland-dr"] .brandGrid {
+    width: min(100%, calc(var(--fit-artwork-room, 420px) * 2.08));
+    margin-inline: auto;
   }
 }

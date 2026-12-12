@@ -32,15 +32,15 @@ function serverSnapshot() {
   return false;
 }
 
-function LiveViewport({ url, mobile, title }: { url: string; mobile: boolean; title: string }) {
+function LiveViewport({ url, mobile, title, vnt }: { url: string; mobile: boolean; title: string; vnt: boolean }) {
   const host = useRef<HTMLDivElement>(null);
   // Virtual viewports keep desktop and mobile breakpoints independent of their visual size.
   const width = mobile ? 390 : 1440;
   const height = mobile ? 844 : 900;
-  const [scale, setScale] = useState(0);
+  const [frame, setFrame] = useState({ scale: 0, left: 0, top: 0 });
   const [gutter, setGutter] = useState(0);
   const origin = new URL(url).origin;
-  const managedScrollbar = origin === "https://argen-pel.com.ar" || origin === "https://vntagencia.com";
+  const managedScrollbar = vnt || origin === "https://argen-pel.com.ar";
   useEffect(() => {
     const element = host.current;
     if (!element) return;
@@ -52,14 +52,17 @@ function LiveViewport({ url, mobile, title }: { url: string; mobile: boolean; ti
     setGutter(managedScrollbar ? 0 : probe.offsetWidth - probe.clientWidth);
     probe.remove();
     const observer = new ResizeObserver(([entry]) => {
-      if (entry) setScale(entry.contentRect.width / width);
+      if (!entry) return;
+      const { width: availableWidth, height: availableHeight } = entry.contentRect;
+      const scale = mobile ? Math.min(availableWidth / width, availableHeight / height) : availableWidth / width;
+      setFrame({ scale, left: (availableWidth - width * scale) / 2, top: mobile ? (availableHeight - height * scale) / 2 : 0 });
     });
     observer.observe(element);
     return () => observer.disconnect();
-  }, [width, managedScrollbar]);
+  }, [width, height, mobile, managedScrollbar]);
   return <div className={s.viewport} ref={host}>
     <iframe title={title} src={url} className={s.frame}
-      style={{ width: width + gutter, height, transform: `scale(${scale})`, visibility: scale > 0 ? "visible" : "hidden" }}
+      style={{ width: width + gutter, height, left: frame.left, top: frame.top, transform: `scale(${frame.scale})`, visibility: frame.scale > 0 ? "visible" : "hidden" }}
       sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
       referrerPolicy="no-referrer" />
   </div>;
@@ -86,11 +89,11 @@ export function WebCasePreview({ project, language, allowLive }: {
 
   const es = language === "es";
   // The client sites are authorized to embed only on the canonical portfolio origin.
+  const vntSite = project.slug === "vnt-web";
   const showLive = allowLive && authorizedOrigin;
   const desktopSection = preview.sections[0];
   const mobileSection = preview.sections.find(section => section.path === preview.mobilePath) ?? desktopSection;
   // VNT starts its embedded walkthrough at the localized homepage.
-  const vntSite = project.slug === "vnt-web";
   const localizedHome = es ? "/es" : "/en";
   const desktopUrl = new URL(vntSite ? localizedHome : desktopSection.path, siteUrl).href;
   const mobileUrl = new URL(vntSite ? localizedHome : mobileSection.path, siteUrl).href;
@@ -118,7 +121,7 @@ export function WebCasePreview({ project, language, allowLive }: {
             <div className={s.monitorBar} aria-hidden="true"><i /><i /><i /><span>{project.media.appDomain}</span></div>
             <div className={s.monitorScreen}>
               {showLive
-                ? <LiveViewport url={desktopUrl} mobile={false} title={desktopTitle} />
+                ? <LiveViewport url={desktopUrl} mobile={false} title={desktopTitle} vnt={vntSite} />
                 : <CaptureViewport key={desktopSection.path} shot={desktopSection.desktop} caption={desktopTitle} />}
             </div>
           </div>
@@ -130,7 +133,7 @@ export function WebCasePreview({ project, language, allowLive }: {
             <span className={s.camera} aria-hidden="true" />
             <div className={s.phoneScreen}>
               {showLive
-                ? <LiveViewport url={mobileUrl} mobile title={mobileTitle} />
+                ? <LiveViewport url={mobileUrl} mobile title={mobileTitle} vnt={vntSite} />
                 : <CaptureViewport key={mobileSection.path} shot={mobileSection.mobile} caption={mobileTitle} />}
             </div>
           </div>

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { rememberPortfolioPosition, scrollToHomeSection } from "./portfolio-return";
 import { HomeLink } from "./home-link";
 import { useEffect, useRef, useState } from "react";
 import type { Language } from "@/lib/projects/types";
@@ -49,10 +50,10 @@ export function SiteNavigation({ language, onLanguageChange, categoryPage = fals
         <details className={original.workMenu} ref={menu}>
           <summary className={`${original.navLink} ${styles.navItem} ${active === "work" ? original.active : ""}`}>{es ? "PROYECTOS" : "WORK"} <span aria-hidden="true">▾</span></summary>
           <div className={original.categoryMenu}>
-            {(Object.keys(disciplineNames) as ProjectCategory[]).map(slug => <Link href={`/trabajos/${slug}`} key={slug} onClick={() => { if (menu.current) menu.current.open = false; }}>{disciplineNames[slug][language]}</Link>)}
+            {(Object.keys(disciplineNames) as ProjectCategory[]).map(slug => <Link href={`/trabajos/${slug}`} key={slug} onNavigate={() => { if (window.location.pathname === "/") rememberPortfolioPosition("/", window.scrollY); }} onClick={() => { if (menu.current) menu.current.open = false; }}>{disciplineNames[slug][language]}</Link>)}
           </div>
         </details>
-        <Link className={`${original.navLink} ${styles.navItem} ${active === "about" ? original.active : ""}`} href={`${base}#about`}>{es ? "SOBRE MÍ" : "ABOUT"}</Link>
+        <Link className={`${original.navLink} ${styles.navItem} ${active === "about" ? original.active : ""}`} href={`${base}#about`} onNavigate={event => scrollToHomeSection(event, "about")}>{es ? "SOBRE MÍ" : "ABOUT"}</Link>
         <Link className={`${original.navLink} ${styles.navItem} ${contactPage ? original.active : ""}`} href="/contacto" aria-current={contactPage ? "page" : undefined}>{es ? "CONTACTO" : "CONTACT"}</Link>
         <button className={`${original.navLink} ${original.languageToggle} ${styles.navItem} ${styles.navLanguage}`} type="button" onClick={onLanguageChange} aria-label={es ? "Cambiar el idioma a inglés" : "Switch language to Spanish"}>{es ? "EN" : "ES"}</button>
       </nav>

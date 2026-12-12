@@ -81,10 +81,12 @@
 :global([data-record-preview]) .story {
   width: 100%;
   gap: 8px;
-  padding-top: 8px;
+  padding-top: 0;
+  border-top: 0;
 }
+:global([data-record-preview]) .heading h2 { font-size: clamp(14px, 1.8cqw, 21px); }
 :global([data-record-preview]) .devices {
-  width: min(100%, max(240px, calc((100cqh - 67px) * 1.76)));
+  width: min(100%, calc(max(180px, var(--record-art-height) - 67px) * 1.76));
   margin-inline: auto;
   align-items: start;
 }
@@ -92,6 +94,6 @@
   :global([data-record-preview]) .controls button { padding: 5px 9px; }
   :global([data-record-preview]) .devices { width: 100%; }
   :global([data-record-preview]) .devices .phone {
-    width: min(54%, max(112px, calc((100cqh - 124px) * .46)));
+    width: min(72%, 260px, calc(max(166px, var(--record-art-height) - 81px) * .47));
   }
 }
